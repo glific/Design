@@ -2,9 +2,9 @@
 
 A living library of product design patterns — distilled from feature-level decisions and generalised across the product. Each pattern was first observed on a specific feature but applies wherever the same problem recurs.
 
-**Governance:** This file is updated by Noopur only, on approval. Claude proposes pattern additions at the end of sessions — they are not written here without explicit approval.  
-**Last updated:** 16 June 2026  
-**Source features:** HSM Templates redesign (D-01 through D-56)
+**Governance:** Claude may add patterns to this file directly as they are distilled from feature work — no separate approval step. Keep each entry in the established format (Pattern / Why / Applies to / First observed) and log any supersessions in the section at the bottom.  
+**Last updated:** 30 July 2026  
+**Source features:** HSM Templates redesign (D-01 through D-56); Flow Editor redesign (D-15 through D-20); System→Operator Communication framework (D-01 through D-12, Error-handling)
 
 ---
 
@@ -217,14 +217,82 @@ When starting work on any new Glific feature, read this file before touching any
 
 ---
 
-## Pattern proposal log
+## 9. System → operator communication
 
-Proposals raised by Claude during sessions, pending Noopur's approval:
+*Distilled from the Error-handling framework (D-01 through D-12). These govern how Glific tells the people running it what is happening — errors, warnings, info, success, and async progress.*
 
-*(empty — first proposals to be raised at end of next feature design session)*
+### P-32 · Decide a message's class before its treatment
+**Pattern:** Every system→operator message is one of five classes — Error, Warning, Information/status, Success/confirmation, Progress/async. Decide the class first, because it decides whether the message even persists. Information and Success are transient by default (inline confirmation or toast) and should almost never sit in a persistent log.  
+**Why:** Mixing throwaway info/success into the same channel as errors is what made the Notifications tab noise, so operators stopped reading it and raised tickets instead. Class-first routing keeps the persistent log for what genuinely persists.  
+**Applies to:** Any feature that surfaces system feedback — notifications, toasts, inline states, status indicators.  
+**First observed:** D-01
+
+### P-33 · Urgency, not category, sets loudness
+**Pattern:** Route messages by a four-tier urgency ladder — Silent → Passive → Prominent → Blocking — independent of what category they belong to. Reserve the loud tiers; use email as the reach channel when the operator is away. The bell badge counts errors and warnings only.  
+**Why:** How intrusive a message is should track how much it matters, not which feature it came from. A badge that also counts info/success trains people to ignore it.  
+**Applies to:** Notification badges, banners, modals, toasts, any interrupt.  
+**First observed:** D-03, D-05
+
+### P-34 · Match the affordance to the owner
+**Pattern:** The action offered on an error must match who can actually fix it. Network/timeout/server → Retry. User-fixable → Fix inline. Glific-owned / permission / suspended → Contact support (never Retry).  
+**Why:** Offering Retry on an unrecoverable error is a documented anti-pattern — it invites the operator to repeat an action that cannot succeed and erodes trust in the system's feedback.  
+**Applies to:** Every error state with a call to action.  
+**First observed:** D-07
+
+### P-35 · Never render a raw system string — route through a mapper
+**Pattern:** Never surface a raw backend / provider (Meta/WhatsApp) / Stripe string to an operator. Route every message through a mapper: known code → friendly copy, unknown → generic fallback, raw string always logged (Sentry) and available behind "Show details." The backend emits a structured contract `{class, code, severity, owner, message_key, detail}`.  
+**Why:** Raw strings are jargon the PM can't act on, so they raise a ticket. A mapper is copy review enforced in code, not a style guide people forget.  
+**Applies to:** All backend-, provider-, and payment-originated messages.  
+**First observed:** D-06
+
+### P-36 · Separate surfaces by purpose
+**Pattern:** Give each message purpose its own surface — Notifications (errors/warnings — the bell), Activity (info/success — quiet, no badge), and Status/monitoring (third-party connections, wallet, messaging health, with a nav status line for the worst item). One tab for everything is the failure mode.  
+**Why:** A single mixed channel destroys signal-to-noise. Purpose-separated surfaces let the operator learn where to look for what.  
+**Applies to:** Notification centre, activity feed, connection/health monitoring.  
+**Relationship:** Narrows P-02 — external async events still avoid parallel per-feature systems, but they route to the surface that matches their class rather than all landing in Notifications.  
+**First observed:** D-04
+
+### P-37 · Provide a persistent banner for org-level critical states
+**Pattern:** Org-level Critical states (account suspended, low balance, rate-limit) need a surface that persists across pages — a banner — not just a toast that disappears or an email that may be missed.  
+**Why:** These states block the operator's whole workflow; a transient or offscreen signal lets them keep working as if nothing is wrong until an action fails.  
+**Applies to:** Billing/wallet, account suspension, API rate limits, messaging-health outages.  
+**First observed:** D-09
+
+### P-38 · Enforce standards via gates, not one-off cleanups
+**Pattern:** Bake the standard into the workflow. Five audit gates — Aware, Right place, Understandable, Actionable, Correct — go into the PR template and definition of done; a boy-scout ratchet brings each feature into compliance when it is next touched; a worksheet tracks % compliant per feature.  
+**Why:** A one-off cleanup regresses within months, especially in an open-source codebase with rotating contributors. A standing gate sticks.  
+**Applies to:** Any cross-cutting design standard that must survive many contributors over time.  
+**First observed:** D-08 (Error-handling)
+
+---
+
+## 10. Naming and information grouping
+
+*Distilled from the Flow Editor redesign (D-15 through D-20).*
+
+### P-39 · Name UI elements for the user's intent, not the developer's
+**Pattern:** Label controls in the language of what the PM is trying to do, not the system's internal framing — "Branch by [x]" not "Split by [x]"; "Track response" not "Track" or "Analytics." Source names from Glific's own documentation, and never let one element carry two names across different surfaces.  
+**Why:** Developer framing ("split", "analytics") forces the PM to translate before acting. Consistent, intent-based names make menus scannable and remove the ambiguity that creeps in when the same node is named two ways.  
+**Applies to:** Flow-editor nodes, form labels, menu items, any named action.  
+**First observed:** D-15, D-18, D-19
+
+### P-40 · Group long option lists by intent, with quiet sub-labels
+**Pattern:** When a picker holds more than a handful of items, sub-group them by intent (who/what is affected) rather than showing a flat list — e.g. Act → Contact · Track response · Integrations · Flow · Ask for help. Keep the group labels visible but de-emphasised (small grey caps). Place each item by what it acts on, not first intuition ("Label incoming message" tracks the message, so it sits under Track response, not Contact).  
+**Why:** A long flat list is hard to scan; grouping matches how the PM thinks about the task. Quiet labels aid scanning without adding noise, and don't cost an extra interaction the way collapsible accordions do.  
+**Applies to:** Node flyouts, action menus, settings groupings, any list long enough to need structure.  
+**First observed:** D-16, D-17
+
+---
+
+## Pattern log
+
+New patterns are added directly to the sections above as they are distilled from feature work. This log records notable additions.
+
+- **30 July 2026 — P-32…P-40 added** from the Flow Editor redesign and the System→Operator Communication framework.
 
 ---
 
 ## Patterns superseded or narrowed
 
 - **D-34 superseded by D-51 / P-17:** Always showing category counts (even ×1) was replaced by "suppress ×1, show ×N only when N > 1." The broader pattern (P-17) is the current guidance.
+- **P-02 narrowed by P-36:** "Surface async external events in the Notifications channel" still holds against building parallel per-feature systems, but events now route to the surface matching their class (errors/warnings → Notifications, info/success → Activity) rather than all landing in Notifications.

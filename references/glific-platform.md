@@ -20,6 +20,8 @@ People the NGO communicates with — beneficiaries, field workers, volunteers. E
 ### Flows
 Automated conversation sequences — the "chatbot" layer. A flow is a decision tree of messages, questions, and branching logic. When a contact sends a message or is enrolled in a flow, Glific walks them through it step by step. Flows are built in a visual builder and can trigger other flows, update contact fields, send templates, or hand off to a human.
 
+The **flow editor** (the visual node canvas) is an active redesign area — see `design/Flow-editor/`. Nodes fall into intent groups (Send, Wait/Ask, Branch, Act); Act sub-groups into Contact · Track response · Integrations · Flow · Ask for help. Node names follow the PM's intent ("Branch by [x]", "Track response"), sourced from Glific's own documentation.
+
 ### HSM Templates (Highly Structured Messages)
 Pre-approved WhatsApp message formats required for **outbound messages** — messages sent to contacts who have not initiated a conversation in the last 24 hours. Every HSM template must be submitted to Meta (WhatsApp's parent company) and approved before use. This is a hard platform constraint, not a Glific limitation.
 
@@ -97,3 +99,5 @@ These are hard constraints that come from WhatsApp's Business API — not Glific
 - **Meta reclassification** — Meta changed the category; surfaced via in-app notification and inline badge on list; affects billing
 
 Glific surfaces Meta-originated events (approvals, rejections, reclassifications) via its Notifications section. The HSM list page shows per-language status via coloured dots on language chips (green = approved, amber = pending, red = rejected).
+
+**Wider system communication.** How Glific talks to its operators (errors, warnings, info, success, async progress) is being reworked into a dedicated **System→Operator Communication framework** — see `Error-handling/`. It replaces the "everything lands in Notifications" model with separated surfaces (Notifications for errors/warnings, Activity for info/success, Status for connection/wallet/messaging health), a Silent→Passive→Prominent→Blocking urgency ladder, and a mapper that turns raw backend/provider/Stripe strings into friendly copy. This is scoped to system→operator messaging, not org→beneficiary content (HSM/flows/broadcasts).

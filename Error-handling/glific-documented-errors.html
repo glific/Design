@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — Comprehensive Documented Error Catalogue</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#119656; --amber:#d97706; --red:#dc2626; --blue:#2563eb; --purple:#7c3aed;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f7f8f7; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
+  .wrap{max-width:1000px;margin:0 auto;padding:36px 24px 80px}
+  h1{font-size:28px;font-weight:800;margin:0 0 6px;color:var(--green)}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 4px}
+  header.masthead{border-bottom:3px solid var(--green);padding-bottom:18px;margin-bottom:18px}
+  .counts{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0 0}
+  .counts .n{font-size:24px;font-weight:800;color:var(--green);line-height:1}
+  .counts .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:18px 0}
+  .intro p{margin:0 0 8px;font-size:14.5px}.intro p:last-child{margin:0}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:0 0 26px}
+  nav.toc b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  nav.toc ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  nav.toc a{font-size:13px;text-decoration:none;color:var(--ink);background:#eef2f0;padding:5px 11px;border-radius:999px}
+  nav.toc a:hover{background:#dcece4;color:var(--green)}
+  section.feat{margin:0 0 14px}
+  .feat-head{display:flex;align-items:baseline;gap:12px;border-left:4px solid var(--green);padding:6px 0 6px 14px;margin:26px 0 12px}
+  .feat-head h2{font-size:20px;font-weight:700;margin:0}
+  .feat-head .src{font-size:12.5px;color:var(--muted)}
+  .feat-head .src a{color:var(--green);text-decoration:none}
+  .e{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 18px;margin:0 0 12px}
+  .e-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .e-id{font-size:11px;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:2px 7px;letter-spacing:.03em}
+  .e-title{font-size:15.5px;font-weight:700}
+  .e-tags{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+  .t-crit{background:var(--red)} .t-att{background:var(--amber)} .t-info{background:var(--blue)} .t-sync{background:var(--purple)} .t-own{background:#374151}
+  .e-doc{border-left:3px solid var(--green);background:#f0faf4;padding:7px 13px;border-radius:0 7px 7px 0;font-size:13.5px;margin:10px 0 0}
+  .e-doc b{color:var(--green)}
+  .e-plain{font-size:14px;margin:8px 0 0}
+  .e-fw{font-size:13px;color:#7a5b00;background:#fffbeb;border-left:3px solid var(--amber);padding:6px 13px;border-radius:0 7px 7px 0;margin:8px 0 0}
+  figure{margin:11px 0 0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fbfbfb;max-width:560px}
+  figure img{display:block;width:100%;height:auto}
+  figure .fallback{display:none;padding:11px 14px;font-size:12.5px;color:var(--muted);background:#f3f4f6}
+  figure img.broken{display:none}
+  figure img.broken + .fallback{display:block}
+  figcaption{font-size:12px;color:var(--muted);padding:7px 13px;border-top:1px solid var(--line)}
+  code{background:#eef2f0;padding:1px 6px;border-radius:5px;font-size:12.5px}
+  .gap{background:#fef2f2;border:1px solid #fca5a5;border-radius:11px;padding:16px 20px;margin:8px 0 0}
+  .gap h3{color:var(--red);margin:0 0 8px;font-size:16px}
+  .gap ul{margin:6px 0 0;padding-left:20px;font-size:14px}.gap li{margin:4px 0}
+  footer{margin-top:36px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+  footer a{color:var(--green);text-decoration:none}
+  .legendbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;align-items:center}
+  .legendbar span.lbl{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <h1>Glific — Comprehensive Documented Error Catalogue</h1>
+  <p class="sub">Every error, validation, limit, and rejection the official documentation (glific.github.io/docs) describes — enumerated one-by-one, organised by feature, with the docs' own screenshots and framework tags. Compiled July 2026.</p>
+  <div class="counts">
+    <div><div class="n">40</div><div class="l">documented errors</div></div>
+    <div><div class="n">11</div><div class="l">feature areas</div></div>
+    <div><div class="n">16</div><div class="l">with screenshots</div></div>
+    <div><div class="n">7</div><div class="l">known but undocumented</div></div>
+  </div>
+  <div class="legendbar">
+    <span class="lbl">Tags:</span>
+    <span class="tag t-crit">Critical</span><span class="tag t-att">Attention</span><span class="tag t-info">Info</span>
+    <span class="tag t-sync">Sync/inline</span><span class="tag t-own">Owner</span>
+    <span class="lbl">— framework classification, per error</span>
+  </div>
+</header>
+
+<div class="intro">
+  <p>This is the exhaustive version: each discrete error is its own numbered entry under its feature, with the exact wording the docs use where they give it, the screenshot the docs embed where one exists, a plain explanation, and a one-line framework read (severity · owner · which audit gate it fails).</p>
+  <p>Pattern across the catalogue: a handful of errors are caught well inline (interactive-message validation, sheet-sync conditions), but most delivery, billing, integration and Meta errors are surfaced either in the Notifications tab, over email, or on an external provider's dashboard — and several fail silently. The section at the end lists errors Glific is known to handle that the user-facing docs don't mention at all.</p>
+</div>
+
+<nav class="toc">
+  <b>Jump to feature</b>
+  <ul>
+    <li><a href="#notifications">Notifications tab</a></li>
+    <li><a href="#chats">Chats</a></li>
+    <li><a href="#hsm">HSM Templates</a></li>
+    <li><a href="#interactive">Interactive Messages</a></li>
+    <li><a href="#webhooks">Flows / Webhooks</a></li>
+    <li><a href="#sheets">Google Sheets sync</a></li>
+    <li><a href="#billing">Billing / Wallet</a></li>
+    <li><a href="#limits">Messaging Limits &amp; Quality</a></li>
+    <li><a href="#meta">Onboarding / Meta verification</a></li>
+    <li><a href="#exotel">Exotel integration</a></li>
+    <li><a href="#account">Account lifecycle</a></li>
+    <li><a href="#gaps">Known but undocumented</a></li>
+  </ul>
+</nav>
+
+<!-- ============ NOTIFICATIONS ============ -->
+<section class="feat" id="notifications">
+  <div class="feat-head"><h2>1 · Notifications tab</h2><span class="src">Docs: <a href="https://glific.github.io/docs/docs/Product%20Features/Notifications/">Product Features → Notifications</a></span></div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">N1</span><span class="e-title">System notifications (catch-all list)</span></div>
+    <div class="e-tags"><span class="tag t-crit">Critical</span><span class="tag t-att">Warning</span><span class="tag t-info">Information (not an error)</span><span class="tag t-own">Owner: mixed</span></div>
+    <div class="e-doc"><b>Docs:</b> "messages sent by the WhatsApp Business API to notify NGOs about any errors… Check the notifications tab to know if there's any error while executing the flow or any other parts of the application." The list holds "errors and warnings thrown while executing the system, like executing the flows, GCS errors, Gupshup verification etc." A right-arrow deep-links to the related flow/message. <i>(The docs page names only the Critical and Warning filters.)</i></div>
+    <div class="e-plain">The single destination for most backend events. In the product the tab carries <b>three</b> types — <b>Critical</b>, <b>Warning</b>, and <b>Information</b> — and Information notifications are <b>not necessarily errors</b> (they log status/events). So not every entry here is a failure: the tab mixes genuine errors with informational messages, which is part of why it's hard to act on. Entries are named in system terms (GCS, Gupshup verification).</div>
+    <div class="e-fw"><b>Framework:</b> the "destination model" the reframe replaces, and the three types map onto the severity ladder (Critical → Critical, Warning → Attention, Information → Info/Success). Fails A1 (users don't visit), A2 (not where they act), A3 (technical). The log should separate real errors from informational events, and the deep-link arrow is the seed of the object-state-banner treatment.</div>
+    <figure><img src="https://github.com/glific/docs/assets/141305477/3ec19223-01b1-4b69-bf1a-a7cd45e8b384" onerror="this.classList.add('broken')" alt="Notifications list"><div class="fallback">Screenshot on docs page: notifications list of errors/warnings.</div><figcaption>The notifications list — flow, GCS and Gupshup-verification errors together.</figcaption></figure>
+    <figure><img src="https://github.com/glific/docs/assets/141305477/53502999-a935-4734-bb6f-588f0d1e1f44" onerror="this.classList.add('broken')" alt="Critical Warning filter"><div class="fallback">Screenshot on docs page: Critical / Warning filter.</div><figcaption>The only segregation today: Critical vs Warning checkboxes.</figcaption></figure>
+    <figure><img src="https://github.com/glific/docs/assets/141305477/4ae8b890-c818-4a15-9710-af92178cfbf3" onerror="this.classList.add('broken')" alt="Deep link arrow"><div class="fallback">Screenshot on docs page: right-arrow deep-link to the flow/message.</div><figcaption>Deep-link arrow jumps to the related flow or message.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ CHATS ============ -->
+<section class="feat" id="chats">
+  <div class="feat-head"><h2>2 · Chats</h2><span class="src">Docs: <a href="https://glific.github.io/docs/docs/Product%20Features/Chats">Product Features → Chats</a></span></div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">C1</span><span class="e-title">Contact not opted in — stop icon in chat</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "Check if there is [a] stop icon in the contact messages. If it is there, contact has not opted in, please ask contact to send optin keyword to the BOT."</div>
+    <div class="e-plain">A chat-surface indicator: messages carry a stop icon when the contact hasn't opted in — the chat manifestation of the opt-in / 1006 delivery error. The PM has to notice the icon; nothing states the reason in words.</div>
+    <div class="e-fw"><b>Framework:</b> async, user-actionable, but fails A3 (an icon, not a message). Treatment: an explicit inline reason on the message ("Not delivered — contact hasn't opted in") with a next step.</div>
+    <figure><img src="https://github.com/user-attachments/assets/27b136c4-afad-457f-bc23-69c47c605db9" onerror="this.classList.add('broken')" alt="Stop icon on chat messages"><div class="fallback">Screenshot on docs page: stop icon on messages for a not-opted-in contact.</div><figcaption>Stop icon on chat messages = contact has not opted in.</figcaption></figure>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">C2</span><span class="e-title">Session window closed (24h) — free-form blocked</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "Once the contact is out of 'session window' indicated by <code>0</code> next to their chat name[,] the only way to send the contact a message is by using HSM templates." A Session Timer shows in the top-right of the chat.</div>
+    <div class="e-plain">This is the HSM constraint as it appears <b>in chat</b> — a <code>0</code> timer means free-form messages will fail and only an approved template will go through. It's a state you must read off the timer, not an error shown when a send is blocked.</div>
+    <div class="e-fw"><b>Framework:</b> the chat-surface form of the 24-hour window. Treatment: when the timer hits 0, disable/redirect free-form send with an inline "Session closed — send an approved template" prompt.</div>
+    <figure><img src="https://github.com/glific/docs/assets/143380171/14649b61-1fd1-4680-8619-e621567b2d1b" onerror="this.classList.add('broken')" alt="Session timer in chat"><div class="fallback">Screenshot on docs page: session timer in the top-right of the chat.</div><figcaption>Session Timer (top-right); <code>0</code> means the window is closed.</figcaption></figure>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">C3</span><span class="e-title">Flow "killed" after 5 days — responses not recorded</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention (silent)</span><span class="tag t-own">Owner: Glific</span></div>
+    <div class="e-doc"><b>Docs:</b> "The contact remains in the flow for 5 days after the last message… after 5 days, the flow is 'killed' and any response to a question within the flow is not recorded within the flow."</div>
+    <div class="e-plain">A silent expiry — a beneficiary who replies on day 6 gets no flow response and their answer is lost, with no signal to the PM or the contact.</div>
+    <div class="e-fw"><b>Framework:</b> silent behavioural failure (fails A1). No screenshot exists in the docs — described in prose only. Candidate for a contact-level indicator that a flow lapsed.</div>
+  </div>
+</section>
+
+<!-- ============ HSM ============ -->
+<section class="feat" id="hsm">
+  <div class="feat-head"><h2>3 · HSM Templates</h2><span class="src">Docs: <a href="https://glific.github.io/docs/docs/Product%20Features/HSM%20Templates/">Product Features → HSM Templates</a></span></div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">H1</span><span class="e-title">Template rejected by Meta</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: External (Meta)</span></div>
+    <div class="e-doc"><b>Docs:</b> status moves Pending → Approved / <b>Rejected</b> (via Sync). "Rejected templates cannot be edited and re-submitted. A new template must be created to replace the rejected one."</div>
+    <div class="e-plain">A Meta decision shown as a status. Recovery is heavy — no fix-and-resubmit; you must build a new template.</div>
+    <div class="e-fw"><b>Framework:</b> async, external owner (name Meta), fails A4 (weak actionability). Treatment: object badge + plain reason + "create replacement".</div>
+    <figure><img src="https://github.com/user-attachments/assets/3430e9d6-b348-49be-abdf-816997754279" onerror="this.classList.add('broken')" alt="Approval status"><div class="fallback">Screenshot on docs page: Submit for approval / Sync (Pending → Approved/Rejected).</div><figcaption>Status after Sync: Pending → Approved / Rejected.</figcaption></figure>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">H2</span><span class="e-title">"Invalid format" — short URL in HSM</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: External (Meta)</span></div>
+    <div class="e-doc"><b>Docs:</b> "Use absolute URL in HSM text. Short URLs don't work and the template got rejected with an error message <code>Invalid format</code>."</div>
+    <div class="e-plain">A specific, documented rejection reason. Fixable by the user (use a full URL) but only learned after rejection.</div>
+    <div class="e-fw"><b>Framework:</b> could be pre-empted — validate for shortened URLs at create time (turn an async rejection into a sync inline warning).</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">H3</span><span class="e-title">Emojis in HSM buttons → rejected</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: External (Meta)</span></div>
+    <div class="e-doc"><b>Docs:</b> "Emojis are not allowed in HSM buttons. If you add emojis the template will be rejected."</div>
+    <div class="e-fw"><b>Framework:</b> another pre-emptable rejection — inline validation on button text.</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">H4</span><span class="e-title">GIF attachment → rejected</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: External (Meta)</span></div>
+    <div class="e-doc"><b>Docs:</b> "GIFs are not allowed in HSM attachments. If you add Gifs as an attachment, it will be rejected."</div>
+    <div class="e-fw"><b>Framework:</b> pre-emptable — validate attachment type on upload.</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">H5</span><span class="e-title">Mixed languages in one template → rejected</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: External (Meta)</span></div>
+    <div class="e-doc"><b>Docs:</b> "The HSM templates need to be in one language. Do not mix the languages in one template (Ex. words of both English and Hindi… should not be in one HSM template)."</div>
+    <div class="e-fw"><b>Framework:</b> hard to validate automatically; belongs in inline guidance at compose time.</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">H6</span><span class="e-title">Template limit reached (250 per number)</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: You + External</span></div>
+    <div class="e-doc"><b>Docs:</b> "a limit of 250 HSM templates per phone number… only counts approved templates. Rejected templates do not count… Deleting approved templates frees up space." More requires a request to WhatsApp.</div>
+    <div class="e-plain">A ceiling that blocks new approvals once hit; the user must delete or request an increase.</div>
+    <div class="e-fw"><b>Framework:</b> surface proactively as you approach the cap, not at the moment of a blocked approval.</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">H7</span><span class="e-title">Title identical to Template Name → mapping issues</span></div>
+    <div class="e-tags"><span class="tag t-info">Info</span><span class="tag t-sync">Sync/inline</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "Ensure Title and Template Name are not identical to avoid mapping issues."</div>
+    <div class="e-fw"><b>Framework:</b> a documented gotcha with no enforcement — candidate for an inline warning at create time.</div>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE ============ -->
+<section class="feat" id="interactive">
+  <div class="feat-head"><h2>4 · Interactive Messages</h2><span class="src">Docs: <a href="https://glific.github.io/docs/docs/Product%20Features/Interactive%20Messages/">Product Features → Interactive Messages</a></span></div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">I1</span><span class="e-title">"Character policy violated"</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-sync">Sync/inline</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> markdown characters (<code>*</code>, <code>_</code>, <code>i</code>) are not allowed in Header and Buttons — "It throws error <b>Character policy violated</b>".</div>
+    <div class="e-plain">Caught inline at save — right treatment, but the wording doesn't tell a PM what to remove.</div>
+    <div class="e-fw"><b>Framework:</b> only A3 (copy) needs work — rewrite to "Remove * _ from button labels".</div>
+    <figure><img src="https://user-images.githubusercontent.com/32592458/218256077-dc53759d-3d33-44b7-aa45-47c681d3477f.png" onerror="this.classList.add('broken')" alt="Character policy violated"><div class="fallback">Screenshot on docs page: "Character policy violated" error.</div><figcaption>"Character policy violated" — markdown chars in header/buttons.</figcaption></figure>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">I2</span><span class="e-title">Emojis not allowed in Title field</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-sync">Sync/inline</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "Emojis are NOT allowed in the title field of interactive messages."</div>
+    <figure><img src="https://user-images.githubusercontent.com/32592458/219548873-07c2d646-9ea3-48d9-ab97-3b50461053d6.png" onerror="this.classList.add('broken')" alt="Emoji in title"><div class="fallback">Screenshot on docs page: emoji-in-title error.</div><figcaption>Emojis blocked in the title field.</figcaption></figure>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">I3</span><span class="e-title">Max 3 Quick Replies</span></div>
+    <div class="e-tags"><span class="tag t-info">Info</span><span class="tag t-sync">Sync/inline</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "Maximum 3 Quick replies are allowed" (WhatsApp limit).</div>
+    <figure><img src="https://user-images.githubusercontent.com/32592458/219548890-2ad7ec04-63c7-42bc-b86e-5c655141515e.png" onerror="this.classList.add('broken')" alt="Max 3 quick replies"><div class="fallback">Screenshot on docs page: max 3 quick replies.</div><figcaption>Cap of 3 quick replies.</figcaption></figure>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">I4</span><span class="e-title">Max 10 List items</span></div>
+    <div class="e-tags"><span class="tag t-info">Info</span><span class="tag t-sync">Sync/inline</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "Maximum of 10 List items are allowed" (WhatsApp limit).</div>
+    <figure><img src="https://user-images.githubusercontent.com/32592458/219548906-a675eab0-67d2-427a-98bc-838fb800b415.png" onerror="this.classList.add('broken')" alt="Max 10 list items"><div class="fallback">Screenshot on docs page: max 10 list items.</div><figcaption>Cap of 10 list items.</figcaption></figure>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">I5</span><span class="e-title">Translation over character limit</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-sync">Sync/inline</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs (changelog):</b> "If any translation goes over the character limit, an error message will be displayed while saving the interactive message."</div>
+    <div class="e-fw"><b>Framework:</b> good inline behaviour; ensure copy names the offending language + limit.</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">I6</span><span class="e-title">Interactive message immutable once created</span></div>
+    <div class="e-tags"><span class="tag t-info">Info</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "Interactive messages once created either in the form of Quick replies or List, cannot be changed."</div>
+    <div class="e-fw"><b>Framework:</b> a permanence constraint (like Template ID) — needs visible friction before first save, not an error after.</div>
+  </div>
+</section>
+
+<!-- ============ WEBHOOKS ============ -->
+<section class="feat" id="webhooks">
+  <div class="feat-head"><h2>5 · Flows — Webhook calls</h2><span class="src">Docs: <a href="https://glific.github.io/docs/docs/Product%20Features/Flows/Flow%20Actions/Call%20a%20webhook/">Flows → Call a webhook</a></span></div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">W1</span><span class="e-title">Webhook call error (Webhook Logs)</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "the webhook is not set up correctly and there are some errors in Webhook calls." The Webhook Logs table shows <b>Status</b> (Success / Error), <b>Status Code</b>, and an <b>Error</b> column ("NULL in the case of success").</div>
+    <div class="e-plain">Integration errors live in a logs table you must open; nothing surfaces when a webhook starts failing mid-flow.</div>
+    <div class="e-fw"><b>Framework:</b> async, user-fixable, fails A1/A2. Treatment: badge the flow when webhook errors spike; keep the table as "Show details".</div>
+    <figure><img src="https://github.com/glific/docs/assets/141305477/d7f9dffe-2294-42e3-9b93-8bc3bfa38c38" onerror="this.classList.add('broken')" alt="Webhook logs table"><div class="fallback">Screenshot on docs page: Webhook Logs with Status / Status Code / Error columns.</div><figcaption>Webhook Logs: Status (Success/Error), Status Code, Error columns.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ SHEETS ============ -->
+<section class="feat" id="sheets">
+  <div class="feat-head"><h2>6 · Google Sheets sync</h2><span class="src">Docs: <a href="https://glific.github.io/docs/docs/FAQ/Why%20is%20the%20google%20sheet%20sync%20failing">FAQ → Why is the Google Sheet sync failing</a> · <a href="https://glific.github.io/docs/docs/Use%20Cases/Solving%20For%20Sheet%20Sync%20Failures%20Issues/">Use Cases → Sheet Sync Failures</a></span></div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">S1</span><span class="e-title">"Key can't be blank"</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "happens when the Key column is either empty or contains a few blank cells… make sure that there are no empty cells in Key."</div>
+    <figure><img src="https://github.com/user-attachments/assets/02607de1-ac32-4b46-a578-266742e7d480" onerror="this.classList.add('broken')" alt="Key can't be blank"><div class="fallback">Screenshot on docs page: blank cells in the Key column.</div><figcaption>Blank cells in the Key column trigger this.</figcaption></figure>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">S2</span><span class="e-title">"Unknown error or empty content"</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: You + Glific</span></div>
+    <div class="e-doc"><b>Docs:</b> "happens when the sheet is empty or if the sheet does not contain a Key column. If the sheet is not empty and this persists, it is likely because the Google Sheet contains a large amount of data" (→ move to BigQuery + Cloud Run).</div>
+    <div class="e-fw"><b>Framework:</b> the "large data" path is a scaling limitation dressed as a generic error — copy should distinguish the two causes.</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">S3</span><span class="e-title">"Key: has already been taken"</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "happens when the Values in Key column is repeated more than once… ensure Key column contains only unique values."</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">S4</span><span class="e-title">"Sheet not found or inaccessible"</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "happens if the sheet permissions are not in order… the google sheet should have 'anyone with the link' can 'view' permission. This could also occur in case the sheet is deleted."</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">S5</span><span class="e-title">"Repeated or missing headers"</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "headers which are repeated, or… columns where content is present but header is not specified… make sure headers have unique names… all columns with content have a named header."</div>
+    <figure><img src="https://github.com/user-attachments/assets/c3be861c-7281-42b5-aedb-90bd8688553d" onerror="this.classList.add('broken')" alt="Repeated or missing headers"><div class="fallback">Screenshot on docs page: sheet with a missing header.</div><figcaption>Example: content present but header missing.</figcaption></figure>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">S6</span><span class="e-title">"Media Validation Failed"</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "one or more media URLs… do not meet the required validation criteria" — must be valid URIs, return 2xx within 10s, content-type matching extension, within size limits (Images 5MB, Video/Audio 16MB, Docs 100MB, Stickers 100KB).</div>
+    <figure><img src="https://github.com/user-attachments/assets/fad98846-25f6-4d19-9f0d-0532f64d3eec" onerror="this.classList.add('broken')" alt="Media validation failed"><div class="fallback">Screenshot on docs page: Media Validation Failed.</div><figcaption>Media URL fails validation (invalid, slow, wrong type, or oversized).</figcaption></figure>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">S7</span><span class="e-title">Auto-sync failure at scale → silent data wipe</span></div>
+    <div class="e-tags"><span class="tag t-crit">Critical (silent)</span><span class="tag t-own">Owner: Glific</span></div>
+    <div class="e-doc"><b>Docs:</b> "when the sheet sync fails, the data from the sheet is first fully erased, and only in the next step the data is synced. Which means, the flows which use these sheet[s]… fail to send any content." Documented workaround routes alerts to <b>email</b>.</div>
+    <div class="e-plain">Textbook silent failure — data wiped, flows quietly stop, no in-app signal. Users built an email workaround because the product doesn't alert.</div>
+    <div class="e-fw"><b>Framework:</b> strongest case for the framework — Critical, async, fails A1 hardest. The email workaround is the proactive-push treatment, invented ad-hoc.</div>
+  </div>
+</section>
+
+<!-- ============ BILLING ============ -->
+<section class="feat" id="billing">
+  <div class="feat-head"><h2>7 · Billing / Wallet (Gupshup)</h2><span class="src">Docs: <a href="https://glific.github.io/docs/docs/FAQ/Managing%20Gupshup%20Wallet%20Balance%20and%20Suspension">FAQ → Managing Gupshup Wallet Balance and Suspension</a></span></div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">B1</span><span class="e-title">Low wallet balance email (≈ $1)</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "When the Gupshup wallet balance drops to around $1 an email is sent to the Organization… letting them know the balance is low." Threshold is configurable in Settings → Organization → Low Balance threshold.</div>
+    <div class="e-plain">One of the few proactive, out-of-app alerts today — but email-only, and tied to Gupshup's balance not Glific's UI.</div>
+    <div class="e-fw"><b>Framework:</b> already partly the proactive-push treatment; add an in-app Critical banner as balance nears zero.</div>
+    <figure><img src="https://github.com/glific/docs/assets/143380171/10aa2a07-ba85-4c3f-974a-cbdd41f71845" onerror="this.classList.add('broken')" alt="Low wallet balance warning"><div class="fallback">Screenshot on docs page: low wallet balance warning.</div><figcaption>The low wallet balance warning shown on the docs page.</figcaption></figure>
+    <figure><img src="https://github.com/glific/docs/assets/143380171/6d0e9325-b73c-497d-af42-a90c47a71f6c" onerror="this.classList.add('broken')" alt="Low balance threshold setting"><div class="fallback">Screenshot on docs page: Low Balance threshold setting.</div><figcaption>Configurable Low Balance threshold in Organization settings.</figcaption></figure>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">B2</span><span class="e-title">"the wallet balance is low" (send error below −$5)</span></div>
+    <div class="e-tags"><span class="tag t-crit">Critical</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "If the balance goes below −$5, sending messages will give an error — <b>the wallet balance is low</b>." (Gupshup extends an extra $5 buffer from $0 to −$5.)</div>
+    <div class="e-fw"><b>Framework:</b> Critical, user-fixable (recharge). Surface at the point of send + global banner, not only a per-message error.</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">B3</span><span class="e-title">"balance is not present" (Glific ← Gupshup at −$5)</span></div>
+    <div class="e-tags"><span class="tag t-crit">Critical</span><span class="tag t-own">Owner: External (Gupshup)</span></div>
+    <div class="e-doc"><b>Docs:</b> "Glific gets a <b>balance is not present</b> error from Gupshup as soon as the wallet balance… goes −$5."</div>
+    <div class="e-fw"><b>Framework:</b> the upstream signal behind B2 — name the provider; drives the suspension in B4.</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">B4</span><span class="e-title">Organisation suspended after significant errors</span></div>
+    <div class="e-tags"><span class="tag t-crit">Critical</span><span class="tag t-own">Owner: Glific + You</span></div>
+    <div class="e-doc"><b>Docs:</b> "if Glific gets a significant amount of errors, the organization will get suspended on Glific and won't be allowed to send any messages. Once suspended it won't get unsuspend automatically… even if the recharge is done… reach out to the Support Team."</div>
+    <div class="e-plain">A hard stop that doesn't self-clear on recharge — must go through support.</div>
+    <div class="e-fw"><b>Framework:</b> Critical, mixed ownership. Needs an unmissable state + explicit "contact support to reactivate" path (Needs-support owner).</div>
+  </div>
+</section>
+
+<!-- ============ LIMITS ============ -->
+<section class="feat" id="limits">
+  <div class="feat-head"><h2>8 · Messaging Limits &amp; Quality</h2><span class="src">Docs: <a href="https://glific.github.io/docs/docs/FAQ/Check%20WhatsApp%20Quality%20Rating%20and%20Messaging%20Limits">FAQ → Check WhatsApp Quality Rating and Messaging Limits</a></span></div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">M1</span><span class="e-title">Messaging limit tier reached</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: External (WhatsApp)</span></div>
+    <div class="e-doc"><b>Docs:</b> tiers cap business-initiated conversations per rolling 24h — Unverified Trial 50, Tier 1 = 1K, Tier 2 = 10K, Tier 3 = 100K, Tier 4 = unlimited. Hitting the cap blocks further initiations until the window rolls.</div>
+    <div class="e-fw"><b>Framework:</b> predictable — warn before the cap (Attention), don't just fail at the ceiling.</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">M2</span><span class="e-title">Quality rating degradation</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: You + External</span></div>
+    <div class="e-doc"><b>Docs:</b> "quality rating is based on how messages have been received… quality signals from conversations… blocks, reports and the reasons users provide when they block a business." Low quality can restrict messaging.</div>
+    <div class="e-fw"><b>Framework:</b> a slow-burn signal, not a discrete error — best surfaced as a health indicator, not a notification.</div>
+  </div>
+</section>
+
+<!-- ============ META ============ -->
+<section class="feat" id="meta">
+  <div class="feat-head"><h2>9 · Onboarding / Meta (Facebook) verification</h2><span class="src">Docs: <a href="https://glific.github.io/docs/docs/Onboarding/Facebook%20Verification%20Process%20for%20WhatsApp%20Business%20API/">Onboarding → Facebook Verification</a></span></div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">V1</span><span class="e-title">Display-name mismatch → rejected</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: External (Meta)</span></div>
+    <div class="e-doc"><b>Docs:</b> "The display name should be similar to your brand identity and not different like Glific Two-Way Communication can't be GTWC. <b>GTWC will get rejected.</b>"</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">V2</span><span class="e-title">Business verification rejected (document mismatch)</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: External (Meta)</span></div>
+    <div class="e-doc"><b>Docs:</b> "using Certificate of registration is highly recommended to not get the approval process rejected. Please make sure your provided business details exactly match with the detail in the document."</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">V3</span><span class="e-title">App name — no spaces/special chars, immutable</span></div>
+    <div class="e-tags"><span class="tag t-info">Info</span><span class="tag t-sync">Sync/inline</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "Enter an app name (No space or special characters allowed)… it cannot be changed once setup is completed."</div>
+    <div class="e-fw"><b>Framework:</b> permanence + validation — inline validation plus visible friction before commit.</div>
+  </div>
+</section>
+
+<!-- ============ EXOTEL ============ -->
+<section class="feat" id="exotel">
+  <div class="feat-head"><h2>10 · Exotel integration</h2><span class="src">Docs: <a href="https://glific.github.io/docs/docs/Integrations/Setting%20up%20Exotel/">Integrations → Setting up Exotel</a></span></div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">X1</span><span class="e-title">Opt-in not set → "no HSM template can be sent"</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> setting the opt-in flag to true "is essential for the next step. <b>Without this, no HSM template can be sent.</b>"</div>
+    <div class="e-fw"><b>Framework:</b> a silent precondition — nothing tells you why sends fail if opt-in wasn't set. Surface as a specific reason on the send.</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">X2</span><span class="e-title">Missed-call webhook fails → contact routed to "failure" list</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: Glific + External</span></div>
+    <div class="e-doc"><b>Docs:</b> create "2 lists – success and failure (success is for those whose missed call returned a response from Glific server successfully and failure for where it fails)"; "Monitor the failed calls list weekly."</div>
+    <div class="e-fw"><b>Framework:</b> failures land in an Exotel-side list the PM must remember to check weekly — no in-Glific signal.</div>
+  </div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">X3</span><span class="e-title">Prepaid balance expiry → call forwarding breaks</span></div>
+    <div class="e-tags"><span class="tag t-att">Attention</span><span class="tag t-own">Owner: You</span></div>
+    <div class="e-doc"><b>Docs:</b> "If the balance expires, and then you recharge, the call forwarding is broken… disable call forwarding… then re-enable after 5 minutes. All missed calls in this downtime are lost."</div>
+    <div class="e-fw"><b>Framework:</b> a silent data-loss window; no alert exists — candidate for proactive reminder before expiry.</div>
+  </div>
+</section>
+
+<!-- ============ ACCOUNT ============ -->
+<section class="feat" id="account">
+  <div class="feat-head"><h2>11 · Account lifecycle</h2><span class="src">Docs: <a href="https://glific.github.io/docs/docs/FAQ/Managing%20an%20Organization's%20Glific%20Account:%20Suspension%20and%20Deletion">FAQ → Account Suspension and Deletion</a></span></div>
+
+  <div class="e">
+    <div class="e-head"><span class="e-id">L1</span><span class="e-title">Account in Suspension mode — access restricted</span></div>
+    <div class="e-tags"><span class="tag t-crit">Critical</span><span class="tag t-own">Owner: Glific</span></div>
+    <div class="e-doc"><b>Docs:</b> in Suspension mode "Access to the Glific platform will be restricted — no login, flow creation, or data usage is permitted" (data still in BigQuery; ₹1500+tax/month maintenance).</div>
+    <div class="e-fw"><b>Framework:</b> a whole-account state, not a single error; if a user can't log in, the explanation must reach them out-of-app (email) with a reactivation path.</div>
+  </div>
+</section>
+
+<!-- ============ GAPS ============ -->
+<div class="feat-head" id="gaps"><h2>12 · Known but undocumented (not on the docs site)</h2></div>
+<div class="gap">
+  <h3>Errors Glific handles that the user-facing docs don't explain</h3>
+  <p style="font-size:14px;margin:0 0 6px">From Glific's engineering record (GitHub issues / changelogs) — real, user-affecting, but absent from the docs a Programme Manager would consult:</p>
+  <ul>
+    <li><b>1002</b> — "Number does not exist on WhatsApp" (delivery)</li>
+    <li><b>471</b> — "Message failed to send because there are restrictions" (delivery)</li>
+    <li><b>1003</b> — "Unable to send message — check your wallet balance" (delivery)</li>
+    <li><b>1006</b> — "user is inactive for session message and not opted in for template message" (delivery)</li>
+    <li><b>1010</b> — "Invalid Media Url" (delivery)</li>
+    <li><b>2000</b> — "Number of parameters does not match the expected number of params" (delivery)</li>
+    <li><b>1026</b> — "receiver is on a version of WhatsApp that does not support this message" (delivery)</li>
+  </ul>
+  <p style="font-size:13.5px;color:#7a2020;margin:10px 0 0">Also known but undocumented: the daily-limit behaviour where WABA rejects HSMs, Glific suspends cron jobs for the rest of the day, and a frontend message informs the NGO. That the errors most likely to stop a broadcast are the least explained to the people running broadcasts is itself the headline finding.</p>
+</div>
+
+<footer>
+  <p><b>Sources (official Glific documentation):</b>
+    <a href="https://glific.github.io/docs/docs/Product%20Features/Notifications/">Notifications</a> ·
+    <a href="https://glific.github.io/docs/docs/Product%20Features/Chats">Chats</a> ·
+    <a href="https://glific.github.io/docs/docs/Product%20Features/HSM%20Templates/">HSM Templates</a> ·
+    <a href="https://glific.github.io/docs/docs/Product%20Features/Interactive%20Messages/">Interactive Messages</a> ·
+    <a href="https://glific.github.io/docs/docs/Product%20Features/Flows/Flow%20Actions/Call%20a%20webhook/">Call a webhook</a> ·
+    <a href="https://glific.github.io/docs/docs/FAQ/Why%20is%20the%20google%20sheet%20sync%20failing">Sheet sync failing</a> ·
+    <a href="https://glific.github.io/docs/docs/Use%20Cases/Solving%20For%20Sheet%20Sync%20Failures%20Issues/">Sheet Sync Failures</a> ·
+    <a href="https://glific.github.io/docs/docs/FAQ/Managing%20Gupshup%20Wallet%20Balance%20and%20Suspension">Wallet Balance &amp; Suspension</a> ·
+    <a href="https://glific.github.io/docs/docs/FAQ/Check%20WhatsApp%20Quality%20Rating%20and%20Messaging%20Limits">Messaging Limits &amp; Quality</a> ·
+    <a href="https://glific.github.io/docs/docs/Onboarding/Facebook%20Verification%20Process%20for%20WhatsApp%20Business%20API/">Facebook Verification</a> ·
+    <a href="https://glific.github.io/docs/docs/Integrations/Setting%20up%20Exotel/">Exotel</a> ·
+    <a href="https://glific.github.io/docs/docs/FAQ/Managing%20an%20Organization's%20Glific%20Account:%20Suspension%20and%20Deletion">Account Suspension &amp; Deletion</a>
+  </p>
+  <p>Screenshots are the images embedded in those docs pages (GitHub-hosted). If one doesn't load here, its captioned fallback shows and the source page has it in place. The "known but undocumented" codes come from Glific GitHub issue #2046 and public changelogs, included per the request for documented <i>and</i> known errors.</p>
+</footer>
+
+</div>
+</body>
+</html>

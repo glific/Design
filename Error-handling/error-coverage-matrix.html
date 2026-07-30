@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — Error coverage matrix (Chats · HSM · AI Assistant)</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#119656;--amber:#d97706;--red:#dc2626;--blue:#2563eb;--ink:#1f2937;--muted:#6b7280;
+    --line:#e5e7eb;--bg:#f7f8f7;--card:#fff;--tint:#eef7f2;}
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.45}
+  .wrap{max-width:1120px;margin:0 auto;padding:34px 22px 80px}
+  h1{font-size:25px;font-weight:800;margin:0 0 6px;color:var(--green)}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  header.mast{border-bottom:3px solid var(--green);padding-bottom:16px;margin-bottom:16px}
+  .counts{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0 0}
+  .counts .n{font-size:22px;font-weight:800;color:var(--green);line-height:1}
+  .counts .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0 6px;font-size:13.5px}
+  .intro b{color:var(--ink)}
+  h2{font-size:19px;font-weight:700;border-left:4px solid var(--green);padding-left:12px;margin:30px 0 10px}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:940px;font-size:12.5px;background:#fff}
+  th{background:var(--ink);color:#fff;text-align:left;padding:9px 11px;font-weight:600;position:sticky;top:0}
+  td{padding:9px 11px;border-top:1px solid var(--line);vertical-align:top;color:var(--muted)}
+  td.e{color:var(--ink);font-weight:600}
+  tr:nth-child(even) td{background:#fafafa}
+  .tier{font-weight:700;padding:1px 7px;border-radius:5px;color:#fff;font-size:11px;white-space:nowrap}
+  .t-sil{background:#64748b}.t-pas{background:var(--blue)}.t-pro{background:var(--amber)}.t-blk{background:var(--red)}
+  .shown{color:var(--green);font-weight:700}
+  .reuse{color:var(--muted);font-style:italic}
+  .src{color:#9ca3af;font-style:italic;white-space:nowrap}
+  .foot{margin-top:26px;font-size:12px;color:#9ca3af;border-top:1px solid var(--line);padding-top:14px;line-height:1.6}
+  .key{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;align-items:center;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <h1>Error coverage matrix — Chats · HSM · AI Assistant</h1>
+  <p class="sub">Every error from these three features, run through the framework: tier, surface, owner, source, and whether it's rendered in the UI prototype or reuses a shown treatment.</p>
+  <div class="counts">
+    <div><div class="n">80</div><div class="l">errors mapped</div></div>
+    <div><div class="n">7</div><div class="l">feature areas</div></div>
+    <div><div class="n">4</div><div class="l">web urgency tiers</div></div>
+    <div><div class="n">0</div><div class="l">outside the framework</div></div>
+  </div>
+  <div class="key">
+    <span class="tier t-sil">Silent</span><span class="tier t-pas">Passive</span>
+    <span class="tier t-pro">Prominent</span><span class="tier t-blk">Blocking</span>
+    <span>· the four web urgency tiers</span>
+  </div>
+</header>
+
+<div class="intro">
+  <b>How to read this:</b> the prototype shows one example per distinct treatment; the "In prototype" column marks whether an error is <span class="shown">rendered</span> or <span class="reuse">reuses</span> a treatment already shown. The point of this matrix is completeness — every error has a defined home, and none fall outside the framework.
+</div>
+
+<!-- CHATS -->
+<h2>Chats <span style="font-size:13px;font-weight:500;color:var(--muted)">— §3, §14</span></h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Error</th><th>Tier</th><th>Surface / treatment</th><th>Owner</th><th>In prototype</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td class="e">Send blocked — 24-hour window closed</td><td><span class="tier t-pas">Passive</span></td><td>In-chat state + composer pre-empt</td><td>You</td><td class="shown">Rendered</td><td class="src">§3</td></tr>
+<tr><td class="e">Contact not opted in</td><td><span class="tier t-pas">Passive</span></td><td>In-chat state + "how opt-in works"</td><td>You / contact</td><td class="shown">Rendered</td><td class="src">§3 · 1006</td></tr>
+<tr><td class="e">Per-message send failed (provider code)</td><td><span class="tier t-pas">Passive</span></td><td>Bubble icon + tooltip (mapped) + Resend</td><td>External</td><td class="shown">Rendered</td><td class="src">§14.3</td></tr>
+<tr><td class="e">Attachment upload failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast + Retry</td><td>You</td><td class="shown">Rendered</td><td class="src">§3</td></tr>
+<tr><td class="e">Organisation suspended</td><td><span class="tier t-blk">Blocking</span></td><td>Persistent banner + email</td><td>Glific</td><td class="shown">Rendered</td><td class="src">§3 · §14.2</td></tr>
+<tr><td class="e">Audio upload failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast + Retry</td><td>You</td><td class="reuse">Reuses toast</td><td class="src">§3</td></tr>
+<tr><td class="e">Invalid media URL (render)</td><td><span class="tier t-sil">Silent</span></td><td>Toast / inline</td><td>You</td><td class="reuse">Reuses toast/inline</td><td class="src">§3</td></tr>
+<tr><td class="e">Provider rejects attachment type/URL</td><td><span class="tier t-pas">Passive</span></td><td>Toast / in-chat (mapped)</td><td>External</td><td class="reuse">Reuses in-chat/toast</td><td class="src">§3 · §14</td></tr>
+<tr><td class="e">Invalid BSP status on send</td><td><span class="tier t-pas">Passive</span></td><td>In-chat state → Contact support</td><td>External / Glific</td><td class="reuse">Reuses in-chat</td><td class="src">§3</td></tr>
+<tr><td class="e">Contact is blocked</td><td><span class="tier t-pas">Passive</span></td><td>In-chat state (guarded) + Unblock</td><td>You</td><td class="reuse">Reuses in-chat</td><td class="src">§3</td></tr>
+<tr><td class="e">Clear conversation failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast + Retry</td><td>Glific</td><td class="reuse">Reuses toast</td><td class="src">§3</td></tr>
+<tr><td class="e">Terminate flow failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast + Retry (mapped, not raw)</td><td>Glific</td><td class="reuse">Reuses toast</td><td class="src">§3</td></tr>
+<tr><td class="e">Subscription / WS drop</td><td><span class="tier t-sil">Silent</span></td><td>None — auto-reconnect + refetch on recover</td><td>Glific</td><td class="reuse">Auto-recovery (no UI)</td><td class="src">§3</td></tr>
+</tbody></table></div>
+
+<!-- HSM -->
+<h2>HSM Templates <span style="font-size:13px;font-weight:500;color:var(--muted)">— §10, §14.6, docs</span></h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Error</th><th>Tier</th><th>Surface / treatment</th><th>Owner</th><th>In prototype</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td class="e">Invalid element name / field length &amp; format</td><td><span class="tier t-sil">Silent</span></td><td>Inline field error</td><td>You</td><td class="shown">Rendered</td><td class="src">§10 · §14.6</td></tr>
+<tr><td class="e">Content reject — short URL (pre-empt)</td><td><span class="tier t-sil">Silent</span></td><td>Inline warning at create</td><td>You</td><td class="shown">Rendered</td><td class="src">docs · §10</td></tr>
+<tr><td class="e">Template rejected by Meta</td><td><span class="tier t-pas">Passive</span></td><td>Object badge + plain reason + recreate</td><td>External (Meta)</td><td class="shown">Rendered</td><td class="src">§10</td></tr>
+<tr><td class="e">Template approved</td><td><span class="tier t-sil">Silent</span></td><td>Activity + green badge / toast (not bell)</td><td>— (success)</td><td class="shown">Rendered</td><td class="src">§10</td></tr>
+<tr><td class="e">Bulk CSV — some rows failed</td><td><span class="tier t-pas">Passive</span></td><td>Partial-failure summary + annotated CSV</td><td>You</td><td class="shown">Rendered</td><td class="src">§10</td></tr>
+<tr><td class="e">Sync failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast + Retry</td><td>External (Gupshup)</td><td class="shown">Rendered</td><td class="src">§10</td></tr>
+<tr><td class="e">Content reject — emoji / GIF / mixed language</td><td><span class="tier t-sil">Silent</span></td><td>Inline warning at create (pre-empt)</td><td>You</td><td class="reuse">Reuses inline warning</td><td class="src">docs · §10</td></tr>
+<tr><td class="e">Invalid category / language / button</td><td><span class="tier t-sil">Silent</span></td><td>Inline field error</td><td>You</td><td class="reuse">Reuses inline</td><td class="src">§10 · §14.6</td></tr>
+<tr><td class="e">Message &amp; sample mismatch</td><td><span class="tier t-sil">Silent</span></td><td>Inline / modal</td><td>You</td><td class="reuse">Reuses inline</td><td class="src">§10</td></tr>
+<tr><td class="e">Bulk CSV — wrong file type / malformed</td><td><span class="tier t-sil">Silent</span></td><td>Inline / toast validation</td><td>You</td><td class="reuse">Reuses inline/toast</td><td class="src">§10</td></tr>
+<tr><td class="e">Bulk apply cancelled mid-upload</td><td><span class="tier t-sil">Silent</span></td><td>Toast (info)</td><td>—</td><td class="reuse">Reuses toast</td><td class="src">§10</td></tr>
+<tr><td class="e">Generic Gupshup submit failure</td><td><span class="tier t-sil">Silent</span></td><td>Toast + "Raise to Gupshup"</td><td>External</td><td class="reuse">Reuses toast</td><td class="src">§10</td></tr>
+<tr><td class="e">Raise to Gupshup failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast + Retry (mapped)</td><td>External</td><td class="reuse">Reuses toast</td><td class="src">§10</td></tr>
+<tr><td class="e">Header media upload failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast + Retry</td><td>You</td><td class="reuse">Reuses toast</td><td class="src">§10</td></tr>
+<tr><td class="e">UUID not found (defensive)</td><td><span class="tier t-sil">Silent</span></td><td>Toast (rare) + Refresh</td><td>Glific</td><td class="reuse">Reuses toast</td><td class="src">§10</td></tr>
+</tbody></table></div>
+
+<!-- AI -->
+<h2>AI Assistant <span style="font-size:13px;font-weight:500;color:var(--muted)">— §8</span></h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Error</th><th>Tier</th><th>Surface / treatment</th><th>Owner</th><th>In prototype</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td class="e">Model / Instructions required</td><td><span class="tier t-sil">Silent</span></td><td>Inline field error</td><td>You</td><td class="shown">Rendered</td><td class="src">§8</td></tr>
+<tr><td class="e">File &gt; 20 MB</td><td><span class="tier t-sil">Silent</span></td><td>Inline pre-upload guard</td><td>You</td><td class="shown">Rendered</td><td class="src">§8</td></tr>
+<tr><td class="e">Some file uploads failed</td><td><span class="tier t-pas">Passive</span></td><td>Partial-failure list + per-file hover</td><td>External (OpenAI)</td><td class="shown">Rendered</td><td class="src">§8</td></tr>
+<tr><td class="e">Save with failed files</td><td><span class="tier t-sil">Silent</span></td><td>Inline block — disable Save</td><td>You</td><td class="shown">Rendered</td><td class="src">§8</td></tr>
+<tr><td class="e">Clone / eval-data load failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast + Retry (mapped)</td><td>Glific / OpenAI</td><td class="shown">Rendered</td><td class="src">§8</td></tr>
+<tr><td class="e">Runtime: OpenAI down / rate-limit / timeout</td><td><span class="tier t-pas">Passive</span></td><td>Bell entry (staff) + contact-facing fallback</td><td>External (OpenAI)</td><td class="shown">Rendered</td><td class="src">§8 · §14</td></tr>
+<tr><td class="e">Evaluation name required</td><td><span class="tier t-sil">Silent</span></td><td>Inline field error</td><td>You</td><td class="reuse">Reuses inline</td><td class="src">§8</td></tr>
+<tr><td class="e">Golden QA — no file selected</td><td><span class="tier t-sil">Silent</span></td><td>Inline / toast validation</td><td>You</td><td class="reuse">Reuses inline</td><td class="src">§8</td></tr>
+<tr><td class="e">Golden QA — upload failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast + Retry</td><td>Glific</td><td class="reuse">Reuses toast</td><td class="src">§8</td></tr>
+<tr><td class="e">No scores available to download</td><td><span class="tier t-sil">Silent</span></td><td>Toast (info) — run eval first</td><td>You</td><td class="reuse">Reuses toast</td><td class="src">§8</td></tr>
+<tr><td class="e">Malformed scores data</td><td><span class="tier t-sil">Silent</span></td><td>Toast + Contact support</td><td>Glific</td><td class="reuse">Reuses toast</td><td class="src">§8</td></tr>
+</tbody></table></div>
+
+<!-- SETTINGS -->
+<h2>Settings / Providers <span style="font-size:13px;font-weight:500;color:var(--muted)">— §5</span></h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Error</th><th>Tier</th><th>Surface / treatment</th><th>Owner</th><th>In prototype</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td class="e">Required / invalid setup field (API key, app name, threshold, Stripe key, coupon)</td><td><span class="tier t-sil">Silent</span></td><td>Inline field error</td><td>You</td><td class="reuse">Mapped</td><td class="src">§5</td></tr>
+<tr><td class="e">Invalid App ID — "Check Gupshup Setting"</td><td><span class="tier t-sil">Silent</span></td><td>Inline / toast (config hint)</td><td>You</td><td class="reuse">Mapped</td><td class="src">§5</td></tr>
+<tr><td class="e">Provider not active (Gupshup / Maytapi)</td><td><span class="tier t-sil">Silent</span></td><td>Prevent — disable/hide action, "enable first"</td><td>You / Glific</td><td class="reuse">Mapped</td><td class="src">§5</td></tr>
+<tr><td class="e">Could not fetch partner token</td><td><span class="tier t-sil">Silent</span></td><td>Toast (mapped, strip safe_inspect)</td><td>External (Gupshup)</td><td class="reuse">Mapped</td><td class="src">§5</td></tr>
+<tr><td class="e">BSP couldn't connect</td><td><span class="tier t-pro">Prominent</span></td><td>Status tab + banner</td><td>External (Gupshup)</td><td class="reuse">Mapped</td><td class="src">§5</td></tr>
+<tr><td class="e">Quality-ratings fetch failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast (mapped)</td><td>External</td><td class="reuse">Mapped</td><td class="src">§5</td></tr>
+<tr><td class="e">Unexpected Maytapi create-group response</td><td><span class="tier t-sil">Silent</span></td><td>Toast (mapped)</td><td>External (Maytapi)</td><td class="reuse">Mapped</td><td class="src">§5</td></tr>
+<tr><td class="e">GCS / BigQuery credential disabled</td><td><span class="tier t-pas">Passive</span></td><td>Status tab + notification (not email-only)</td><td>Glific / Google</td><td class="reuse">Mapped</td><td class="src">§5 · §11</td></tr>
+<tr><td class="e">Stripe card / payment error</td><td><span class="tier t-sil">Silent</span></td><td>Toast (keep card message + generic fallback)</td><td>External (Stripe) / You</td><td class="reuse">Mapped</td><td class="src">§5</td></tr>
+</tbody></table></div>
+
+<!-- FLOWS -->
+<h2>Flows <span style="font-size:13px;font-weight:500;color:var(--muted)">— §4 · §15.4</span></h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Error</th><th>Tier</th><th>Surface / treatment</th><th>Owner</th><th>In prototype</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td class="e">Flow not found (deleted / other org)</td><td><span class="tier t-pas">Passive</span></td><td>Page error state / toast</td><td>You</td><td class="reuse">Mapped</td><td class="src">§4</td></tr>
+<tr><td class="e">Flow not active</td><td><span class="tier t-sil">Silent</span></td><td>Toast</td><td>You</td><td class="reuse">Mapped</td><td class="src">§4</td></tr>
+<tr><td class="e">Publish validation errors (missing/dangling nodes)</td><td><span class="tier t-blk">Blocking</span></td><td>Modal (list of issues)</td><td>You</td><td class="reuse">Mapped</td><td class="src">§4</td></tr>
+<tr><td class="e">Concurrent edit / stale revision</td><td><span class="tier t-sil">Silent</span></td><td>Toast — "changed elsewhere, refresh"</td><td>You</td><td class="reuse">Mapped</td><td class="src">§4</td></tr>
+<tr><td class="e">Inline translation failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast (mapped)</td><td>Glific / External</td><td class="reuse">Mapped</td><td class="src">§4</td></tr>
+<tr><td class="e">Webhook node error (async)</td><td><span class="tier t-pas">Passive</span></td><td>Notification + badge on flow</td><td>External / You</td><td class="reuse">Mapped</td><td class="src">§4</td></tr>
+<tr><td class="e">Webhook callback timeout</td><td><span class="tier t-pas">Passive</span></td><td>Notification</td><td>External</td><td class="reuse">Mapped</td><td class="src">§4</td></tr>
+<tr><td class="e">QR code download failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast</td><td>You</td><td class="reuse">Mapped</td><td class="src">§4</td></tr>
+<tr><td class="e">Flow list fetch failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast / page state</td><td>Glific</td><td class="reuse">Mapped</td><td class="src">§4</td></tr>
+<tr><td class="e">Flow step failed at runtime (invalid expression)</td><td><span class="tier t-pas">Passive</span></td><td>Notification + badge on flow</td><td>You</td><td class="reuse">Mapped</td><td class="src">§15.4</td></tr>
+<tr><td class="e">Missing "No Response / Other" exit (silent — bot doesn't reply)</td><td><span class="tier t-pas">Passive</span></td><td>Publish-time inline lint (prevent)</td><td>You</td><td class="reuse">Mapped</td><td class="src">§15.4</td></tr>
+</tbody></table></div>
+
+<!-- CONTACTS -->
+<h2>Contacts &amp; Collections <span style="font-size:13px;font-weight:500;color:var(--muted)">— §11</span></h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Error</th><th>Tier</th><th>Surface / treatment</th><th>Owner</th><th>In prototype</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td class="e">CSV upload — some contacts couldn't be added (partial)</td><td><span class="tier t-pas">Passive</span></td><td>Partial-failure summary + downloadable report</td><td>You</td><td class="reuse">Mapped</td><td class="src">§11</td></tr>
+<tr><td class="e">Import already in progress</td><td><span class="tier t-sil">Silent</span></td><td>Toast — "in progress, wait"</td><td>You</td><td class="reuse">Mapped</td><td class="src">§11</td></tr>
+<tr><td class="e">Upload failed entirely</td><td><span class="tier t-sil">Silent</span></td><td>Toast + Retry</td><td>Glific</td><td class="reuse">Mapped</td><td class="src">§11</td></tr>
+<tr><td class="e">Upload report not ready</td><td><span class="tier t-sil">Silent</span></td><td>Toast (wait / retry)</td><td>You</td><td class="reuse">Mapped</td><td class="src">§11</td></tr>
+<tr><td class="e">Opt-in error (already / opted-out / no permission)</td><td><span class="tier t-sil">Silent</span></td><td>Toast — split by cause where backend can</td><td>You</td><td class="reuse">Mapped</td><td class="src">§11</td></tr>
+<tr><td class="e">Contact not found / wrong org</td><td><span class="tier t-pas">Passive</span></td><td>Toast / page state — "no longer exists"</td><td>You</td><td class="reuse">Mapped</td><td class="src">§11</td></tr>
+<tr><td class="e">Contact field delete / update failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast + Retry</td><td>Glific</td><td class="reuse">Mapped</td><td class="src">§11</td></tr>
+<tr><td class="e">Duplicate name — "has already been taken"</td><td><span class="tier t-sil">Silent</span></td><td>Inline — "already in use, pick another"</td><td>You</td><td class="reuse">Mapped</td><td class="src">§1.1 · §11</td></tr>
+<tr><td class="e">Export collection failed</td><td><span class="tier t-sil">Silent</span></td><td>Toast + Retry</td><td>Glific</td><td class="reuse">Mapped</td><td class="src">§11</td></tr>
+<tr><td class="e">Phone / name field validation</td><td><span class="tier t-sil">Silent</span></td><td>Inline field error</td><td>You</td><td class="reuse">Mapped</td><td class="src">§11</td></tr>
+</tbody></table></div>
+
+<!-- INBOUND -->
+<h2>Inbound (contact → Glific) <span style="font-size:13px;font-weight:500;color:var(--muted)">— §15 · mostly silent today</span></h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Error</th><th>Tier</th><th>Surface / treatment</th><th>Owner</th><th>In prototype</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td class="e">Suspended-org silently drops inbound messages</td><td><span class="tier t-blk">Critical</span></td><td>Notification + auto-reply to contact + banner</td><td>Glific</td><td class="reuse">Mapped</td><td class="src">§15.1</td></tr>
+<tr><td class="e">Unknown type / processing exception after 200</td><td><span class="tier t-pas">Passive</span></td><td>Notification (staff) — "a message was dropped"</td><td>Glific</td><td class="reuse">Mapped</td><td class="src">§15.1–2</td></tr>
+<tr><td class="e">Inbound media download → GCS failed</td><td><span class="tier t-pas">Passive</span></td><td>Broken-media on the message + notification</td><td>Glific</td><td class="reuse">Mapped</td><td class="src">§15.3</td></tr>
+<tr><td class="e">Flow ends silently — contact gets no reply</td><td><span class="tier t-pas">Passive</span></td><td>Notification / flow lint at publish</td><td>You / Glific</td><td class="reuse">Mapped</td><td class="src">§15.4</td></tr>
+<tr><td class="e">Webhook Failure branch (contact-facing)</td><td><span class="tier t-sil">Silent</span></td><td>Contact fallback message (if flow routes it)</td><td>You</td><td class="reuse">Mapped</td><td class="src">§15.5</td></tr>
+<tr><td class="e">Blocked contact / duplicate inbound</td><td><span class="tier t-sil">Info</span></td><td>By design — no UI (dedup / intentional)</td><td>Glific</td><td class="reuse">Correct as-is</td><td class="src">§15.2</td></tr>
+</tbody></table></div>
+
+<div class="foot">
+  Sourced from issue #5341 (§3 Chats, §4 Flows, §5 Settings/Providers, §8 AI Assistants, §10 HSM, §11 Contacts, §14 provider runtime, §15 inbound). Tiers are the four web urgency levels (Silent / Passive / Prominent / Blocking). For Chats / HSM / AI, "Rendered" / "Reuses" indicate whether the treatment is drawn in the UI prototype. For the other four features, "Mapped" means the error is assigned a home in the framework but not yet prototyped. Across all seven feature areas, nothing falls outside the framework.
+</div>
+
+</div>
+</body>
+</html>

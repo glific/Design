@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — Error UI component spec</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#119656;--amber:#d97706;--red:#dc2626;--blue:#2563eb;--purple:#7c3aed;--teal:#0f766e;
+    --ink:#1f2937;--muted:#6b7280;--faint:#9aa0a6;--line:#e5e7eb;--bg:#f7f8f7;--card:#fff;--tint:#eef7f2;}
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.45}
+  .wrap{max-width:1160px;margin:0 auto;padding:34px 22px 80px}
+  h1{font-size:26px;font-weight:800;margin:0 0 6px;color:var(--green)}
+  .sub{color:var(--muted);font-size:14.5px;margin:0}
+  header.mast{border-bottom:3px solid var(--green);padding-bottom:18px;margin-bottom:16px}
+
+  .props{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 6px}
+  @media(max-width:720px){.props{grid-template-columns:1fr}}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  .pcard h3{margin:0 0 6px;font-size:15px}
+  .pcard p{margin:0;font-size:13px;color:var(--muted)}
+  .pcard b.a{color:var(--blue)} .pcard b.b{color:var(--teal)} .pcard b.c{color:var(--red)} .pcard b.d{color:var(--green)}
+
+  h2{font-size:19px;font-weight:700;border-left:4px solid var(--green);padding-left:12px;margin:32px 0 10px}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:1000px;font-size:12.5px;background:#fff}
+  th{background:var(--ink);color:#fff;text-align:left;padding:10px 12px;font-weight:600;position:sticky;top:0}
+  td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top;color:var(--muted)}
+  td.el{color:var(--ink);font-weight:700;white-space:nowrap}
+  td.el small{display:block;font-weight:400;color:var(--faint);font-size:11px;margin-top:3px}
+  tr:nth-child(even) td{background:#fafafa}
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 7px;white-space:nowrap}
+  .persist{background:#e6f0ff;color:#1d4ed8}.transient{background:#fef3e6;color:#b45f06}
+  .block{background:#fdeaea;color:var(--red)}.nonblock{background:#e9f7ef;color:var(--green)}
+  .tier{display:inline-block;font-size:10px;font-weight:700;color:#fff;border-radius:5px;padding:1px 7px}
+  .t-sil{background:#64748b}.t-pas{background:var(--blue)}.t-pro{background:var(--amber)}.t-blk{background:var(--red)}
+  td .avoid{color:#9a3b3b}
+
+  .qmap td.et{color:var(--ink);font-weight:600}
+  .qmap .arrow{color:var(--green);font-weight:700}
+  .rule{background:var(--tint);border:1px solid #cfe6da;border-radius:12px;padding:16px 20px;margin-top:14px;font-size:13.5px}
+  .rule ol{margin:8px 0 0;padding-left:20px}.rule li{margin:6px 0}
+  .foot{margin-top:28px;font-size:12px;color:var(--faint);border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <h1>Error UI component spec</h1>
+  <p class="sub">Every error/message UI element defined once: what it is, whether it's transient or persistent, whether it blocks, and exactly which error types it's for. The implementation reference beneath the framework's five treatments.</p>
+</header>
+
+<div class="props">
+  <div class="pcard"><h3>Property 1 — does it stay?</h3>
+    <p><b class="a">Persistent</b> = stays until resolved or dismissed (inline errors, badges, banners, the log). <b class="b">Transient</b> = disappears on its own (toasts). Rule of thumb: anything needing action is persistent; a confirmation is transient.</p></div>
+  <div class="pcard"><h3>Property 2 — does it block?</h3>
+    <p><b class="c">Blocking</b> = the user must deal with it before continuing (modals). <b class="d">Non-blocking</b> = visible but doesn't stop them. Reserve blocking for cases where continuing would be wrong.</p></div>
+</div>
+
+<!-- MAIN SPEC -->
+<h2>The components</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Element</th><th>Persist</th><th>Block</th><th>Scope</th><th>Tier</th><th>Use for (error types)</th><th>Don't use for</th></tr></thead>
+<tbody>
+<tr>
+  <td class="el">Inline field error<small>Yup / Formik</small></td>
+  <td><span class="tag persist">Persistent</span></td><td><span class="tag nonblock">Non-blocking*</span></td>
+  <td>Field</td><td><span class="tier t-sil">Silent</span></td>
+  <td><b>Validation</b> the user can fix on the spot — required, format, length, range.</td>
+  <td class="avoid">Async or provider-side errors (they aren't at the field).</td>
+</tr>
+<tr>
+  <td class="el">Inline callout / alert<small>in-form box</small></td>
+  <td><span class="tag persist">Persistent</span></td><td><span class="tag nonblock">Non-blocking</span></td>
+  <td>Form / section</td><td><span class="tier t-sil">Silent</span></td>
+  <td>A warning about the whole action, incl. <b>pre-empt</b> ("short links get rejected") and permanence notes.</td>
+  <td class="avoid">Transient confirmations.</td>
+</tr>
+<tr>
+  <td class="el">Toast / snackbar<small>setNotification</small></td>
+  <td><span class="tag transient">Transient</span></td><td><span class="tag nonblock">Non-blocking</span></td>
+  <td>Global overlay</td><td><span class="tier t-sil">Silent</span></td>
+  <td><b>Success</b> confirmations and non-fatal, <b>recoverable</b> failures (upload/sync failed → Retry).</td>
+  <td class="avoid">Critical, org-level, or anything that must persist. (Overused today.)</td>
+</tr>
+<tr>
+  <td class="el">Modal / dialog<small>ErrorHandler</small></td>
+  <td><span class="tag transient">Transient</span></td><td><span class="tag block">Blocking</span></td>
+  <td>Global</td><td><span class="tier t-blk">Blocking</span></td>
+  <td>Must-acknowledge failures (validation-error arrays on publish, network) and destructive <b>confirmations</b>.</td>
+  <td class="avoid">Routine feedback (too heavy); raw error strings.</td>
+</tr>
+<tr>
+  <td class="el">Object status badge<small>on a row / card</small></td>
+  <td><span class="tag persist">Persistent</span></td><td><span class="tag nonblock">Non-blocking</span></td>
+  <td>Object</td><td><span class="tier t-pas">Passive</span></td>
+  <td>An <b>async state on a specific object</b> — template Approved/Rejected, flow error, broadcast partial.</td>
+  <td class="avoid">One-off events with no home object.</td>
+</tr>
+<tr>
+  <td class="el">In-chat message state<small>bubble icon + tooltip</small></td>
+  <td><span class="tag persist">Persistent</span></td><td><span class="tag nonblock">Non-blocking</span></td>
+  <td>Message / contact</td><td><span class="tier t-pas">Passive</span></td>
+  <td>Per-message chat state — <b>not delivered, not opted in, session closed</b>.</td>
+  <td class="avoid">Showing the raw provider reason (map it to friendly copy).</td>
+</tr>
+<tr>
+  <td class="el">Page / section error state<small>ErrorPage · ErrorBoundary</small></td>
+  <td><span class="tag persist">Persistent</span></td><td><span class="tag block">Blocking in place</span></td>
+  <td>Page / panel</td><td><span class="tier t-blk">Blocking</span></td>
+  <td>A page or panel that <b>can't load</b>, or an uncaught crash — Refresh / Retry / route away.</td>
+  <td class="avoid">Exposing stack traces.</td>
+</tr>
+<tr>
+  <td class="el">Persistent banner<small>app-wide (to build)</small></td>
+  <td><span class="tag persist">Persistent</span></td><td><span class="tag nonblock">Non-blocking</span></td>
+  <td>App / page</td><td><span class="tier t-pro">Prominent</span></td>
+  <td><b>Org-level states that persist</b> — balance low, rate-limit paused, suspended, connection dropped.</td>
+  <td class="avoid">Per-object or one-off errors (use a badge/notification).</td>
+</tr>
+<tr>
+  <td class="el">Notification entry<small>the bell / page</small></td>
+  <td><span class="tag persist">Persistent</span></td><td><span class="tag nonblock">Non-blocking</span></td>
+  <td>Notifications page</td><td><span class="tier t-pas">Passive</span></td>
+  <td>Async <b>errors &amp; warnings</b> needing follow-up — rejections, delivery failures, flow errors. The durable log.</td>
+  <td class="avoid">Info / Success (that's Activity).</td>
+</tr>
+<tr>
+  <td class="el">Activity entry<small>feed + object history</small></td>
+  <td><span class="tag persist">Persistent (quiet)</span></td><td><span class="tag nonblock">Non-blocking</span></td>
+  <td>Activity / object</td><td><span class="tier t-sil">Silent</span></td>
+  <td><b>Info &amp; Success</b> non-errors — approved, synced, reclassified, submitted. No badge.</td>
+  <td class="avoid">Anything that needs action.</td>
+</tr>
+<tr>
+  <td class="el">Status indicator<small>nav line + Status tab</small></td>
+  <td><span class="tag persist">Persistent</span></td><td><span class="tag nonblock">Non-blocking</span></td>
+  <td>Nav / status page</td><td><span class="tier t-pas">Passive</span></td>
+  <td><b>System &amp; connection health</b> — 3rd-party connections, wallet, messaging limits / quality.</td>
+  <td class="avoid">One-off action items (use a notification).</td>
+</tr>
+<tr>
+  <td class="el">Email<small>out-of-app</small></td>
+  <td><span class="tag persist">Persistent</span></td><td><span class="tag nonblock">Non-blocking</span></td>
+  <td>Out-of-app</td><td><span class="tier t-blk">Blocking-tier</span></td>
+  <td><b>Critical</b> when the user isn't in the app — balance, suspended, critical errors. Pair with a banner.</td>
+  <td class="avoid">Anything non-critical (inbox fatigue).</td>
+</tr>
+</tbody></table></div>
+<p style="font-size:11.5px;color:var(--faint);margin:8px 2px 0">* Inline field error is non-blocking but prevents submit until fixed.</p>
+
+<!-- QUICK MAP -->
+<h2>Quick map — error type → element</h2>
+<div class="tablewrap"><table class="qmap">
+<thead><tr><th>Error type</th><th></th><th>Element(s)</th></tr></thead>
+<tbody>
+<tr><td class="et">Validation (sync, user-fixable)</td><td class="arrow">→</td><td>Inline field error</td></tr>
+<tr><td class="et">Warning before a costly action (pre-empt)</td><td class="arrow">→</td><td>Inline callout</td></tr>
+<tr><td class="et">Success / non-fatal recoverable failure</td><td class="arrow">→</td><td>Toast (+ Retry)</td></tr>
+<tr><td class="et">Must acknowledge / destructive</td><td class="arrow">→</td><td>Modal</td></tr>
+<tr><td class="et">Async error on an object (rejection, partial)</td><td class="arrow">→</td><td>Object badge + Notification entry (log)</td></tr>
+<tr><td class="et">Chat send / session / opt-in state</td><td class="arrow">→</td><td>In-chat message state</td></tr>
+<tr><td class="et">Page / data load fail, crash</td><td class="arrow">→</td><td>Page error state</td></tr>
+<tr><td class="et">Org-level persistent (balance, suspended, rate-limit)</td><td class="arrow">→</td><td>Persistent banner + Status + Email</td></tr>
+<tr><td class="et">Info / Success (approved, synced, reclassified)</td><td class="arrow">→</td><td>Activity entry (+ toast in the moment)</td></tr>
+<tr><td class="et">System / connection health</td><td class="arrow">→</td><td>Status indicator</td></tr>
+<tr><td class="et">Critical, user not in the app</td><td class="arrow">→</td><td>Email (+ in-app banner)</td></tr>
+</tbody></table></div>
+
+<div class="rule">
+  <b>The decision, in order</b> — ask these and the first "yes" picks the element:
+  <ol>
+    <li>Should it reach the user at all? If preventable / auto-recoverable → handle upstream, no element.</li>
+    <li>Is the user right there (sync)? → inline field error / callout.</li>
+    <li>Must they acknowledge before continuing? → modal (sparingly).</li>
+    <li>Is it tied to a specific object? → object badge / in-chat state.</li>
+    <li>Is it org-wide &amp; persists? → persistent banner (+ email, + status).</li>
+    <li>Is it a completed action / pure FYI? → toast, then Activity (never the bell).</li>
+    <li>Does a page fail / app crash? → page error state.</li>
+    <li>Always in parallel: if it's an error/warning needing follow-up, also write a notification-log entry.</li>
+  </ol>
+</div>
+
+<div class="foot">
+  Tiers are the four web urgency levels (Silent / Passive / Prominent / Blocking). This spec sits under the framework's five treatments and above the code — engineers pick the element from here, copy from the string library, and severity/owner from the classification. Elements marked "to build" (persistent banner) don't exist in the codebase yet.
+</div>
+
+</div>
+</body>
+</html>

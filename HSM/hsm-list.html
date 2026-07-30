@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Templates — Glific</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px}
+body{font-family:'Heebo',sans-serif;background:#f4f3ef;color:#111;min-height:100vh;display:flex}
+
+/* ── SIDEBAR ── */
+.sidebar{width:180px;min-height:100vh;background:#fff;border-right:1px solid #e5e7eb;display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar-logo{padding:16px 14px 10px}
+.logo-badge{background:#073F24;color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:6px;letter-spacing:-.3px}
+.wallet-card{margin:6px 10px 12px;background:#f0faf4;border:1px solid #c8e6d0;border-radius:8px;padding:10px 12px}
+.wallet-label{font-size:11px;color:#555;margin-bottom:3px;font-weight:500}
+.wallet-amount{font-size:16px;font-weight:700;color:#119656}
+.nav-section{padding:10px 14px 4px;font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#9ca3af}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 12px 8px 14px;font-size:13px;font-weight:500;color:#4b5563;text-decoration:none;cursor:pointer;border-radius:6px;margin:1px 8px;transition:all .13s}
+.nav-item:hover{background:#f3f4f6;color:#111}
+.nav-item.active{background:#e8f5ee;color:#073F24;font-weight:600}
+.nav-item svg{width:15px;height:15px;flex-shrink:0;opacity:.75}
+.nav-item.active svg{opacity:1}
+
+/* ── MAIN ── */
+.main{flex:1;padding:32px 40px;overflow-y:auto;min-width:0}
+
+/* ── PAGE HEADER ── */
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;gap:16px}
+.page-header-left h1{font-size:28px;font-weight:800;color:#111;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.info-btn{width:20px;height:20px;border-radius:50%;border:1.5px solid #d1d5db;background:none;cursor:pointer;font-size:11px;color:#9ca3af;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.page-subtitle{font-size:13px;color:#6b7280}
+.page-header-right{display:flex;align-items:center;gap:8px;flex-shrink:0;padding-top:6px}
+
+/* ── HEADER BUTTONS ── */
+.hbtn-text{background:none;border:none;font-family:'Heebo',sans-serif;font-size:13px;font-weight:600;color:#119656;cursor:pointer;padding:0 4px;white-space:nowrap}
+.hbtn-text:hover{text-decoration:underline}
+.hbtn-outline{height:38px;padding:0 16px;background:#fff;color:#111;border:1.5px solid #d1d5db;border-radius:8px;font-family:'Heebo',sans-serif;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s;white-space:nowrap}
+.hbtn-outline:hover{border-color:#119656;color:#073F24}
+.hbtn-green{height:38px;padding:0 18px;background:#119656;color:#fff;border:none;border-radius:8px;font-family:'Heebo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s;white-space:nowrap}
+.hbtn-green:hover{background:#0e7a47}
+
+/* ── FILTERS BAR ── */
+.filters-bar{display:flex;align-items:center;gap:10px;margin-bottom:0}
+.filter-dropdown{height:38px;padding:0 32px 0 14px;border:1.5px solid #d1d5db;border-radius:8px;font-family:'Heebo',sans-serif;font-size:13px;color:#374151;background:#fff;outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%236b7280' d='M5 6L0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;transition:border-color .15s;min-width:130px}
+.filter-dropdown:focus{border-color:#119656}
+.search-wrap{position:relative;margin-left:auto;width:320px}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#9ca3af;pointer-events:none}
+.search-inp{width:100%;height:38px;padding:0 14px 0 36px;border:1.5px solid #d1d5db;border-radius:8px;font-family:'Heebo',sans-serif;font-size:13px;color:#111;background:#fff;outline:none;transition:border-color .15s}
+.search-inp:focus{border-color:#119656;box-shadow:0 0 0 3px rgba(17,150,86,.1)}
+.search-inp::placeholder{color:#9ca3af}
+
+/* ── TABLE WRAPPER ── */
+.table-wrap{background:#fff;border-radius:12px;border:1px solid #e5e5e0;overflow:hidden;margin-top:20px}
+table{width:100%;border-collapse:collapse}
+#tpl-table{table-layout:fixed}
+
+/* ── TABLE HEADER ── */
+thead tr{background:#f2f5f2}
+thead th{padding:12px 16px;font-size:12px;font-weight:600;color:#4b5563;text-align:left;border-bottom:1px solid #e0e4e0;white-space:nowrap}
+thead th:first-child{padding-left:52px;width:220px}
+thead th.col-langs{width:210px}
+thead th.col-catcost{width:160px}
+thead th.col-tags{width:150px}
+thead th.col-created{width:130px}
+thead th.col-actions{width:120px;text-align:right;padding-right:20px}
+.tag-pill{display:inline-flex;align-items:center;background:#f0faf4;border:1px solid #c8e6d0;border-radius:100px;padding:2px 8px;font-size:11px;font-weight:500;color:#0e6640;white-space:nowrap}
+.tags-cell{display:flex;flex-wrap:wrap;gap:4px}
+
+/* ── TABLE ROWS ── */
+tbody tr{border-bottom:1px solid #f0f0ee;transition:background .1s;cursor:pointer}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:#fafaf8}
+tbody td{padding:14px 16px;vertical-align:middle}
+tbody td.col-actions{padding-right:20px}
+
+/* ── TITLE CELL ── */
+.title-cell-inner{display:flex;align-items:flex-start;gap:8px}
+.tpl-id{font-size:14px;font-weight:700;color:#111;margin-bottom:5px}
+.tpl-meta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cat-badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap}
+.cat-utility{background:#e8f5ee;color:#119656}
+.cat-marketing{background:#f3e8ff;color:#7c3aed}
+.cat-authentication{background:#fff0e8;color:#c2410c}
+.cat-service{background:#e8f4ff;color:#1d4ed8}
+/* ── CATEGORY MISMATCH ── */
+.cat-mismatch-wrap{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.cat-mismatch-old{text-decoration:line-through;opacity:.55}
+.cat-mismatch-arrow{font-size:11px;color:#b45309;font-weight:700}
+.cat-mismatch-badge{display:inline-flex;align-items:center;gap:4px;background:#fffbeb;border:1px solid #fcd34d;border-radius:4px;padding:2px 7px;font-size:11px;font-weight:600;color:#92400e;white-space:nowrap;cursor:default}
+.cat-mismatch-badge svg{flex-shrink:0}
+.cat-meta-tag{display:inline-flex;align-items:center;gap:4px;background:#f0f4ff;border:1px solid #c7d4f8;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:600;color:#3451b2;white-space:nowrap;cursor:default;flex-shrink:0}
+.cat-meta-tag svg{flex-shrink:0}
+
+.copy-uuid{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#6b7280;cursor:pointer;background:none;border:none;font-family:'Heebo',sans-serif;padding:0;transition:color .15s}
+.copy-uuid:hover{color:#119656}
+.copy-uuid svg{flex-shrink:0}
+
+/* ── LANGUAGE CHIPS (own column) ── */
+.lang-chips-cell{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.lc{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:100px;font-size:11px;font-weight:700;border:1px solid;white-space:nowrap}
+.lc.approved{background:#f0faf5;border-color:#28a745;color:#073F24}
+.lc.pending{background:#fffbeb;border-color:#ffc107;color:#856404}
+.lc.rejected{background:#fff5f5;border-color:#dc2626;color:#b91c1c}
+.lc-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.dot-g{background:#28a745}.dot-a{background:#ffc107}.dot-r{background:#dc2626}
+.lang-more-btn{font-size:11px;font-weight:600;color:#119656;background:#f0faf5;border:1px solid #c8e6d0;border-radius:100px;padding:2px 9px;cursor:pointer;white-space:nowrap;font-family:'Heebo',sans-serif;transition:all .12s;line-height:1.6}
+.lang-more-btn:hover{background:#e8f5ee}
+.lang-status-sum{font-size:11px;margin-top:5px;width:100%;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.lang-sum-rej{display:inline-flex;align-items:center;gap:3px;color:#b91c1c;font-weight:700}
+.lang-sum-pend{display:inline-flex;align-items:center;gap:3px;color:#92400e;font-weight:700}
+.lang-sum-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+/* ── LANGUAGE CATEGORY SUMMARY ── */
+.lang-cat-summary{display:flex;align-items:center;gap:4px;margin-top:6px;flex-wrap:wrap;width:100%}
+.lcat-count{font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;white-space:nowrap}
+.lcat-utility{background:#e8f5ee;color:#119656}
+.lcat-marketing{background:#f3e8ff;color:#7c3aed}
+.lcat-authentication{background:#fff0e8;color:#c2410c}
+.lcat-sep{font-size:10px;color:#d1d5db}
+
+/* ── ROW HOVER TOOLTIP (EN message preview) ── */
+.row-msg-tooltip{display:none;position:fixed;background:#1c1c1c;color:#f5f5f5;font-size:12px;font-family:'Heebo',sans-serif;line-height:1.6;padding:10px 14px;border-radius:9px;max-width:360px;white-space:pre-wrap;word-break:break-word;box-shadow:0 6px 20px rgba(0,0,0,.22);z-index:9999;pointer-events:none}
+.row-msg-tooltip-label{font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+
+/* ── EXPAND ROW — CSS Grid sub-rows ── */
+.expand-data-row{border-bottom:2px solid #e4e3de}
+.expand-data-row>td{padding:0}
+/* Main row selected state when expanded */
+tbody tr.row-expanded{background:#f0f7f3 !important;border-bottom-color:transparent}
+tbody tr.row-expanded td:first-child{box-shadow:inset 3px 0 0 #119656}
+/* Grid: same column widths as outer table colgroup */
+.expand-sub-row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;border-bottom:1px solid #eeede9;transition:background .1s;cursor:default}
+.expand-sub-row:last-child{border-bottom:none}
+.expand-sub-row:hover{background:#f5f4f0}
+.expand-sub-row>div{padding:10px 16px;display:flex;align-items:center;min-width:0;overflow:hidden}
+.expand-sub-row>div:first-child{padding-left:16px;gap:8px;align-items:flex-start}
+.expand-sub-row>div:last-child{padding-right:20px}
+.expand-sub-msg{font-size:13px;color:#6b7280;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}
+.expand-sub-upd{font-size:12px;color:#9ca3af;white-space:nowrap}
+
+/* ── WA HOVER TOOLTIP ── */
+.wa-tip{display:none;position:fixed;z-index:9999;pointer-events:none;filter:drop-shadow(0 8px 24px rgba(0,0,0,.16))}
+.wa-tip-inner{background:#e4dcd4;border-radius:12px;padding:14px 16px;width:280px}
+.wa-tip-bubble{background:#e2ffc7;border-radius:10px 10px 2px 10px;padding:10px 13px;font-size:12.5px;line-height:1.6;color:#111}
+.wa-tip-body{white-space:pre-wrap;word-break:break-word}
+.wa-tip-var{background:rgba(17,150,86,.13);border-radius:3px;padding:0 3px;font-size:11.5px;color:#0a6630;font-weight:600}
+.wa-tip-footer{font-size:11px;color:#667781;margin-top:6px;border-top:1px solid rgba(0,0,0,.07);padding-top:5px}
+.wa-tip-btns{margin-top:7px;display:flex;flex-direction:column;gap:5px}
+.wa-tip-btn{background:#fff;border:0.5px solid #c8d3d6;border-radius:7px;padding:6px 12px;font-size:12px;color:#0a7cff;text-align:center}
+.wa-tip-time{text-align:right;font-size:10px;color:#667781;margin-top:4px}
+.wa-tip-lang{font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.wa-tip-media{background:#c5bbb4;border-radius:7px;margin:-4px -3px 8px -3px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#7a6e68;font-size:11px;font-weight:500}
+.wa-tip-media svg{opacity:.6}
+
+/* ── CHEVRON BUTTON ── */
+.chevron-btn{width:28px;height:28px;border:none;background:none;cursor:pointer;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#9ca3af;transition:all .15s;flex-shrink:0}
+.chevron-btn:hover{background:#f3f4f6;color:#374151}
+.chevron-btn svg{transition:transform .18s}
+.chevron-btn.open svg{transform:rotate(180deg)}
+
+/* ── COMPACT VIEW ── */
+.compact tbody td{padding:7px 16px}
+.compact tbody td:first-child{padding-left:16px}
+.compact .body-text{-webkit-line-clamp:1;max-width:280px}
+.compact .tpl-meta-row{gap:5px}
+
+/* ── DENSITY TOGGLE ── */
+.density-btn{width:34px;height:34px;border:1.5px solid #d1d5db;border-radius:7px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#6b7280;transition:all .15s;flex-shrink:0}
+.density-btn:hover{border-color:#119656;color:#073F24}
+.density-btn.active{border-color:#119656;background:#e8f5ee;color:#073F24}
+
+/* ── CATEGORY + COST COLUMN ── */
+.cat-badges-row{display:flex;align-items:flex-start;flex-direction:column;gap:4px;flex-wrap:wrap}
+.cat-cost-cell{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.cat-cost{font-size:12px;font-weight:700;color:#073F24;cursor:default}
+.cat-cost-break{font-size:11px;font-weight:400;color:#6b7280;margin-left:2px}
+.cat-cost-meta{color:#b45309}
+
+/* ── CREATED CELL ── */
+.created-cell{font-size:13px;color:#6b7280;white-space:nowrap}
+
+/* ── ACTIONS CELL ── */
+.actions-cell-inner{display:flex;align-items:center;justify-content:flex-end;gap:6px;position:relative}
+.dots-btn{width:32px;height:32px;border:none;background:none;cursor:pointer;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#9ca3af;transition:all .15s;position:relative}
+.dots-btn:hover{background:#f3f4f6;color:#374151}
+.dots-btn[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#1f2937;color:#fff;font-size:11px;font-weight:500;font-family:'Heebo',sans-serif;padding:4px 9px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:500;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.dots-btn[data-tip]::before{content:'';position:absolute;bottom:calc(100% + 1px);left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#1f2937;pointer-events:none;opacity:0;transition:opacity .15s;z-index:500}
+.dots-btn[data-tip]:hover::after,.dots-btn[data-tip]:hover::before{opacity:1}
+.dots-menu{position:absolute;right:0;top:36px;background:#fff;border:1.5px solid #e5e7eb;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:200;min-width:180px;overflow:hidden;display:none}
+.dots-menu.open{display:block}
+.dots-menu-item{display:flex;align-items:center;gap:9px;padding:10px 14px;font-size:13px;font-weight:500;color:#374151;cursor:pointer;background:none;border:none;width:100%;text-align:left;font-family:'Heebo',sans-serif;transition:background .1s}
+.dots-menu-item:hover{background:#f9fafb;color:#111}
+.dots-menu-item.danger{color:#dc2626}
+.dots-menu-item.danger:hover{background:#fff5f5}
+.dots-menu-divider{border:none;border-top:1px solid #f0f0f0;margin:4px 0}
+
+/* ── FOOTER ── */
+.table-footer{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-top:1px solid #f0f0ee;background:#fff}
+.rows-per-page{display:flex;align-items:center;gap:8px;font-size:13px;color:#6b7280}
+.rows-select{height:30px;padding:0 24px 0 10px;border:1.5px solid #d1d5db;border-radius:6px;font-family:'Heebo',sans-serif;font-size:13px;color:#374151;background:#fff;outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath fill='%236b7280' d='M4 5L0 0h8z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 7px center}
+.page-range{font-size:13px;color:#6b7280}
+.page-arrows{display:flex;gap:4px}
+.page-arrow{width:30px;height:30px;border:1.5px solid #d1d5db;border-radius:6px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#374151;transition:all .15s;font-size:14px}
+.page-arrow:hover:not(:disabled){border-color:#119656;color:#073F24}
+.page-arrow:disabled{opacity:.35;cursor:not-allowed}
+
+/* ── COPY TOAST ── */
+.copy-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#fff;font-size:12px;font-weight:600;padding:8px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:999}
+.copy-toast.show{opacity:1}
+
+/* ── EMPTY ── */
+.empty-row td{text-align:center;padding:60px 20px;color:#9ca3af;font-size:14px}
+
+/* ── TEMPLATE LIBRARY MODAL ── */
+.tl-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:998;display:none;align-items:center;justify-content:center}
+.tl-overlay.open{display:flex}
+.tl-modal{background:#fff;border-radius:20px;width:min(96vw,880px);height:min(82vh,620px);display:flex;flex-direction:column;box-shadow:0 32px 80px rgba(0,0,0,.22);overflow:hidden}
+/* header */
+.tl-header{padding:28px 36px 16px;flex-shrink:0}
+.tl-header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.tl-title{font-size:26px;font-weight:800;color:#111;margin-bottom:6px;letter-spacing:-.3px}
+.tl-subtitle{font-size:14px;color:#6b7280;line-height:1.5}
+.tl-close{width:36px;height:36px;border-radius:8px;border:none;background:none;cursor:pointer;color:#9ca3af;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:color .15s}
+.tl-close:hover{color:#374151}
+/* body */
+.tl-body{display:flex;flex:1;min-height:0;padding:0 36px 20px;gap:28px}
+.tl-left{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.tl-right{width:260px;flex-shrink:0;display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+/* toolbar */
+.tl-section-label{font-size:15px;font-weight:700;color:#111;margin-bottom:12px;display:block}
+.tl-search-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.tl-search-wrap{position:relative;flex:1}
+.tl-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#9ca3af;pointer-events:none;display:flex}
+.tl-search-inp{width:100%;height:42px;padding:0 14px 0 38px;border:1.5px solid #e5e7eb;border-radius:10px;font-family:'Heebo',sans-serif;font-size:14px;color:#111;outline:none;background:#f9fafb;transition:border-color .15s}
+.tl-search-inp:focus{border-color:#119656;background:#fff;box-shadow:0 0 0 3px rgba(17,150,86,.08)}
+.tl-search-inp::placeholder{color:#9ca3af}
+.tl-lang-select{height:42px;padding:0 32px 0 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-family:'Heebo',sans-serif;font-size:13px;font-weight:600;color:#374151;background:#f9fafb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%236b7280' d='M5 6L0 0h10z'/%3E%3C/svg%3E") no-repeat right 10px center;appearance:none;outline:none;cursor:pointer;transition:border-color .15s;flex-shrink:0}
+.tl-lang-select:focus{border-color:#119656;background-color:#fff}
+.tl-cat-pills{display:flex;gap:8px;margin-bottom:8px}
+.tl-cat-pill{height:32px;padding:0 16px;border:1.5px solid #e5e7eb;border-radius:100px;background:#fff;color:#6b7280;font-family:'Heebo',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.tl-cat-pill.active{border-color:#119656;background:#f0faf4;color:#073F24}
+.tl-cat-pill:hover:not(.active){border-color:#b9e4cc;color:#374151}
+/* list */
+.tl-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.tl-list-count{font-size:12px;color:#9ca3af;margin-top:6px;flex-shrink:0}
+/* groups */
+.tl-group{border:1.5px solid #e9e8e4;border-radius:10px;overflow:hidden;flex-shrink:0}
+.tl-group-hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;cursor:pointer;background:#f9f8f5;transition:background .1s;user-select:none}
+.tl-group-hdr:hover{background:#f0faf4}
+.tl-group-label{font-size:13px;font-weight:700;color:#111}
+.tl-group-count{font-size:12px;color:#9ca3af;font-weight:500}
+.tl-group-chevron{color:#9ca3af;transition:transform .2s;flex-shrink:0}
+.tl-group-chevron.open{transform:rotate(180deg)}
+.tl-group-body{background:#fff}
+.tl-group-item{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 10px 20px;cursor:pointer;border-top:1px solid #f4f3ef;transition:background .1s}
+.tl-group-item:hover{background:#f9f8f5}
+.tl-group-item.selected{background:#f0faf4}
+.tl-group-item-name{font-size:13px;font-weight:500;color:#111;flex:1;min-width:0;padding-right:12px}
+.tl-item-check{width:20px;height:20px;border-radius:50%;border:1.5px solid #d1d5db;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff;transition:all .15s}
+.tl-group-item.selected .tl-item-check{background:#119656;border-color:#119656}
+.tl-group.no-match{opacity:.42;pointer-events:none}
+.tl-group-empty-hint{font-size:12px;color:#9ca3af;font-style:italic;padding:10px 16px 12px 20px;border-top:1px solid #f4f3ef}
+/* right preview */
+.tl-preview{flex-shrink:0;height:320px;background:linear-gradient(160deg,#1a7a65 0%,#0a5742 100%);border-radius:14px;padding:14px;overflow-y:auto;display:flex;align-items:flex-start;justify-content:flex-end;margin-bottom:12px}
+.tl-preview-empty{display:flex;width:100%;min-height:292px;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:12px;font-style:italic;text-align:center;line-height:1.5}
+.tl-right-info{font-size:12px;color:#6b7280;line-height:1.6}
+/* footer */
+.tl-footer{padding:14px 36px;border-top:1px solid #f0f0f0;display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-shrink:0}
+.tl-btn-cancel{height:44px;padding:0 24px;background:#fff;border:1.5px solid #d1d5db;border-radius:100px;font-family:'Heebo',sans-serif;font-size:14px;font-weight:600;color:#374151;cursor:pointer;transition:all .15s}
+.tl-btn-cancel:hover{border-color:#9ca3af;color:#111}
+.tl-btn-create{height:44px;padding:0 28px;background:#119656;color:#fff;border:none;border-radius:100px;font-family:'Heebo',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.tl-btn-create:hover{background:#0e7a47}
+.tl-btn-create.disabled{background:#d1d5db;color:#9ca3af;cursor:not-allowed;pointer-events:none}
+/* ── TEMPLATE LIBRARY BUTTON TOOLTIP ── */
+.tl-header-btn-wrap{position:relative;display:inline-flex}
+.tl-header-btn-tooltip{position:absolute;top:calc(100% + 8px);right:0;width:240px;background:#1f2937;color:#fff;font-size:12px;font-weight:400;line-height:1.5;padding:9px 13px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.tl-header-btn-tooltip::before{content:'';position:absolute;bottom:100%;right:22px;border:6px solid transparent;border-bottom-color:#1f2937}
+.tl-header-btn-wrap:hover .tl-header-btn-tooltip{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-badge">Glific</span>
+  </div>
+  <div class="wallet-card">
+    <div class="wallet-label">Wallet Balance</div>
+    <div class="wallet-amount">₹ 2,340</div>
+  </div>
+  <div class="nav-section">Conversations</div>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Chat
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+    Contacts
+  </a>
+  <div class="nav-section">Automation</div>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    Flows
+  </a>
+  <a class="nav-item active" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+    HSM Templates
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+    Triggers
+  </a>
+  <div class="nav-section">Reports</div>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    Analytics
+  </a>
+  <div class="nav-section" style="margin-top:auto">Settings</div>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    Settings
+  </a>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1>
+        Templates
+        <button class="info-btn" title="About HSM Templates">i</button>
+      </h1>
+      <p class="page-subtitle">Please go through all the templates below</p>
+    </div>
+    <div class="page-header-right">
+      <!-- Bulk apply — outline -->
+      <button class="hbtn-outline">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+        Bulk apply
+      </button>
+      <!-- Sync HSM — outline, View sample as absolute sub-label so it doesn't break row height -->
+      <div style="position:relative">
+        <button class="hbtn-outline" onclick="syncHSM(this)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+          Sync HSM
+        </button>
+        <div style="position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);font-size:11px;color:#9ca3af;white-space:nowrap;cursor:pointer">View sample</div>
+      </div>
+      <!-- Template library — opens modal -->
+      <div class="tl-header-btn-wrap">
+        <button class="hbtn-outline" onclick="openTplLibrary()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Template library
+        </button>
+        <div class="tl-header-btn-tooltip">Pre-built templates from Meta's WhatsApp library — approved and ready to use</div>
+      </div>
+      <!-- Create — primary green, rightmost -->
+      <a href="hsm-create-hifi.html" class="hbtn-green" style="text-decoration:none">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Create
+      </a>
+    </div>
+  </div>
+
+  <!-- FILTERS BAR -->
+  <div class="filters-bar">
+    <select class="filter-dropdown" id="cat-filter" onchange="filterTable()">
+      <option value="">All Categories</option>
+      <option value="utility">Utility</option>
+      <option value="marketing">Marketing</option>
+    </select>
+    <select class="filter-dropdown" id="tag-filter" onchange="filterTable()">
+      <option value="">All Tags</option>
+      <option value="welcome">welcome</option>
+      <option value="transactional">transactional</option>
+      <option value="order">order</option>
+      <option value="payment">payment</option>
+      <option value="logistics">logistics</option>
+      <option value="enrollment">enrollment</option>
+      <option value="programme">programme</option>
+      <option value="reminder">reminder</option>
+      <option value="feedback">feedback</option>
+      <option value="health">health</option>
+      <option value="documents">documents</option>
+      <option value="appointment">appointment</option>
+    </select>
+    <div class="search-wrap">
+      <span class="search-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
+      <input class="search-inp" id="search-inp" type="text" placeholder="Search" oninput="filterTable()">
+    </div>
+    <button class="density-btn" id="density-btn" onclick="toggleDensity()" title="Toggle compact view">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="3" y1="14" x2="21" y2="14"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <table id="tpl-table">
+      <colgroup>
+        <col style="width:220px">
+        <col style="width:210px">
+        <col style="width:160px">
+        <col style="width:130px">
+        <col><!-- Actions: takes remaining space -->
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th class="col-langs">Languages</th>
+          <th class="col-catcost">Category</th>
+          <th class="col-created">Last updated</th>
+          <th class="col-actions"></th>
+        </tr>
+      </thead>
+      <tbody id="tpl-tbody"></tbody>
+    </table>
+
+    <!-- FOOTER -->
+    <div class="table-footer">
+      <div class="rows-per-page">
+        Rows per page:
+        <select class="rows-select">
+          <option>50</option>
+          <option>25</option>
+          <option>100</option>
+        </select>
+      </div>
+      <span class="page-range" id="page-range">01–9 of 9</span>
+      <div class="page-arrows">
+        <button class="page-arrow" disabled>&#8592;</button>
+        <button class="page-arrow" disabled>&#8594;</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Copy toast -->
+<div class="copy-toast" id="copy-toast">Copied to clipboard</div>
+
+<script>
+const TEMPLATES = [
+  {
+    id: 'welcome_message',
+    category: 'utility',
+    categories: ['utility','marketing'],
+    langCats: {EN:'utility',HI:'utility',MR:'marketing'},
+    langs: [{code:'EN',status:'approved'},{code:'HI',status:'approved'},{code:'MR',status:'pending'}],
+    body: 'Hi {{1}}, welcome to {{2}}! We\'re glad to have you on board.',
+    langBodies: {
+      EN: 'Hi {{1}}, welcome to {{2}}! We\'re glad to have you on board.',
+      HI: 'नमस्ते {{1}}, {{2}} में आपका स्वागत है! हमें खुशी है कि आप हमसे जुड़े।',
+      MR: 'नमस्कार {{1}}, {{2}} मध्ये आपले स्वागत आहे! तुम्ही आमच्यासोबत असल्याचा आनंद आहे।'
+    },
+    footer: 'Reply STOP to opt out',
+    buttons: ['Get started →','Learn more'],
+    langMeta: {EN:{lastUpdated:'2 weeks ago'},HI:{lastUpdated:'2 weeks ago'},MR:{lastUpdated:'3 days ago'}},
+    status: 'approved',
+    created: '2 weeks ago',
+    tag: 'welcome',
+    uuid: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890'
+  },
+  {
+    id: 'otp_verification',
+    category: 'utility',
+    categories: ['utility'],
+    langCats: {EN:'utility'},
+    langs: [{code:'EN',status:'approved'}],
+    body: 'Your OTP is {{1}}. Valid for 10 minutes. Do not share this code with anyone.',
+    footer: '',
+    buttons: [],
+    langMeta: {EN:{lastUpdated:'A week ago'}},
+    status: 'approved',
+    created: 'A week ago',
+    tag: 'transactional',
+    uuid: 'b2c3d4e5-f6a7-8901-bcde-f12345678901'
+  },
+  {
+    id: 'order_confirmation',
+    category: 'marketing',
+    categories: ['marketing'],
+    metaCategory: 'utility',
+    langCats: {EN:'marketing',HI:'marketing'},
+    langs: [{code:'EN',status:'approved'},{code:'HI',status:'approved'}],
+    body: 'Thank you for your order #{{1}}! Your order has been confirmed and will be dispatched soon.',
+    langBodies: {
+      EN: 'Thank you for your order #{{1}}! Your order has been confirmed and will be dispatched soon.',
+      HI: 'आपके ऑर्डर #{{1}} के लिए धन्यवाद! आपका ऑर्डर कन्फर्म हो गया है और जल्द ही भेज दिया जाएगा।'
+    },
+    media: {type:'image', label:'Order summary'},
+    footer: 'Glific Commerce',
+    buttons: ['Track order','Contact support'],
+    langMeta: {EN:{lastUpdated:'3 weeks ago'},HI:{lastUpdated:'3 weeks ago'}},
+    status: 'approved',
+    created: '3 weeks ago',
+    tag: 'order',
+    uuid: 'c3d4e5f6-a7b8-9012-cdef-123456789012'
+  },
+  {
+    id: 'payment_reminder',
+    category: 'utility',
+    categories: ['utility'],
+    metaCategory: 'utility',
+    metaCategoryNote: 'Meta reviewed and confirmed this as Utility, resetting the billing cycle.',
+    langCats: {EN:'utility',HI:'utility'},
+    langs: [{code:'EN',status:'approved'},{code:'HI',status:'approved'}],
+    body: 'Hi {{1}}, your payment of ₹{{2}} is due on {{3}}. Please complete it to avoid service interruption.',
+    langBodies: {
+      EN: 'Hi {{1}}, your payment of ₹{{2}} is due on {{3}}. Please complete it to avoid service interruption.',
+      HI: 'नमस्ते {{1}}, आपका ₹{{2}} का भुगतान {{3}} तक देय है। सेवा बाधित होने से बचने के लिए कृपया समय पर भुगतान करें।'
+    },
+    footer: 'Glific Finance',
+    buttons: ['Pay now','Remind me later'],
+    langMeta: {EN:{lastUpdated:'5 days ago'},HI:{lastUpdated:'5 days ago'}},
+    status: 'approved',
+    created: '5 days ago',
+    tag: 'payment',
+    uuid: 'e5f6a7b8-c9d0-1234-efab-345678901234'
+  },
+  {
+    id: 'shipping_update',
+    category: 'utility',
+    categories: ['utility'],
+    langCats: {EN:'utility'},
+    langs: [{code:'EN',status:'pending'}],
+    body: 'Great news! Your order #{{1}} has been shipped and will arrive by {{2}}.',
+    media: {type:'image', label:'Shipment photo'},
+    footer: 'Glific Logistics',
+    buttons: ['Track shipment'],
+    langMeta: {EN:{lastUpdated:'A week ago'}},
+    status: 'pending',
+    created: 'A week ago',
+    tag: 'logistics',
+    uuid: 'd4e5f6a7-b8c9-0123-defa-234567890123'
+  },
+  {
+    id: 'programme_enrollment',
+    category: 'utility',
+    categories: ['utility','marketing'],
+    langCats: {EN:'utility',HI:'utility',MR:'marketing',TA:'marketing'},
+    langs: [{code:'EN',status:'approved'},{code:'HI',status:'approved'},{code:'MR',status:'approved'},{code:'TA',status:'approved'}],
+    body: 'Hi {{1}}, you have been successfully enrolled in {{2}}. Your journey begins now!',
+    langBodies: {
+      EN: 'Hi {{1}}, you have been successfully enrolled in {{2}}. Your journey begins now!',
+      HI: 'नमस्ते {{1}}, आपको {{2}} में सफलतापूर्वक नामांकित किया गया है। आपकी यात्रा अब शुरू होती है!',
+      MR: 'नमस्कार {{1}}, तुम्हाला {{2}} मध्ये यशस्वीरित्या प्रवेश मिळाला आहे. तुमचा प्रवास आता सुरू होतो!',
+      TA: 'வணக்கம் {{1}}, நீங்கள் {{2}} இல் வெற்றிகரமாக சேர்க்கப்பட்டுள்ளீர்கள். உங்கள் பயணம் இப்போது தொடங்குகிறது!'
+    },
+    footer: 'Project Tech4Dev',
+    buttons: ['View programme','Contact coordinator'],
+    langMeta: {EN:{lastUpdated:'1 month ago'},HI:{lastUpdated:'1 month ago'},MR:{lastUpdated:'3 weeks ago'},TA:{lastUpdated:'3 weeks ago'}},
+    status: 'approved',
+    created: '1 month ago',
+    tag: 'enrollment',
+    uuid: 'e5f6a7b8-c9d0-1234-efab-345678901234'
+  },
+  {
+    id: 'workshop_reminder',
+    category: 'utility',
+    categories: ['utility'],
+    langCats: {EN:'utility',HI:'utility'},
+    langs: [{code:'EN',status:'approved'},{code:'HI',status:'approved'}],
+    body: 'Hi {{1}}, this is a reminder about your workshop scheduled for {{2}} at {{3}}.',
+    langBodies: {
+      EN: 'Hi {{1}}, this is a reminder about your workshop scheduled for {{2}} at {{3}}.',
+      HI: 'नमस्ते {{1}}, यह आपके {{2}} को {{3}} बजे निर्धारित कार्यशाला के बारे में एक अनुस्मारक है।'
+    },
+    media: {type:'image', label:'Workshop flyer'},
+    footer: 'Reply HELP for assistance',
+    buttons: ['Confirm attendance','View agenda'],
+    langMeta: {EN:{lastUpdated:'3 weeks ago'},HI:{lastUpdated:'3 weeks ago'}},
+    status: 'approved',
+    created: '3 weeks ago',
+    tag: 'reminder',
+    uuid: 'f6a7b8c9-d0e1-2345-fabc-456789012345'
+  },
+  {
+    id: 'feedback_request',
+    category: 'marketing',
+    categories: ['marketing','utility'],
+    langCats: {EN:'marketing'},
+    langs: [{code:'EN',status:'rejected'}],
+    body: 'Hi {{1}}, how was your recent experience with us? We would love to hear your feedback.',
+    footer: '',
+    buttons: ['Give feedback','Skip'],
+    langMeta: {EN:{lastUpdated:'A week ago'}},
+    status: 'rejected',
+    created: 'A week ago',
+    tag: 'feedback',
+    uuid: 'a7b8c9d0-e1f2-3456-abcd-567890123456'
+  },
+  {
+    id: 'document_submission',
+    category: 'utility',
+    categories: ['utility'],
+    langCats: {EN:'utility'},
+    langs: [{code:'EN',status:'approved'}],
+    body: 'Dear {{1}}, please submit your documents by {{2}} to complete your verification process.',
+    media: {type:'document', label:'Submission form (PDF)'},
+    footer: 'Project Tech4Dev',
+    buttons: ['Submit documents'],
+    langMeta: {EN:{lastUpdated:'1 month ago'}},
+    status: 'approved',
+    created: '1 month ago',
+    tag: 'documents',
+    uuid: 'b8c9d0e1-f2a3-4567-bcde-678901234567'
+  },
+  {
+    id: 'appointment_confirm',
+    category: 'marketing',
+    categories: ['marketing','utility'],
+    langCats: {EN:'marketing',HI:'utility'},
+    langs: [{code:'EN',status:'approved'},{code:'HI',status:'approved'}],
+    body: 'Your appointment with {{1}} is confirmed for {{2}}. Please arrive 10 minutes early.',
+    langBodies: {
+      EN: 'Your appointment with {{1}} is confirmed for {{2}}. Please arrive 10 minutes early.',
+      HI: '{{1}} के साथ आपकी अपॉइंटमेंट {{2}} के लिए कन्फर्म है। कृपया 10 मिनट पहले पहुँचें।'
+    },
+    footer: 'Reply CANCEL to cancel',
+    buttons: ['Add to calendar','Get directions'],
+    langMeta: {EN:{lastUpdated:'A week ago'},HI:{lastUpdated:'5 days ago'}},
+    status: 'approved',
+    created: 'A week ago',
+    tag: 'appointment',
+    uuid: 'c9d0e1f2-a3b4-5678-cdef-789012345678'
+  },
+  {
+    id: 'health_screening_alert',
+    category: 'utility',
+    categories: ['utility'],
+    langCats: {EN:'utility',HI:'utility',MR:'utility',TE:'utility',TA:'utility',BN:'utility'},
+    langs: [
+      {code:'EN',status:'approved'},{code:'HI',status:'approved'},
+      {code:'MR',status:'approved'},{code:'TE',status:'approved'},
+      {code:'TA',status:'approved'},{code:'BN',status:'pending'}
+    ],
+    body: 'Dear {{1}}, your health screening is scheduled for {{2}} at {{3}}. Please bring your ID and previous reports.',
+    langBodies: {
+      EN: 'Dear {{1}}, your health screening is scheduled for {{2}} at {{3}}. Please bring your ID and previous reports.',
+      HI: 'प्रिय {{1}}, आपकी स्वास्थ्य जांच {{2}} को {{3}} पर निर्धारित है। कृपया अपनी आईडी और पिछली रिपोर्ट साथ लाएं।',
+      MR: 'प्रिय {{1}}, तुमची आरोग्य तपासणी {{2}} रोजी {{3}} वाजता आहे. कृपया तुमचे ओळखपत्र व मागील अहवाल आणा.',
+      TE: 'ప్రియమైన {{1}}, మీ ఆరోగ్య పరీక్ష {{2}} న {{3}} వద్ద షెడ్యూల్ చేయబడింది. దయచేసి మీ ID మరియు మునుపటి నివేదికలు తీసుకురండి.',
+      TA: 'அன்பான {{1}}, உங்கள் உடல்நல பரிசோதனை {{2}} அன்று {{3}} மணிக்கு திட்டமிடப்பட்டுள்ளது. உங்கள் அடையாள அட்டை மற்றும் முந்தைய அறிக்கைகளை கொண்டு வாருங்கள்.',
+      BN: 'প্রিয় {{1}}, আপনার স্বাস্থ্য পরীক্ষা {{2}} তারিখে {{3}} এ নির্ধারিত আছে। অনুগ্রহ করে আপনার পরিচয়পত্র এবং আগের রিপোর্ট সাথে আনুন।'
+    },
+    media: {type:'document', label:'Health screening form'},
+    footer: 'Health Dept · Reply HELP for info',
+    buttons: ['Confirm attendance','Reschedule'],
+    langMeta: {EN:{lastUpdated:'2 weeks ago'},HI:{lastUpdated:'2 weeks ago'},MR:{lastUpdated:'2 weeks ago'},TE:{lastUpdated:'10 days ago'},TA:{lastUpdated:'10 days ago'},BN:{lastUpdated:'3 days ago'}},
+    status: 'approved',
+    created: '2 weeks ago',
+    tag: 'health',
+    uuid: 'd1e2f3a4-b5c6-7890-defa-123456789abc'
+  },
+  {
+    id: 'national_programme_update',
+    category: 'utility',
+    categories: ['utility','marketing'],
+    langCats: {EN:'utility',HI:'utility',MR:'utility',TE:'utility',TA:'marketing',BN:'marketing',GU:'marketing',PA:'utility',KN:'utility',ML:'utility',UR:'marketing',OD:'marketing'},
+    langs: [
+      {code:'EN',status:'approved'},{code:'HI',status:'approved'},
+      {code:'MR',status:'approved'},{code:'TE',status:'approved'},
+      {code:'TA',status:'approved'},{code:'BN',status:'approved'},
+      {code:'GU',status:'approved'},{code:'PA',status:'approved'},
+      {code:'KN',status:'approved'},{code:'ML',status:'pending'},
+      {code:'UR',status:'pending'},{code:'OD',status:'rejected'}
+    ],
+    body: 'Hi {{1}}, important update on the {{2}} programme. Please check your portal for details and next steps.',
+    langBodies: {
+      EN: 'Hi {{1}}, important update on the {{2}} programme. Please check your portal for details and next steps.',
+      HI: 'नमस्ते {{1}}, {{2}} कार्यक्रम पर महत्वपूर्ण अपडेट। विवरण और अगले चरणों के लिए अपना पोर्टल देखें।',
+      MR: 'नमस्कार {{1}}, {{2}} कार्यक्रमावर महत्त्वाची अपडेट. तपशील आणि पुढील चरणांसाठी कृपया पोर्टल तपासा.',
+      TE: '{{1}} నమస్కారం, {{2}} కార్యక్రమంపై ముఖ్యమైన నవీకరణ. వివరాలు మరియు తదుపరి దశల కోసం మీ పోర్టల్ చూడండి.',
+      TA: 'வணக்கம் {{1}}, {{2}} திட்டத்தில் முக்கியமான புதுப்பிப்பு. விவரங்கள் மற்றும் அடுத்த படிகளுக்கு உங்கள் போர்டலை சரிபார்க்கவும்.',
+      BN: 'নমস্কার {{1}}, {{2}} প্রোগ্রামে গুরুত্বপূর্ণ আপডেট। বিস্তারিত এবং পরবর্তী পদক্ষেপের জন্য আপনার পোর্টাল দেখুন।',
+      GU: 'નમસ્તે {{1}}, {{2}} કાર્યક્રમ પર મહત્ત્વનો અપડેટ. વિગતો અને આગળના પગલાં માટે તમારું પોર્ટલ તપાસો.',
+      PA: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ {{1}}, {{2}} ਪ੍ਰੋਗਰਾਮ ਬਾਰੇ ਮਹੱਤਵਪੂਰਨ ਅੱਪਡੇਟ। ਵੇਰਵਿਆਂ ਲਈ ਆਪਣਾ ਪੋਰਟਲ ਦੇਖੋ।',
+      KN: 'ನಮಸ್ಕಾರ {{1}}, {{2}} ಕಾರ್ಯಕ್ರಮದ ಬಗ್ಗೆ ಪ್ರಮುಖ ನವೀಕರಣ. ವಿವರಗಳಿಗಾಗಿ ನಿಮ್ಮ ಪೋರ್ಟಲ್ ಪರಿಶೀಲಿಸಿ.',
+      ML: 'നമസ്കാരം {{1}}, {{2}} പരിപാടിയിൽ പ്രധാനപ്പെട്ട അപ്ഡേറ്റ്. വിവരങ്ങൾക്കായി നിങ്ങളുടെ പോർട്ടൽ പരിശോദിക്കുക.',
+      UR: 'السلام علیکم {{1}}، {{2}} پروگرام پر اہم اپڈیٹ۔ تفصیلات کے لیے اپنا پورٹل دیکھیں۔',
+      OD: 'ନମସ୍କାର {{1}}, {{2}} କାର୍ଯ୍ୟକ୍ରମ ଉପରେ ଗୁରୁତ୍ୱପୂର୍ଣ ଅଦ୍ୟତନ। ବିବରଣୀ ପାଇଁ ଆପଣଙ୍କ ପୋର୍ଟାଲ ଦେଖନ୍ତୁ।'
+    },
+    footer: 'National Programme Office',
+    buttons: ['View update','Contact office'],
+    langMeta: {EN:{lastUpdated:'3 weeks ago'},HI:{lastUpdated:'3 weeks ago'},MR:{lastUpdated:'3 weeks ago'},TE:{lastUpdated:'3 weeks ago'},TA:{lastUpdated:'2 weeks ago'},BN:{lastUpdated:'2 weeks ago'},GU:{lastUpdated:'2 weeks ago'},PA:{lastUpdated:'2 weeks ago'},KN:{lastUpdated:'2 weeks ago'},ML:{lastUpdated:'4 days ago'},UR:{lastUpdated:'4 days ago'},OD:{lastUpdated:'1 week ago'}},
+    status: 'approved',
+    created: '3 weeks ago',
+    tag: 'programme',
+    uuid: 'e2f3a4b5-c6d7-8901-efab-234567890bcd'
+  }
+];
+
+function catClass(c){return{utility:'cat-utility',marketing:'cat-marketing',service:'cat-service'}[c]||'cat-utility';}
+function catLabel(c){return{utility:'Utility',marketing:'Marketing',service:'Service'}[c]||c;}
+
+function metaTagHTML(t){
+  if(!t.metaCategory) return '';
+  const sameCategory = t.metaCategory === t.category;
+  const tip = sameCategory
+    ? `Meta confirmed this as ${catLabel(t.metaCategory)}. Billing cycle may have reset.`
+    : `Meta reclassified from ${catLabel(t.category)} to ${catLabel(t.metaCategory)}`;
+  // Both same and different category show the same amber "X by Meta" badge
+  return `<span class="cat-mismatch-badge" title="${tip}">
+    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    ${catLabel(t.metaCategory)} by Meta
+  </span>`;
+}
+
+function catBadgesHTML(t){
+  const cats=t.categories||[t.category];
+  const badgesHTML = cats.length>1
+    ? cats.map(c=>`<span class="cat-badge ${catClass(c)}">${catLabel(c)}</span>`).join('')
+    : `<span class="cat-badge ${catClass(cats[0])}">${catLabel(cats[0])}</span>`;
+  if(t.metaCategory && t.metaCategory !== t.category){
+    return `<div class="cat-badges-row">${badgesHTML}${metaTagHTML(t)}</div>`;
+  }
+  return cats.length>1
+    ? `<span class="cat-badges-row">${badgesHTML}</span>`
+    : `<span class="cat-badge ${catClass(cats[0])}">${catLabel(cats[0])}</span>`;
+}
+
+function catCostHTML(t){
+  if(t.langCats && t.langs && t.langs.length > 0){
+    const counts={};
+    t.langs.forEach(l=>{const c=t.langCats[l.code]||t.category||'utility';counts[c]=(counts[c]||0)+1;});
+    const parts=Object.entries(counts).map(([c,n])=>`<span class="cat-badge ${catClass(c)}">${catLabel(c)}${n>1?` <span style="opacity:.7;font-weight:500">×${n}</span>`:''}</span>`);
+    // Different-category Meta change: plain original category badge + Meta badge
+    if(t.metaCategory && t.metaCategory !== t.category){
+      return `<div class="cat-badges-row"><span class="cat-badge ${catClass(t.category)}">${catLabel(t.category)}</span>${metaTagHTML(t)}</div>`;
+    }
+    // Same-category or no Meta change: just show counts, no Meta tag
+    return `<div class="cat-badges-row">${parts.join('')}</div>`;
+  }
+  return catBadgesHTML(t);
+}
+
+let _compact=false;
+function toggleDensity(){
+  _compact=!_compact;
+  document.getElementById('tpl-table').closest('.table-wrap').parentElement.querySelector('table').classList.toggle('compact',_compact);
+  document.getElementById('density-btn').classList.toggle('active',_compact);
+  document.getElementById('density-btn').title=_compact?'Switch to comfortable view':'Switch to compact view';
+}
+
+function langChip(l){
+  const dotC={approved:'dot-g',pending:'dot-a',rejected:'dot-r'}[l.status]||'dot-a';
+  return `<span class="lc ${l.status}"><span class="lc-dot ${dotC}"></span>${l.code}</span>`;
+}
+
+function langCell(langs, i, t){
+  const MAX_SHOW=4;
+  const visible=langs.slice(0,MAX_SHOW);
+  const hidden=langs.slice(MAX_SHOW);
+
+  let html=`<div class="lang-chips-cell" id="lc-wrap-${i}">`;
+  html+=visible.map(langChip).join('');
+  if(hidden.length){
+    html+=`<span class="lc-hidden" id="lc-hidden-${i}" style="display:none">${hidden.map(langChip).join('')}</span>`;
+    html+=`<button class="lang-more-btn" id="lc-more-btn-${i}" onclick="expandLangs(${i},event)">+${hidden.length} more</button>`;
+  }
+  html+='</div>';
+  return html;
+}
+
+function expandLangs(i,e){
+  e.stopPropagation();
+  const hidden=document.getElementById('lc-hidden-'+i);
+  const btn=document.getElementById('lc-more-btn-'+i);
+  if(hidden) hidden.style.display='';
+  if(btn) btn.style.display='none';
+}
+
+function truncate(str,max=72){return str.length>max?str.slice(0,max)+'…':str;}
+function escHtml(str){return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+
+function copyUUID(uuid, e){
+  e.stopPropagation();
+  navigator.clipboard.writeText(uuid).catch(()=>{});
+  const t=document.getElementById('copy-toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+function getFiltered(){
+  const q=(document.getElementById('search-inp').value||'').toLowerCase();
+  const cf=document.getElementById('cat-filter').value;
+  const tf=document.getElementById('tag-filter').value;
+  return TEMPLATES.filter(t=>{
+    if(cf){const cats=t.categories||[t.category];if(!cats.includes(cf))return false;}
+    if(tf){if(t.tag!==tf)return false;}
+    if(q && !t.id.includes(q) && !t.body.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+// Render expanded row — CSS Grid sub-rows aligned to outer table colgroup
+function renderExpandRow(t){
+  const rows = t.langs.map((l)=>{
+    const cat = (t.langCats&&t.langCats[l.code])||t.category||'utility';
+    const lastUpd = (t.langMeta&&t.langMeta[l.code]?.lastUpdated)||t.created;
+    const langBody = (t.langBodies&&t.langBodies[l.code])||t.body;
+    const bodyHtml = escHtml(langBody).replace(/\{\{(\d+)\}\}/g,'<span style="background:rgba(17,150,86,.1);border-radius:3px;padding:0 3px;font-size:11.5px;color:#0a6630;font-weight:600">{{$1}}</span>');
+    const dotClass = l.status==='approved'?'dot-g':l.status==='pending'?'dot-a':'dot-r';
+    return `<div class="expand-sub-row" data-wa-tid="${t.id}" data-wa-lang="${l.code}">
+      <div>
+        <span style="width:28px;flex-shrink:0"></span>
+        <div class="expand-sub-msg">${bodyHtml}</div>
+      </div>
+      <div><span class="lc ${l.status}"><span class="lc-dot ${dotClass}"></span>${l.code}</span></div>
+      <div><span class="cat-badge ${catClass(cat)}" style="font-size:11px">${catLabel(cat)}</span></div>
+      <div><span class="expand-sub-upd">${escHtml(lastUpd)}</span></div>
+      <div></div>
+    </div>`;
+  }).join('');
+
+  return `<div>${rows}</div>`;
+}
+
+function toggleExpand(idx, tid, e){
+  const row = document.getElementById('expand-row-'+idx);
+  const btn = document.getElementById('chevron-btn-'+idx);
+  if(!row) return;
+  const isOpen = row.style.display==='table-row';
+  document.querySelectorAll('.expand-data-row').forEach(r=>r.style.display='none');
+  document.querySelectorAll('.chevron-btn').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('tbody tr.row-expanded').forEach(r=>r.classList.remove('row-expanded'));
+  if(!isOpen){
+    const t = TEMPLATES.find(x=>x.id===tid);
+    if(t){
+      row.querySelector('td').innerHTML = renderExpandRow(t);
+      row.style.display='table-row';
+      btn.classList.add('open');
+      const mainTr = row.previousElementSibling;
+      if(mainTr) mainTr.classList.add('row-expanded');
+      // Sync grid columns to the outer table's actual rendered TH widths
+      requestAnimationFrame(()=>{
+        const ths = document.querySelectorAll('#tpl-table thead th');
+        const cols = Array.from(ths).map((th,i)=>
+          i < ths.length-1 ? Math.round(th.getBoundingClientRect().width)+'px' : '1fr'
+        ).join(' ');
+        row.querySelectorAll('.expand-sub-row').forEach(r=>r.style.gridTemplateColumns=cols);
+      });
+    }
+  }
+}
+
+// ── ROW HOVER TOOLTIP (EN message, plain) ──
+const _rowTooltip = document.createElement('div');
+_rowTooltip.className='row-msg-tooltip';
+_rowTooltip.innerHTML='<div class="row-msg-tooltip-label">EN · Message preview</div><div id="rtt-body"></div>';
+document.body.appendChild(_rowTooltip);
+let _tooltipHideTimer;
+
+// ── WA HOVER TOOLTIP (WhatsApp format, on expanded sub-rows) ──
+const _waTip = document.createElement('div');
+_waTip.className='wa-tip';
+_waTip.innerHTML=`<div class="wa-tip-inner">
+  <div class="wa-tip-lang" id="wat-lang"></div>
+  <div class="wa-tip-bubble">
+    <div class="wa-tip-media" id="wat-media" style="display:none"></div>
+    <div class="wa-tip-body" id="wat-body"></div>
+    <div class="wa-tip-footer" id="wat-footer" style="display:none"></div>
+  </div>
+  <div class="wa-tip-btns" id="wat-btns"></div>
+</div>`;
+document.body.appendChild(_waTip);
+let _waTipTimer;
+
+function bodyWithVars(body){
+  return escHtml(body).replace(/\{\{(\d+)\}\}/g,'<span class="wa-tip-var">{{$1}}</span>');
+}
+
+document.addEventListener('mousemove',e=>{
+  // Plain EN tooltip on main rows
+  const mainRow=e.target.closest('tr[data-body]');
+  // WA tooltip on expanded sub-rows
+  const subRow=e.target.closest('[data-wa-tid]');
+
+  if(subRow){
+    clearTimeout(_waTipTimer);
+    clearTimeout(_tooltipHideTimer);
+    _rowTooltip.style.display='none';
+    const tid=subRow.dataset.waTid, lang=subRow.dataset.waLang;
+    const t=TEMPLATES.find(x=>x.id===tid);
+    if(t){
+      document.getElementById('wat-lang').textContent=tid+' · '+lang;
+      const langBody=(t.langBodies&&t.langBodies[lang])||t.body;
+      document.getElementById('wat-body').innerHTML=bodyWithVars(langBody);
+      const ftEl=document.getElementById('wat-footer');
+      if(t.footer){ftEl.textContent=t.footer;ftEl.style.display='';}else{ftEl.style.display='none';}
+      const btEl=document.getElementById('wat-btns');
+      btEl.innerHTML=(t.buttons&&t.buttons.length)?t.buttons.map(b=>`<div class="wa-tip-btn">${escHtml(b)}</div>`).join(''):'';
+      const mediaEl=document.getElementById('wat-media');
+      if(t.media){
+        const isDoc=t.media.type==='document';
+        mediaEl.style.display='flex';
+        mediaEl.innerHTML=isDoc
+          ?`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg><span>${escHtml(t.media.label)}</span>`
+          :`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>${escHtml(t.media.label)}</span>`;
+      } else {
+        mediaEl.style.display='none';
+      }
+    }
+    const tipW=296, tipH=t&&t.media?290:180;
+    const x=e.clientX+18, y=e.clientY+12;
+    _waTip.style.left=(x+tipW>window.innerWidth?e.clientX-tipW-10:x)+'px';
+    _waTip.style.top=(y+tipH>window.innerHeight?e.clientY-tipH-10:y)+'px';
+    _waTip.style.display='block';
+  } else if(mainRow && !e.target.closest('.actions-cell-inner')){
+    // Only show WA tooltip when row is NOT expanded
+    const expandRow=document.getElementById('expand-row-'+mainRow.dataset.idx);
+    const isExpanded=expandRow&&expandRow.style.display==='table-row';
+    clearTimeout(_waTipTimer);
+    _rowTooltip.style.display='none';
+    if(!isExpanded){
+      const t=TEMPLATES.find(x=>x.id===mainRow.dataset.tid);
+      if(t){
+        document.getElementById('wat-lang').textContent=t.id+' · EN';
+        const enBody=(t.langBodies&&t.langBodies['EN'])||t.body;
+        document.getElementById('wat-body').innerHTML=bodyWithVars(enBody);
+        const ftEl=document.getElementById('wat-footer');
+        if(t.footer){ftEl.textContent=t.footer;ftEl.style.display='';}else{ftEl.style.display='none';}
+        const btEl=document.getElementById('wat-btns');
+        btEl.innerHTML=(t.buttons&&t.buttons.length)?t.buttons.map(b=>`<div class="wa-tip-btn">${escHtml(b)}</div>`).join(''):'';
+        const mediaEl=document.getElementById('wat-media');
+        if(t.media){
+          const isDoc=t.media.type==='document';
+          mediaEl.style.display='flex';
+          mediaEl.innerHTML=isDoc
+            ?`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg><span>${escHtml(t.media.label)}</span>`
+            :`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>${escHtml(t.media.label)}</span>`;
+        } else {
+          mediaEl.style.display='none';
+        }
+        const tipW=296, tipH=t.media?290:200;
+        const x=e.clientX+18, y=e.clientY+12;
+        _waTip.style.left=(x+tipW>window.innerWidth?e.clientX-tipW-10:x)+'px';
+        _waTip.style.top=(y+tipH>window.innerHeight?e.clientY-tipH-10:y)+'px';
+        _waTip.style.display='block';
+      }
+    } else {
+      _waTip.style.display='none';
+    }
+  } else {
+    _tooltipHideTimer=setTimeout(()=>{_rowTooltip.style.display='none';},80);
+    _waTipTimer=setTimeout(()=>{_waTip.style.display='none';},80);
+  }
+});
+
+function renderTable(){
+  const data=getFiltered();
+  const tbody=document.getElementById('tpl-tbody');
+  document.getElementById('page-range').textContent=`01–${data.length} of ${data.length}`;
+
+  if(!data.length){
+    tbody.innerHTML=`<tr class="empty-row"><td colspan="5">No templates match your filters.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML=data.map((t,i)=>`
+    <tr data-body="${escHtml(t.body)}" data-tid="${t.id}" data-idx="${i}" onclick="toggleExpand(${i},'${t.id}',event)" style="cursor:pointer">
+      <td>
+        <div class="title-cell-inner">
+          <button class="chevron-btn" id="chevron-btn-${i}" onclick="event.stopPropagation();toggleExpand(${i},'${t.id}',event)" title="Expand preview" aria-label="Expand row" style="margin-top:1px;flex-shrink:0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div>
+            <div class="tpl-id">${t.id}</div>
+            <div class="tpl-meta-row">
+              ${t.tag?`<span class="tag-pill">${t.tag}</span>`:''}
+            </div>
+          </div>
+        </div>
+      </td>
+      <td>${langCell(t.langs,i,t)}</td>
+      <td>${catCostHTML(t)}</td>
+      <td class="created-cell">${t.created}</td>
+      <td class="col-actions">
+        <div class="actions-cell-inner" onclick="event.stopPropagation()">
+          <button class="dots-btn" data-tip="Add new language" onclick="event.stopPropagation();addLanguage('${t.id}')">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Capital A — source language -->
+              <path d="M1 13.5 L4 5 L7 13.5"/>
+              <line x1="2.2" y1="10.5" x2="5.8" y2="10.5"/>
+              <!-- Lowercase a — target/translated language -->
+              <circle cx="11.5" cy="11.5" r="2"/>
+              <line x1="13.5" y1="11.5" x2="13.5" y2="14"/>
+              <!-- Plus — add new -->
+              <line x1="11.5" y1="1" x2="11.5" y2="4.5"/>
+              <line x1="9.75" y1="2.75" x2="13.25" y2="2.75"/>
+            </svg>
+          </button>
+          <button class="dots-btn" data-tip="View template" onclick="event.stopPropagation();viewTemplate('${t.id}')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button class="dots-btn" onclick="toggleMenu('menu-${i}',event)" data-tip="More options">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+          </button>
+          <div class="dots-menu" id="menu-${i}">
+            <button class="dots-menu-item" onclick="event.stopPropagation();copyUUID('${t.uuid}',event)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copy UUID
+            </button>
+            <button class="dots-menu-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="14" height="14" rx="2"/><rect x="7" y="7" width="14" height="14" rx="2"/></svg>
+              Duplicate template
+            </button>
+            <button class="dots-menu-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Send broadcast
+            </button>
+          </div>
+        </div>
+      </td>
+    </tr>
+    <tr class="expand-data-row" id="expand-row-${i}" style="display:none">
+      <td colspan="5"></td>
+    </tr>
+  `).join('');
+}
+
+function filterTable(){ renderTable(); }
+
+function toggleMenu(id, e){
+  e.stopPropagation();
+  const menu=document.getElementById(id);
+  const wasOpen=menu.classList.contains('open');
+  closeAllMenus();
+  if(!wasOpen){ menu.classList.add('open'); }
+}
+function closeAllMenus(){
+  document.querySelectorAll('.dots-menu.open').forEach(m=>m.classList.remove('open'));
+}
+document.addEventListener('click', closeAllMenus);
+
+function addLanguage(id){
+  closeAllMenus();
+  window.location.href=`add-hsm-language.html?template=${id}`;
+}
+function viewTemplate(id){
+  window.location.href=`add-hsm-language.html?template=${id}&action=view`;
+}
+
+function syncHSM(btn){
+  const orig=btn.innerHTML;
+  btn.innerHTML=`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation:spin .8s linear infinite"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg> Syncing…`;
+  btn.disabled=true;
+  setTimeout(()=>{btn.innerHTML=orig;btn.disabled=false;},1800);
+}
+
+renderTable();
+</script>
+
+<!-- TEMPLATE LIBRARY MODAL -->
+<div class="tl-overlay" id="tl-overlay" onclick="if(event.target===this)closeTplLibrary()">
+  <div class="tl-modal">
+
+    <div class="tl-header">
+      <div class="tl-header-row">
+        <div>
+          <div class="tl-title">Template Library</div>
+          <div class="tl-subtitle">Browse all pre-approved WhatsApp message templates</div>
+        </div>
+        <button class="tl-close" onclick="closeTplLibrary()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="tl-body">
+      <div class="tl-left">
+        <span class="tl-section-label">Select a Template</span>
+        <div class="tl-search-row">
+          <div class="tl-search-wrap">
+            <span class="tl-search-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <input class="tl-search-inp" id="tl-search" type="text" placeholder="Search by template name…" oninput="tlFilter()" autocomplete="off">
+          </div>
+          <select class="tl-lang-select" id="tl-lang" onchange="tlFilter()">
+            <option value="">All languages</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="mr">Marathi</option>
+            <option value="te">Telugu</option>
+            <option value="ta">Tamil</option>
+            <option value="bn">Bengali</option>
+            <option value="gu">Gujarati</option>
+          </select>
+        </div>
+        <div class="tl-cat-pills">
+          <button class="tl-cat-pill active" id="tl-cat-utility" onclick="tlSetCat('utility',this)">Utility</button>
+          <button class="tl-cat-pill" id="tl-cat-authentication" onclick="tlSetCat('authentication',this)">Authentication</button>
+        </div>
+        <div class="tl-list" id="tl-list"></div>
+        <div class="tl-list-count" id="tl-count"></div>
+      </div>
+
+      <div class="tl-right">
+        <div class="tl-preview" id="tl-preview">
+          <div class="tl-preview-empty" id="tl-preview-empty">Select a template<br>to see a preview</div>
+          <div id="tl-bubble" style="display:none;width:100%"></div>
+        </div>
+        <div class="tl-right-info">Using this template pre-fills the message body, footer, and button fields. All fields stay fully editable.</div>
+      </div>
+    </div>
+
+    <div class="tl-footer">
+      <button class="tl-btn-cancel" onclick="closeTplLibrary()">Close</button>
+      <a class="tl-btn-create disabled" id="tl-create-btn" href="hsm-create-hifi.html" onclick="if(tlSelected){sessionStorage.setItem('tpl_prefill',tlSelected);}else{event.preventDefault();}">
+        Create from template
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── TEMPLATE LIBRARY MODAL DATA ──────────────────────────────
+const TL_FEATURE_LABELS={
+  utility:{account_updates:'Account updates',order_management:'Order management',event_reminder:'Event reminders',payments:'Payments',customer_feedback:'Customer feedback',group_invite:'Group invites',public_disruption:'Public disruption'},
+  authentication:{otp:'OTP / Verification',security:'Security alerts'}
+};
+const TL_LANG_NAMES={en:'English',hi:'Hindi',mr:'Marathi',te:'Telugu',ta:'Tamil',bn:'Bengali',gu:'Gujarati'};
+const TL_TEMPLATES=[
+  {id:'account_creation_confirmation_3',title:'Finalize account set-up',category:'utility',feature:'account_updates',langs:['en','hi','mr','te','ta','bn'],body:'Hi {{text}},\n\nYour new account has been created successfully.\n\nPlease verify {{text}} to complete your profile.',footer:'',button:{label:'Verify account'}},
+  {id:'address_update',title:'Address update',category:'utility',feature:'account_updates',langs:['en','hi','te','ta'],body:'Hi {{text}}, your delivery address has been successfully updated to {{text}}. Contact {{text}} for any inquiries.',footer:'',button:null},
+  {id:'appointment_cancelled_v1',title:'Your appointment was canceled',category:'utility',feature:'event_reminder',langs:['en','hi','mr'],body:'Hello {{text}},\n\nYour upcoming appointment with {{business name}} on {{date}} at {{text}} has been canceled.',footer:'',button:null},
+  {id:'appointment_cancelled',title:'Appointment cancelled',category:'utility',feature:'event_reminder',langs:['en','hi','te','ta','bn','gu'],body:'Hi {{text}},\nYour appointment on {{text}} has been cancelled. We hope to see you another time.',footer:'',button:null},
+  {id:'order_shipped_notification',title:'Order shipped',category:'utility',feature:'order_management',langs:['en','hi','mr','te','ta','bn','gu'],body:'Hi {{text}}, your order #{{text}} has been shipped!\n\nTrack your package with ID {{text}}.\nExpected delivery: {{text}}.',footer:'',button:{label:'Track order'}},
+  {id:'payment_confirmation',title:'Payment confirmation',category:'utility',feature:'payments',langs:['en','hi','te','ta'],body:"Hi {{text}}, we've received your payment of {{text}} on {{text}}.\n\nTransaction ID: {{text}}.",footer:'',button:null},
+  {id:'event_registration_confirmed',title:'Event registration confirmed',category:'utility',feature:'event_reminder',langs:['en','hi','mr','te'],body:"Hello {{text}}!\n\nYour registration for {{text}} on {{text}} at {{text}} is confirmed.",footer:'Reply CANCEL to unregister',button:{label:'Add to calendar'}},
+  {id:'document_verification_required',title:'Document verification required',category:'utility',feature:'account_updates',langs:['en','hi'],body:"Dear {{text}},\n\nTo complete your profile, please submit the following documents by {{text}}:\n\n• Government-issued ID\n• Proof of address",footer:'',button:{label:'Submit documents'}},
+  {id:'programme_welcome',title:'Programme welcome',category:'utility',feature:'account_updates',langs:['en','hi','mr','te','ta','bn','gu'],body:"Hi {{text}}, welcome to the {{text}} programme!\n\nYour registration is confirmed.",footer:'',button:{label:'Learn more'}},
+  {id:'feedback_survey_request',title:'Share your feedback',category:'utility',feature:'customer_feedback',langs:['en','hi','te'],body:"Hi {{text}},\n\nHelp us improve — take our 2-minute survey.",footer:'',button:{label:'Start survey'}},
+  {id:'group_community_invite',title:'Community group invite',category:'utility',feature:'group_invite',langs:['en','hi','mr','te','ta','bn'],body:"Hi {{text}},\n\nYou've been invited to join the {{text}} WhatsApp group.",footer:'',button:{label:'Join group'}},
+  {id:'service_disruption_alert',title:'Service disruption notice',category:'utility',feature:'public_disruption',langs:['en','hi'],body:"Dear {{text}},\n\nWe're experiencing temporary disruption to {{text}} services.\n\nExpected restoration: {{text}}.",footer:'Apologies for any inconvenience.',button:null},
+  {id:'payment_reminder',title:'Payment reminder',category:'utility',feature:'payments',langs:['en','hi','mr','te','ta'],body:"Hi {{text}}, your payment of {{text}} is due on {{text}}.\n\nPlease complete the payment to avoid any interruption.",footer:'',button:{label:'Pay now'}},
+  {id:'order_cancellation',title:'Order cancelled',category:'utility',feature:'order_management',langs:['en','hi','te','ta'],body:"Hi {{text}}, your order #{{text}} has been cancelled.\n\nRefund of {{text}} will be processed within 5–7 business days.",footer:'',button:null},
+  {id:'otp_login_verification',title:'Login verification code',category:'authentication',feature:'otp',langs:['en','hi','mr','te','ta','bn','gu'],body:'{{text}} is your verification code.\n\nDo not share this code with anyone. This code expires in 10 minutes.',footer:'',button:{label:'Verify now'}},
+  {id:'account_security_alert',title:'Security alert',category:'authentication',feature:'security',langs:['en','hi'],body:"Hi {{text}}, we noticed a sign-in attempt to your account from {{text}}.\n\nIf this wasn't you, please secure your account immediately.",footer:'',button:{label:'Secure account'}},
+  {id:'password_reset',title:'Password reset',category:'authentication',feature:'otp',langs:['en','hi','te'],body:"Hi {{text}},\n\nYour password reset code is {{text}}. Valid for 15 minutes.",footer:'',button:null},
+];
+
+let tlSelected=null;
+const tlGroupOpen={};
+
+function openTplLibrary(){
+  tlSelected=null;
+  Object.keys(tlGroupOpen).forEach(k=>delete tlGroupOpen[k]);
+  document.getElementById('tl-overlay').classList.add('open');
+  document.getElementById('tl-search').value='';
+  document.getElementById('tl-lang').value='';
+  document.getElementById('tl-bubble').style.display='none';
+  document.getElementById('tl-preview-empty').style.display='flex';
+  document.getElementById('tl-create-btn').classList.add('disabled');
+  document.querySelectorAll('.tl-cat-pill').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tl-cat-utility').classList.add('active');
+  tlFilter();
+}
+function closeTplLibrary(){
+  document.getElementById('tl-overlay').classList.remove('open');
+}
+function tlSetCat(cat,btn){
+  document.querySelectorAll('.tl-cat-pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  Object.keys(tlGroupOpen).forEach(k=>delete tlGroupOpen[k]);
+  tlFilter();
+}
+function tlToggleGroup(feature){
+  tlGroupOpen[feature]=!tlGroupOpen[feature];
+  const body=document.getElementById('tlgbody-'+feature);
+  const chev=document.getElementById('tlgchev-'+feature);
+  if(body) body.style.display=tlGroupOpen[feature]?'block':'none';
+  if(chev) chev.classList.toggle('open',tlGroupOpen[feature]);
+}
+function tlFilter(){
+  const q=(document.getElementById('tl-search').value||'').toLowerCase();
+  const lang=document.getElementById('tl-lang').value;
+  const activeCat=document.querySelector('.tl-cat-pill.active');
+  const cat=activeCat?activeCat.id.replace('tl-cat-',''):'utility';
+  let filtered=TL_TEMPLATES.filter(t=>t.category===cat);
+  if(lang) filtered=filtered.filter(t=>t.langs&&t.langs.includes(lang));
+  if(q) filtered=filtered.filter(t=>t.title.toLowerCase().includes(q));
+  const total=TL_TEMPLATES.filter(t=>t.category===cat).length;
+  document.getElementById('tl-count').textContent=`Showing ${filtered.length} of ${total} templates`;
+  tlRender(filtered,cat,lang);
+}
+function tlRender(templates,cat,lang){
+  const list=document.getElementById('tl-list');
+  const labels=TL_FEATURE_LABELS[cat]||{};
+  const allFeatures=Object.keys(labels);
+  const groups={};
+  templates.forEach(t=>{const f=t.feature||'other';if(!groups[f])groups[f]=[];groups[f].push(t);});
+  const featureKeys=lang?allFeatures:Object.keys(groups);
+  if(!featureKeys.length){
+    list.innerHTML=`<div style="padding:48px 0;text-align:center;font-size:13px;color:#9ca3af">No templates match your search</div>`;
+    return;
+  }
+  featureKeys.forEach((f,i)=>{
+    if(tlGroupOpen[f]===undefined){
+      const hasItems=(groups[f]||[]).length>0;
+      tlGroupOpen[f]=hasItems&&featureKeys.slice(0,i).every(k=>(groups[k]||[]).length===0);
+    }
+  });
+  const checkSvg=`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>`;
+  const chevSvg=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>`;
+  const langName=lang?(TL_LANG_NAMES[lang]||lang):'';
+  list.innerHTML=featureKeys.map(f=>{
+    const items=groups[f]||[];
+    const label=labels[f]||f;
+    const isEmpty=items.length===0;
+    const isOpen=!isEmpty&&tlGroupOpen[f];
+    const countLabel=isEmpty?`0 in ${langName}`:items.length;
+    const itemsHtml=isEmpty
+      ?`<div class="tl-group-empty-hint">No ${label.toLowerCase()} templates in ${langName}</div>`
+      :items.map(t=>`<div class="tl-group-item${tlSelected===t.id?' selected':''}" onclick="tlSelect('${t.id}')"><span class="tl-group-item-name">${t.title}</span><div class="tl-item-check">${tlSelected===t.id?checkSvg:''}</div></div>`).join('');
+    return `<div class="tl-group${isEmpty?' no-match':''}">
+      <div class="tl-group-hdr"${isEmpty?'':` onclick="tlToggleGroup('${f}')"`}>
+        <span class="tl-group-label">${label} <span class="tl-group-count">(${countLabel})</span></span>
+        ${isEmpty?'':`<span class="tl-group-chevron${isOpen?' open':''}" id="tlgchev-${f}">${chevSvg}</span>`}
+      </div>
+      <div class="tl-group-body" id="tlgbody-${f}" style="display:${isOpen||isEmpty?'block':'none'}">${itemsHtml}</div>
+    </div>`;
+  }).join('');
+}
+function tlSelect(id){
+  tlSelected=id;
+  tlFilter();
+  const t=TL_TEMPLATES.find(m=>m.id===id);
+  if(!t) return;
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const bodyHtml=esc(t.body).replace(/\{\{[^}]+\}\}/g,m=>`<span style="color:#aed98a;font-weight:600">${m}</span>`).replace(/\n/g,'<br>');
+  const footHtml=t.footer?`<div style="font-size:11px;color:#6b7280;margin-top:6px;padding-top:6px;border-top:1px solid rgba(0,0,0,.1);font-style:italic">${esc(t.footer)}</div>`:'';
+  const btnHtml=t.button?`<div style="margin-top:8px;padding:7px 12px;border-top:1px solid rgba(0,0,0,.1);font-size:12px;font-weight:600;color:#128C7E;display:flex;align-items:center;gap:6px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>${esc(t.button.label)}</div>`:'';
+  document.getElementById('tl-bubble').innerHTML=`<div style="background:#e4f7b0;border-radius:10px 2px 10px 10px;padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.15);width:100%"><div style="font-size:12px;font-weight:700;color:#111;margin-bottom:4px">${esc(t.title)}</div><div style="font-size:12px;color:#111;line-height:1.55">${bodyHtml}</div>${footHtml}${btnHtml}</div>`;
+  document.getElementById('tl-bubble').style.display='block';
+  document.getElementById('tl-preview-empty').style.display='none';
+  document.getElementById('tl-create-btn').classList.remove('disabled');
+}
+</script>
+<style>@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}</style>
+</body>
+</html>

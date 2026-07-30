@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — UI elements for errors</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#119656;--green-d:#0d7a46;--amber:#d97706;--red:#dc2626;--blue:#2563eb;
+    --ink:#1f2937;--muted:#6b7280;--faint:#9aa0a6;--line:#e6e9e6;--bg:#eef1ee;--card:#fff;--wa:#e4f7b0;--tint:#eef7f2;}
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:34px 22px 80px}
+  header.mast{border-bottom:3px solid var(--green);padding-bottom:18px;margin-bottom:16px}
+  h1{font-size:26px;font-weight:800;margin:0 0 6px;color:var(--green)}
+  .sub{color:var(--muted);font-size:14.5px;margin:0}
+  .legend{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 0}
+  .lg{font-size:11px;font-weight:600;border-radius:999px;padding:2px 10px}
+  .lg.exist{background:#e9f7ef;color:var(--green)}.lg.new{background:#eef2ff;color:#4338ca}
+  .lg.p{background:#e6f0ff;color:#1d4ed8}.lg.t{background:#fef3e6;color:#b45f06}.lg.build{background:#faf5ff;color:#9333ea}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .el{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .el.full{grid-column:1 / -1}
+  .el .stage{padding:18px;background:#f7f9f7;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:120px}
+  .el .cap{padding:11px 16px;border-top:1px solid var(--line)}
+  .el .cap .nm{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .el .cap .use{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .tag{font-size:10px;font-weight:700;border-radius:5px;padding:1px 7px}
+  .tag.p{background:#e6f0ff;color:#1d4ed8}.tag.t{background:#fef3e6;color:#b45f06}.tag.new{background:#eef2ff;color:#4338ca}.tag.build{background:#faf5ff;color:#9333ea}.tag.ship{background:#e9f7ef;color:var(--green)}
+
+  /* rendered examples */
+  .toast{display:inline-flex;align-items:center;gap:10px;background:#1f2937;color:#fff;border-radius:10px;padding:11px 14px;font-size:13px;box-shadow:0 6px 16px rgba(0,0,0,.18);max-width:340px}
+  .toast .d{width:9px;height:9px;border-radius:50%;background:#f87171}.toast.ok .d{background:#4ade80}
+  .toast a{color:#a7f3d0;font-weight:600;text-decoration:none;margin-left:4px}
+  .field label{font-size:12.5px;font-weight:600;display:block;margin-bottom:5px}
+  .field input{width:100%;border:1.5px solid var(--red);border-radius:8px;padding:9px 11px;font-family:inherit;font-size:13.5px;background:#fef7f7}
+  .field .err{color:var(--red);font-size:12px;margin-top:5px;display:flex;gap:5px;align-items:center}
+  .field .err::before{content:"!";width:14px;height:14px;border-radius:50%;background:var(--red);color:#fff;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+  .callout{border-radius:9px;padding:11px 13px;font-size:12.5px;background:#fffaf0;border:1px solid #f4d9a8;color:#8a5a06}
+  .callout b{color:var(--ink)}
+  .modal{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.16);padding:16px 18px;max-width:340px}
+  .modal .mt{font-weight:700;font-size:14.5px;margin-bottom:5px}.modal .ms{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+  .modal .mb{background:var(--green);color:#fff;border:none;border-radius:8px;font-family:inherit;font-weight:600;font-size:12.5px;padding:8px 14px;float:right}
+  .lrow{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  .lrow .rn{font-weight:600;font-size:13px;flex:1}.lrow .rn small{display:block;color:var(--faint);font-weight:400;font-size:11px}
+  .badge{font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px}
+  .badge.rej{background:#fdeaea;color:var(--red)}.badge.appr{background:#e9f7ef;color:var(--green)}
+  .chat{background:#f6f8f6;border-radius:11px;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .bub{max-width:80%;padding:8px 11px;border-radius:11px;font-size:12.5px}
+  .bub.in{background:#1b4d33;color:#fff;align-self:flex-start;border-radius:11px 11px 11px 4px}
+  .bub.fail{background:#fdeaea;color:#7a1f1f;border:1px solid #f2c4c4;align-self:flex-end}
+  .failmeta{align-self:flex-end;font-size:10.5px;color:#b4791a;display:flex;gap:5px;align-items:center}
+  .failmeta .x{width:13px;height:13px;border-radius:50%;background:var(--red);color:#fff;font-size:9px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+  .pagestate{text-align:center;color:var(--muted);padding:22px;border:1px dashed #d6dbd6;border-radius:10px;background:#fbfcfb}
+  .pagestate .pt{font-weight:600;color:var(--ink);font-size:14px}.pagestate .pb{font-size:12.5px;margin:4px 0 10px}
+  .pagestate button{background:#fff;border:1px solid #d6dbd6;color:var(--muted);border-radius:8px;font-family:inherit;font-weight:600;font-size:12.5px;padding:7px 14px}
+  .notif{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+  .notif .sv{width:4px;border-radius:2px;background:var(--amber)}
+  .notif .t{font-weight:600;font-size:13px}.notif .s{font-size:11.5px;color:var(--muted)}
+  .notif .a{margin-left:auto;font-size:11.5px;font-weight:600;color:#fff;background:var(--green);border-radius:7px;padding:6px 10px;align-self:center;white-space:nowrap}
+  .fr{display:flex;gap:9px;font-size:12.5px;align-items:flex-start}
+  .fr .fd{width:8px;height:8px;border-radius:50%;margin-top:5px}.fd.ok{background:var(--green)}.fd.info{background:var(--blue)}
+  .fr .ft{flex:1}.fr .fm{color:var(--faint);font-size:11px}
+  .email{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px;font-size:12.5px}
+  .email .esub{font-weight:700;font-size:13.5px;margin-bottom:3px}.email .em{color:var(--muted)}.email .ef{color:var(--faint);font-size:11px;margin-bottom:6px}
+  iframe{width:100%;height:300px;border:none;display:block;background:#fff}
+  .noshot{font-size:11.5px;color:#9ca3af;font-style:italic}
+  .exlabel{font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+  .kbmodal{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 13px}
+  .kbrow{display:flex;align-items:center;gap:12px;background:#eef4ee;border-radius:10px;padding:11px 13px}
+  .kbrow .kbi{width:34px;height:34px;border-radius:8px;background:#dfeee4;display:flex;align-items:center;justify-content:center;color:#14321f;flex:0 0 34px}
+  .kbrow .kbn{font-weight:700;color:#14321f;font-size:14px}.kbrow .kbe{color:var(--red);font-size:12.5px}
+
+  footer{margin-top:30px;font-size:12px;color:var(--faint);border-top:1px solid var(--line);padding-top:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <h1>UI elements for errors — the real UI, by type</h1>
+  <p class="sub">A living library: what each UI element looks like and which error types it's for. Most ship today; the persistent banner is newly prototyped. Pair with the <b>component spec</b> for the rules and the <b>coverage matrix</b> for which error uses which.</p>
+  <div class="legend">
+    <span class="lg exist">Ships today</span><span class="lg build">To be built</span>
+    <span class="lg p">Persistent</span><span class="lg t">Transient</span>
+  </div>
+</header>
+
+<!-- persistent banner FULL, embedded real prototype -->
+<div class="el full">
+  <div class="stage" style="padding:0;min-height:0">
+    <iframe src="feature-explorations/critical-banner.html" loading="lazy"></iframe>
+  </div>
+  <div class="cap">
+    <div class="nm">Persistent critical banner <span class="tag build">To be built</span> <span class="tag p">Persistent</span></div>
+    <div class="use">For org-level Critical states that persist until fixed — balance low, suspended, connection dropped. The one primitive Glific doesn't have yet — this is a prototype, not shipping.</div>
+  </div>
+</div>
+
+<div class="grid">
+
+  <div class="el">
+    <div class="stage" style="gap:14px;justify-content:flex-start">
+      <div class="exlabel">Field validation</div>
+      <div class="field"><label>Element name</label><input value="Welcome Msg!"><div class="err">Use only lowercase letters, numbers and underscores.</div></div>
+      <div class="exlabel">Live · Knowledge Base upload</div>
+      <div class="kbmodal">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px"><span style="font-weight:600;font-size:13px">Selected File(s)</span><span style="border:1.5px solid var(--green);color:var(--green);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600">+ Add Files</span></div>
+        <div style="background:#eef4ee;border-radius:9px;padding:11px 13px;color:var(--red);font-size:12.5px">*Upload failed. File size is over 20MB</div>
+        <div style="font-size:11px;color:var(--faint);margin-top:6px">Individual File Limit: 20MB</div>
+      </div>
+    </div>
+    <div class="cap"><div class="nm">Inline error <span class="tag t">Persistent</span> <span class="tag ship">Incl. live example</span></div><div class="use">Sync validation the user fixes on the spot — including the real Knowledge Base "over 20 MB" upload error.</div></div>
+  </div>
+
+  <div class="el">
+    <div class="stage"><div class="callout"><b>Short links get rejected by Meta.</b> Use a full https:// link so the template isn't rejected after submission.</div></div>
+    <div class="cap"><div class="nm">Inline callout <span class="tag t">Persistent</span></div><div class="use">A warning about the whole action, incl. pre-empt.</div></div>
+  </div>
+
+  <div class="el">
+    <div class="stage"><div class="toast"><span class="d"></span>Couldn't sync templates.<a>Retry</a></div><div class="toast ok"><span class="d"></span>“hindi_welcome” was approved.</div></div>
+    <div class="cap"><div class="nm">Toast <span class="tag t">Transient</span></div><div class="use">Success + non-fatal recoverable failures.</div></div>
+  </div>
+
+  <div class="el">
+    <div class="stage"><div class="modal"><div class="mt">Discard changes?</div><div class="ms">This flow has unsaved edits. Discarding can't be undone.</div><button class="mb">Discard</button><div style="clear:both"></div></div></div>
+    <div class="cap"><div class="nm">Modal / dialog <span class="tag t">Blocking</span></div><div class="use">Must-acknowledge or destructive confirmations.</div></div>
+  </div>
+
+  <div class="el">
+    <div class="stage" style="gap:12px;justify-content:flex-start">
+      <div class="exlabel">Template status</div>
+      <div class="lrow"><div class="rn">welcome_msg <small>English</small></div><span class="badge rej">Rejected</span></div>
+      <div class="lrow"><div class="rn">hindi_welcome <small>Hindi</small></div><span class="badge appr">Approved</span></div>
+      <div class="exlabel">Live · Knowledge Base item</div>
+      <div class="kbrow">
+        <div class="kbi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+        <div><div class="kbn">kb2q21222</div><div class="kbe">Knowledge Base failed to upload. <a style="color:var(--red)">Retry</a></div></div>
+      </div>
+    </div>
+    <div class="cap"><div class="nm">Object status / state <span class="tag p">Persistent</span> <span class="tag ship">Incl. live example</span></div><div class="use">Async state on a specific object — including the real KB "failed to upload · Retry".</div></div>
+  </div>
+
+  <div class="el">
+    <div class="stage"><div class="chat"><div class="bub in">Namaste 🙏</div><div class="bub fail">Why are values important?</div><div class="failmeta"><span class="x">!</span> Not delivered — 24-hour window closed</div></div></div>
+    <div class="cap"><div class="nm">In-chat message state <span class="tag p">Persistent</span></div><div class="use">Per-message chat state — not delivered / not opted in / session closed.</div></div>
+  </div>
+
+  <div class="el">
+    <div class="stage"><div class="pagestate"><div class="pt">Couldn't load this page</div><div class="pb">Click refresh to try again, or contact support.</div><button>Refresh</button></div></div>
+    <div class="cap"><div class="nm">Page / section error state <span class="tag p">Blocking in place</span></div><div class="use">A page/panel that can't load, or a crash.</div></div>
+  </div>
+
+  <div class="el">
+    <div class="stage"><div class="notif"><div class="sv"></div><div><div class="t">Meta didn't approve “welcome_msg”</div><div class="s">Templates · 2h</div></div><span class="a">Edit</span></div></div>
+    <div class="cap"><div class="nm">Notification entry <span class="tag p">Persistent (log)</span></div><div class="use">Async errors/warnings needing follow-up. The bell / page.</div></div>
+  </div>
+
+  <div class="el">
+    <div class="stage">
+      <div class="fr"><span class="fd ok"></span><div class="ft">“welcome_msg” approved by Meta<div class="fm">Templates</div></div><span class="fm">2h</span></div>
+      <div class="fr"><span class="fd info"></span><div class="ft">Daily sheet sync completed — 14,203 rows<div class="fm">Integrations</div></div><span class="fm">6am</span></div>
+    </div>
+    <div class="cap"><div class="nm">Activity entry <span class="tag p">Persistent (quiet)</span></div><div class="use">Info &amp; Success non-errors. No badge, never the bell.</div></div>
+  </div>
+
+  <div class="el">
+    <div class="stage" style="padding:0;min-height:0"><iframe src="feature-explorations/card-list.html" style="height:300px" loading="lazy"></iframe></div>
+    <div class="cap"><div class="nm">Status tile <span class="tag p">Persistent</span></div><div class="use">System &amp; connection health in the nav (one of your sidebar variants).</div></div>
+  </div>
+
+  <div class="el">
+    <div class="stage"><div class="email"><div class="ef">Glific &lt;support@glific.org&gt;</div><div class="esub">Messages on Glific will stop soon</div><div class="em">Your Gupshup wallet balance is low ($3.66). Top up to keep sending…</div></div></div>
+    <div class="cap"><div class="nm">Email (out-of-app) <span class="tag p">Persistent</span></div><div class="use">Critical when the user isn't in the app. Pair with a banner.</div></div>
+  </div>
+
+</div>
+
+<footer>
+  Examples are recreated to a consistent style; “Live example” tags mark cases taken from the real product (the Knowledge Base errors are bucketed under Inline error and Object state). The persistent banner is a prototype tagged <b>to be built</b> (not yet in the product). Companion to <a href="error-ui-component-spec.html" style="color:var(--green);text-decoration:none">the component spec</a> ("when to use it") and <a href="error-coverage-matrix.html" style="color:var(--green);text-decoration:none">the coverage matrix</a> ("which error uses which").
+</footer>
+
+</div>
+</body>
+</html>

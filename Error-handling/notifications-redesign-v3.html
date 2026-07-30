@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — Notifications (v3)</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#119656; --amber:#d97706; --red:#dc2626; --blue:#2563eb;
+    --ink:#242c37; --muted:#6b7280; --faint:#9aa0a6; --line:#e7ebe7;
+    --bg:#f4f7f3; --head:#dfe9e0; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0}
+  .app{max-width:1200px;margin:0 auto;padding:0 0 60px}
+
+  .topbar{padding:26px 34px 22px;border-bottom:1px solid var(--line)}
+  .topbar h1{font-size:30px;font-weight:800;margin:0;display:inline-block}
+  .topbar .tag{font-size:12px;color:var(--faint);margin-left:12px}
+
+  .filters{display:flex;align-items:center;gap:26px;padding:20px 34px}
+  .radio{display:flex;align-items:center;gap:9px;font-size:15px;color:var(--ink);cursor:pointer;font-weight:500}
+  .radio .dot{width:19px;height:19px;border-radius:50%;border:2px solid #c2c8c2;display:inline-block;position:relative}
+  .radio.on .dot{border-color:var(--green)}
+  .radio.on .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--green)}
+  .search{margin-left:auto;position:relative}
+  .search input{border:1px solid #d7ddd7;border-radius:9px;padding:10px 38px 10px 14px;font-family:inherit;
+    font-size:14px;width:250px;background:#fff}
+  .search::after{content:"⌕";position:absolute;right:13px;top:8px;color:var(--faint);font-size:18px}
+
+  table{width:100%;border-collapse:collapse}
+  thead th{background:var(--head);text-align:left;font-size:13.5px;font-weight:600;color:#3d463d;padding:14px 18px}
+  thead th:first-child{padding-left:34px}
+  thead th:last-child{text-align:right;padding-right:34px}
+  tbody td{padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px;color:var(--muted)}
+  tbody td:first-child{padding-left:34px}
+  tbody td:last-child{padding-right:34px;text-align:right}
+  tbody tr:hover{background:#fbfcfb}
+
+  /* pinned critical row */
+  tbody tr.pinned td{background:#fdf3f3;border-top:1px solid #f4cfcf}
+  tbody tr.pinned:hover td{background:#fceeee}
+  tbody tr.pinned td:last-child,tbody tr.pinned td:nth-last-child(1),
+  tbody tr.pinned td{border-bottom:2px solid #f0c6c6}
+  .pinchip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--red);background:#fbe0e0;border-radius:6px;padding:2px 8px 2px 6px;margin-bottom:9px}
+  .pinchip svg{width:12px;height:12px;display:block}
+
+  .ts{font-size:13.5px;color:var(--muted);white-space:nowrap}
+  .dup{display:inline-block;margin-top:5px;font-size:11px;font-weight:700;color:var(--muted);
+    background:#eef0ee;border-radius:6px;padding:1px 7px}
+
+  /* combined source */
+  .src .sn{color:var(--ink);font-weight:600;font-size:14px;line-height:1.3}
+  .src .sc{font-size:12px;color:var(--faint);margin-top:2px}
+
+  .sev{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;padding:3px 11px 3px 9px;border-radius:999px}
+  .sev .sd{width:8px;height:8px;border-radius:50%}
+  .sev.crit{background:#fdeaea;color:var(--red)} .sev.crit .sd{background:var(--red)}
+  .sev.warn{background:#fdf3e6;color:#b45f06} .sev.warn .sd{background:var(--amber)}
+
+  .msg .mt{color:var(--ink);font-weight:600;font-size:14.5px;margin-bottom:3px;line-height:1.35}
+  .msg .ms{color:var(--muted);font-size:13px;line-height:1.45;max-width:520px}
+  .msg .show{display:inline-block;margin-top:7px;font-size:12px;color:var(--blue);cursor:pointer}
+  .msg .show:hover{text-decoration:underline}
+  .raw{display:none;margin-top:9px;background:#f6f7f6;border:1px solid var(--line);border-radius:8px;
+    padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:#556;
+    white-space:pre-wrap;word-break:break-word;max-width:560px}
+  .raw.open{display:block}
+
+  .act{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:13px;font-weight:600;
+    color:#fff;background:var(--green);border:none;border-radius:8px;padding:8px 13px;cursor:pointer;white-space:nowrap}
+  .act.ghost{background:#fff;color:var(--muted);border:1px solid #d7ddd7}
+  .act.support{background:#fff;color:var(--red);border:1px solid #f2c4c4}
+  .ownernote{font-size:11.5px;color:var(--faint);margin-top:7px}
+  .arrow{display:block;margin-top:8px;color:var(--faint);font-size:16px;text-decoration:none}
+
+  .note{margin:22px 34px 0;font-size:12.5px;color:var(--faint);line-height:1.6}
+  .note b{color:var(--muted)}
+  .moved{margin:16px 34px 0;background:#fff;border:1px dashed #cdd6ce;border-radius:12px;padding:14px 18px;
+    font-size:13px;color:var(--muted);line-height:1.55}
+  .moved b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar"><h1>Notifications</h1><span class="tag">Prototype v3 · framework-aligned</span></div>
+
+  <div class="filters">
+    <label class="radio on"><span class="dot"></span>All</label>
+    <label class="radio"><span class="dot"></span>Critical</label>
+    <label class="radio"><span class="dot"></span>Warning</label>
+    <div class="search"><input placeholder="Search"></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:11%">Timestamp ↓</th>
+        <th style="width:20%">Source</th>
+        <th style="width:11%">Severity</th>
+        <th style="width:44%">Message</th>
+        <th style="width:14%">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- source: #5341 §5 · §14.4 (BSP channel disconnected) -->
+      <tr class="pinned">
+        <td><div class="pinchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="17" x2="12" y2="22"/><path d="M9 4h6l-1 7 3 2H7l3-2z"/></svg>Pinned</div><div class="ts">28/02/2024<br>12:58</div></td>
+        <td class="src"><div class="sn">Your WhatsApp number</div><div class="sc">Connection</div></td>
+        <td><span class="sev crit"><span class="sd"></span>Critical</span></td>
+        <td class="msg">
+          <div class="mt">WhatsApp connection dropped — nothing can send or receive</div>
+          <div class="ms">We're trying to reconnect automatically. If it doesn't recover shortly, contact support.</div>
+          <span class="show" onclick="rw(this)">Show details</span>
+          <div class="raw">BSP webhook: channel_status=disconnected · provider=gupshup · org_id=1</div>
+        </td>
+        <td><button class="act support">Contact support</button><div class="ownernote">Being reconnected</div></td>
+      </tr>
+
+      <!-- source: #5341 §10 · docs (HSM rejected by Meta) — external owner named in copy -->
+      <tr>
+        <td><div class="ts">28/02/2024<br>12:40</div></td>
+        <td class="src"><div class="sn">welcome_msg</div><div class="sc">Template · English</div></td>
+        <td><span class="sev warn"><span class="sd"></span>Warning</span></td>
+        <td class="msg">
+          <div class="mt">Meta didn't approve “welcome_msg”</div>
+          <div class="ms">It can't be sent until you fix and recreate it — Meta flagged the message format (a shortened link).</div>
+          <span class="show" onclick="rw(this)">Show details</span>
+          <div class="raw">Gupshup: template rejected · reason: "Invalid format / content violates commerce policy" · element_name: welcome_msg</div>
+        </td>
+        <td><button class="act">Edit &amp; recreate</button><a class="arrow">→</a></td>
+      </tr>
+
+      <!-- source: #5341 §14.2 (delivery codes 1002/1006) — partial failure -->
+      <tr>
+        <td><div class="ts">28/02/2024<br>11:20</div></td>
+        <td class="src"><div class="sn">March nudge</div><div class="sc">Broadcast</div></td>
+        <td><span class="sev warn"><span class="sd"></span>Warning</span></td>
+        <td class="msg">
+          <div class="mt">18 of 500 messages didn't deliver</div>
+          <div class="ms">Some numbers aren't on WhatsApp and some haven't opted in. The rest were delivered — you can retry the ones that failed.</div>
+          <span class="show" onclick="rw(this)">Show details</span>
+          <div class="raw">per-message failure codes: 1002 (number not on WhatsApp) ×11, 1006 (not opted in) ×7 · broadcast_id: 4471</div>
+        </td>
+        <td><button class="act">Retry failed (18)</button><a class="arrow">→</a></td>
+      </tr>
+
+      <!-- source: #5341 §11 (contact import partial failure) -->
+      <tr>
+        <td><div class="ts">28/02/2024<br>10:05</div></td>
+        <td class="src"><div class="sn">Contacts upload</div><div class="sc">Contacts</div></td>
+        <td><span class="sev warn"><span class="sd"></span>Warning</span></td>
+        <td class="msg">
+          <div class="mt">9 of 1,200 contacts couldn't be added</div>
+          <div class="ms">The rest imported fine. Download the report to see which rows failed and why.</div>
+          <span class="show" onclick="rw(this)">Show details</span>
+          <div class="raw">Contact #91xxxxxxxxxx was not found and hence not added · 9 rows · import_id: 88</div>
+        </td>
+        <td><button class="act ghost">Download report</button><a class="arrow">→</a></td>
+      </tr>
+
+      <!-- source: screenshot · #5341 §3 (24hr window) — deduped, user-fixable -->
+      <tr>
+        <td><div class="ts">28/02/2024<br>12:46</div><span class="dup">×2 today</span></td>
+        <td class="src"><div class="sn">Demo-IYF PTS</div><div class="sc">Flow · PTS_PV3</div></td>
+        <td><span class="sev warn"><span class="sd"></span>Warning</span></td>
+        <td class="msg">
+          <div class="mt">Couldn't send — the 24-hour window is closed</div>
+          <div class="ms">This contact hasn't messaged in 24 hours, so a free-form message can't be sent. Use an approved template instead.</div>
+          <span class="show" onclick="rw(this)">Show details</span>
+          <div class="raw">Error sending message, resetting context: "Sorry! 24 hrs window closed. Your message cannot be sent at this time.", %{type: :text, body: "Today's life lesson is about Personal Values! ...", uuid: "42c4eb2e-15d8-418c-a8fa-622f0ae74397", send_at: ~U[2024-02-28 07:16:01.100251Z], organization_id: 1, flow_id: 112, flow_label: "PTS_PV3", message_broadcast_id: nil, media_id: nil, receiver_id: 3, is_optin_flow: false}</div>
+        </td>
+        <td><button class="act">Send a template</button><a class="arrow">→</a></td>
+      </tr>
+
+      <!-- source: #5341 §3 · code 1006 (not opted in) -->
+      <tr>
+        <td><div class="ts">28/02/2024<br>09:52</div></td>
+        <td class="src"><div class="sn">Ravi K</div><div class="sc">Contact</div></td>
+        <td><span class="sev warn"><span class="sd"></span>Warning</span></td>
+        <td class="msg">
+          <div class="mt">Couldn't send — the contact hasn't opted in</div>
+          <div class="ms">Ravi hasn't opted in to messages, so nothing can be sent yet. Ask them to send your opt-in keyword.</div>
+          <span class="show" onclick="rw(this)">Show details</span>
+          <div class="raw">Cannot send hsm message to contact, not opted in. · code 1006 · contact_id: 214</div>
+        </td>
+        <td><button class="act ghost">How opt-in works</button><a class="arrow">→</a></td>
+      </tr>
+
+      <!-- source: #5341 §15.4 (flow runtime) -->
+      <tr>
+        <td><div class="ts">28/02/2024<br>09:10</div></td>
+        <td class="src"><div class="sn">Onboarding</div><div class="sc">Flow</div></td>
+        <td><span class="sev warn"><span class="sd"></span>Warning</span></td>
+        <td class="msg">
+          <div class="mt">A step failed for 12 contacts</div>
+          <div class="ms">Those contacts are stuck and won't get the next message until the step is fixed.</div>
+          <span class="show" onclick="rw(this)">Show details</span>
+          <div class="raw">Node c4e1… invalid expression · flow_id: 88 · 12 contacts halted at wait node.</div>
+        </td>
+        <td><button class="act">Open flow</button><a class="arrow">→</a></td>
+      </tr>
+
+      <!-- source: #5341 §4 (webhook error) -->
+      <tr>
+        <td><div class="ts">28/02/2024<br>08:15</div></td>
+        <td class="src"><div class="sn">Firki LMS</div><div class="sc">Webhook · Onboarding flow</div></td>
+        <td><span class="sev warn"><span class="sd"></span>Warning</span></td>
+        <td class="msg">
+          <div class="mt">A webhook call failed</div>
+          <div class="ms">The “Firki LMS” webhook returned an error, so its data didn't come back into the flow. Check the logs and the endpoint.</div>
+          <span class="show" onclick="rw(this)">Show details</span>
+          <div class="raw">Webhooks.SystemError · status 500 · POST https://lms.firki…/status · flow_id: 33</div>
+        </td>
+        <td><button class="act ghost">View logs</button><a class="arrow">→</a></td>
+      </tr>
+
+      <!-- source: docs · #5341 §7 (sheet sync) -->
+      <tr>
+        <td><div class="ts">28/02/2024<br>06:04</div></td>
+        <td class="src"><div class="sn">nudge_list</div><div class="sc">Google Sheet</div></td>
+        <td><span class="sev warn"><span class="sd"></span>Warning</span></td>
+        <td class="msg">
+          <div class="mt">This sheet couldn't sync — it's missing a Key column</div>
+          <div class="ms">Flows using this sheet won't send until it syncs. Add a Key column with unique values, then re-sync.</div>
+          <span class="show" onclick="rw(this)">Show details</span>
+          <div class="raw">Sheets.sync error: "Key can't be blank" · sheet_id: 1x04wI9…</div>
+        </td>
+        <td><button class="act ghost">How to fix</button><a class="arrow">→</a></td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <div class="moved">
+    <b>Moved out of Notifications (per framework):</b> &nbsp;•&nbsp; <b>Info / non-errors</b> (template approved, category reclassified, sync completed) no longer appear here — they belong in a new <b>Activity</b> surface. &nbsp;•&nbsp; <b>Persistent org-level states</b> (balance low, rate-limit paused, suspended) are not one-off events, so they belong in a new <b>persistent status</b> surface, not this event log.
+  </div>
+
+  <div class="note">
+    <b>This version:</b> Entity + Category merged into one <b>Source</b> column (both described the origin of the issue) · <b>owner/Contact support shown only when it's urgent and not yours to fix</b> — user-fixable warnings just show the fix action · Info removed; only Critical + Warning remain · the Info filter is gone with it · everything else (plain copy + Show details, colour-coded severity, real actions, dedup) carried over.
+  </div>
+</div>
+
+<script>
+  function rw(el){ el.nextElementSibling.classList.toggle('open');
+    el.textContent = el.nextElementSibling.classList.contains('open') ? 'Hide details' : 'Show details'; }
+  document.querySelectorAll('.radio').forEach(r=>r.addEventListener('click',()=>{
+    document.querySelectorAll('.radio').forEach(x=>x.classList.remove('on')); r.classList.add('on');
+  }));
+</script>
+</body>
+</html>

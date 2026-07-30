@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — Notifications · Activity · Status (full page)</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#119656;--green-l:#eaf4ee;--amber:#d97706;--red:#dc2626;--blue:#2563eb;
+    --ink:#243027;--muted:#6b7280;--faint:#9aa0a6;--line:#e9ede9;--bg:#f1f4f1;--card:#fff;--tint:#eef7f2;--head:#dfe9e0;}
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0}
+  .intro{max-width:1180px;margin:0 auto;padding:22px 20px 6px}
+  .intro h1{font-size:22px;font-weight:800;color:var(--green);margin:0 0 4px}
+  .intro p{margin:0;color:var(--muted);font-size:13.5px}
+  .app{max-width:1180px;margin:12px auto;height:690px;background:#fff;border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;display:flex;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+
+  /* NAV */
+  .nav{width:206px;flex:0 0 206px;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 0}
+  .logo{font-weight:800;color:var(--green);border:1.5px solid var(--green);border-radius:7px;padding:2px 9px;font-size:15px;margin:0 14px}
+  .wallet{margin:16px 14px 6px;font-size:12.5px;color:var(--muted)}
+  .wallet b{color:var(--green);font-weight:700;float:right}
+  .status-line{margin:2px 10px 12px;padding:7px 10px;border-radius:8px;background:#fff8ef;border:1px solid #f2e2c4;
+    display:flex;align-items:center;gap:8px;font-size:12px;color:#8a5a06;cursor:pointer}
+  .status-line .sd{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .status-line:hover{background:#fdf3e0}
+  .ni{display:flex;align-items:center;gap:11px;padding:10px 16px;font-size:14px;color:#3d463d;cursor:pointer;position:relative}
+  .ni:hover{background:#f6f8f6}
+  .ni.on{background:var(--green-l);color:var(--green);font-weight:600;box-shadow:inset 3px 0 0 var(--green)}
+  .ni svg{width:19px;height:19px;flex:0 0 19px}
+  .ni .badge{position:absolute;right:16px;background:var(--red);color:#fff;font-size:10px;font-weight:800;border-radius:999px;min-width:17px;height:17px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+  .nav .sepr{height:1px;background:var(--line);margin:10px 14px}
+  .acct{margin-top:auto;padding:12px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+  .acct b{color:var(--ink);display:block;font-size:12.5px}
+
+  /* MAIN PAGE */
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .pgtop{padding:20px 26px 0}
+  .pgtop h2{margin:0 0 12px;font-size:24px;font-weight:800}
+  .ptabs{display:flex;gap:6px;border-bottom:1px solid var(--line)}
+  .ptab{border:none;background:none;font-family:inherit;font-size:14.5px;font-weight:600;color:var(--muted);
+    padding:10px 14px;cursor:pointer;border-bottom:2.5px solid transparent;display:flex;align-items:center;gap:8px}
+  .ptab.on{color:var(--green);border-bottom-color:var(--green)}
+  .ptab .ct{background:var(--red);color:#fff;font-size:10px;font-weight:800;border-radius:999px;min-width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+  .ptab.on .ct{background:var(--green)}
+  .pcontent{flex:1;overflow:auto}
+  .view{display:none}.view.on{display:block}
+
+  /* controls row */
+  .controls{display:flex;align-items:center;gap:10px;justify-content:flex-end;padding:16px 26px 8px}
+  .search{border:1px solid #d7ddd7;border-radius:9px;padding:8px 13px;font-family:inherit;font-size:13.5px;width:220px;background:#fff}
+  .filterwrap{position:relative}
+  .filterbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid #d7ddd7;background:#fff;border-radius:9px;padding:8px 12px;font-family:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+  .filterbtn.active{color:var(--green);border-color:#bcd8c8;background:var(--tint)}
+  .filterbtn svg{width:15px;height:15px}
+  .filterpop{position:absolute;right:0;top:44px;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 12px 28px rgba(0,0,0,.15);padding:6px;width:196px;display:none;z-index:8}
+  .filterpop.open{display:block}
+  .fp-h{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--faint);padding:8px 10px 4px}
+  .fopt{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+  .fopt:hover{background:#f4f7f4}
+  .fopt .rd{width:15px;height:15px;border-radius:50%;border:2px solid #c2c8c2;position:relative;flex:0 0 15px}
+  .fopt.on .rd{border-color:var(--green)} .fopt.on .rd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--green)}
+  .achip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;background:var(--tint);color:var(--green);border-radius:999px;padding:5px 11px}
+  .achip .rm{cursor:pointer;font-weight:800}
+
+  /* TABLE (v3 style) */
+  table{width:100%;border-collapse:collapse}
+  thead th{background:var(--head);text-align:left;font-size:13px;font-weight:600;color:#3d463d;padding:12px 14px}
+  thead th:first-child{padding-left:26px} thead th:last-child{text-align:right;padding-right:26px}
+  tbody td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13.5px;color:var(--muted)}
+  tbody td:first-child{padding-left:26px} tbody td:last-child{padding-right:26px;text-align:right}
+  tbody tr:hover td{background:#fbfcfb}
+  tbody tr.pinned td{background:#fdf3f3;border-top:1px solid #f4cfcf;border-bottom:2px solid #f0c6c6}
+  .pinchip{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--red);background:#fbe0e0;border-radius:6px;padding:2px 7px;margin-bottom:8px}
+  .ts{font-size:13px;color:var(--muted);white-space:nowrap} .dup{display:inline-block;margin-top:5px;font-size:11px;font-weight:700;color:var(--muted);background:#eef0ee;border-radius:6px;padding:1px 7px}
+  .src .sn{color:var(--ink);font-weight:600;font-size:13.5px}.src .sc{font-size:11.5px;color:var(--faint);margin-top:2px}
+  .sev{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px 3px 8px;border-radius:999px}
+  .sev .sd{width:8px;height:8px;border-radius:50%} .sev.crit{background:#fdeaea;color:var(--red)}.sev.crit .sd{background:var(--red)}
+  .sev.warn{background:#fdf3e6;color:#b45f06}.sev.warn .sd{background:var(--amber)}
+  .msg .mt{color:var(--ink);font-weight:600;font-size:14px;margin-bottom:3px}.msg .ms{color:var(--muted);font-size:12.5px;max-width:440px}
+  .msg .show{font-size:11.5px;color:var(--blue);cursor:pointer;display:inline-block;margin-top:6px}
+  .act{font-family:inherit;font-weight:600;font-size:12.5px;color:#fff;background:var(--green);border:none;border-radius:8px;padding:8px 13px;cursor:pointer;white-space:nowrap}
+  .act.ghost{background:#fff;color:var(--muted);border:1px solid #d7ddd7}
+  .act.sup{background:#fff;color:var(--red);border:1px solid #f2c4c4}
+  .ownernote{font-size:11.5px;color:var(--faint);margin-top:7px}
+
+  /* ACTIVITY feed */
+  .fr{display:flex;gap:12px;padding:14px 26px;border-bottom:1px solid #f2f4f2;font-size:14px}
+  .fd{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:0 0 9px}
+  .fd.ok{background:var(--green)}.fd.info{background:var(--blue)}.fd.prog{background:var(--amber)}
+  .fr .ft{flex:1;color:var(--ink)} .fr .ft small{display:block;color:var(--faint);font-size:11.5px;margin-top:1px}
+  .fr .fm{font-size:12px;color:var(--faint);white-space:nowrap}
+
+  /* STATUS */
+  .stwrap{padding:18px 26px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+  @media(max-width:840px){.stwrap{grid-template-columns:1fr}}
+  .grp{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:2px 0 8px}
+  .grp .sm{color:var(--faint);font-weight:400;text-transform:none;letter-spacing:0}
+  .srow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #f2f4f2}
+  .srow .sn{flex:1;font-size:14px;font-weight:600}.srow .sn small{display:block;font-weight:400;color:var(--faint);font-size:12px}
+  .pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 11px}
+  .pill.ok{background:#e9f7ef;color:var(--green)}.pill.off{background:#f1f2f4;color:#94a3b8}
+  .walletcard{background:#fff8ef;border:1px solid #f2e2c4;border-radius:12px;padding:15px 16px;margin-bottom:16px}
+  .walletcard .wb{font-size:24px;font-weight:800;color:#8a5a06}.walletcard .wl{font-size:12.5px;color:#8a5a06}
+  .walletcard .wbtn{float:right;background:var(--amber);color:#fff;border:none;border-radius:8px;font-family:inherit;font-weight:600;font-size:12.5px;padding:8px 15px;cursor:pointer}
+
+  .foot{max-width:1180px;margin:10px auto 40px;padding:0 20px;font-size:12px;color:var(--faint);line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Notifications · Activity · Status — a full page</h1>
+  <p>Reached by clicking <b>Notifications</b> in the nav (not a slide-over). Same page pattern as today &amp; the v3 redesign — a table, filters, full width — with the grouping as top tabs. The nav status line by the wallet jumps to the Status tab.</p>
+</div>
+
+<div class="app">
+  <!-- NAV -->
+  <div class="nav">
+    <div class="logo">Glific</div>
+    <div class="wallet">Wallet balance <b>$3.66</b></div>
+    <div class="status-line" onclick="setTab('status')"><span class="sd"></span> Balance low · 1 to check</div>
+    <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chats</div>
+    <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4v7a4 4 0 0 1-4 4H6"/></svg>Flows</div>
+    <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 7l-5 5 5 5M4 4v16"/></svg>Quick tools</div>
+    <div class="ni on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>Notifications<span class="badge">3</span></div>
+    <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>Manage</div>
+    <div class="sepr"></div>
+    <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg>Analytics</div>
+    <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 17v-1m0-3a2 2 0 1 0-2-2"/></svg>Resources</div>
+    <div class="acct"><b>NGO Main Acc…</b>Last login 13 hours ago</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="pgtop">
+      <h2>Notifications</h2>
+      <div class="ptabs">
+        <button class="ptab on" data-t="notif" onclick="setTab('notif')">Needs attention <span class="ct">3</span></button>
+        <button class="ptab" data-t="activity" onclick="setTab('activity')">Activity</button>
+        <button class="ptab" data-t="status" onclick="setTab('status')">Status</button>
+      </div>
+    </div>
+
+    <div class="pcontent">
+
+      <!-- NOTIFICATIONS -->
+      <div class="view on" id="v-notif">
+        <div class="controls">
+          <span id="nf-chip"></span>
+          <input class="search" placeholder="Search">
+          <div class="filterwrap">
+            <button class="filterbtn" id="nf-btn" onclick="toggleF('nf',event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>Filter</button>
+            <div class="filterpop" id="nf-pop">
+              <div class="fp-h">Severity</div>
+              <div class="fopt on" onclick="pickF('nf','all','All',this)"><span class="rd"></span>All</div>
+              <div class="fopt" onclick="pickF('nf','critical','Critical',this)"><span class="rd"></span>Critical</div>
+              <div class="fopt" onclick="pickF('nf','warning','Warning',this)"><span class="rd"></span>Warning</div>
+            </div>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th style="width:12%">Timestamp</th><th style="width:20%">Source</th><th style="width:11%">Severity</th><th style="width:43%">Message</th><th style="width:14%">Actions</th></tr></thead>
+          <tbody>
+            <tr class="pinned">
+              <td><div class="pinchip">📌 Pinned</div><div class="ts">28/02 · 12:58</div></td>
+              <td class="src"><div class="sn">Your WhatsApp number</div><div class="sc">Connection</div></td>
+              <td><span class="sev crit"><span class="sd"></span>Critical</span></td>
+              <td class="msg"><div class="mt">WhatsApp connection dropped — nothing can send or receive</div><div class="ms">We're reconnecting automatically. If it doesn't recover shortly, contact support.</div></td>
+              <td><button class="act sup">Contact support</button><div class="ownernote">Being reconnected</div></td>
+            </tr>
+            <tr>
+              <td><div class="ts">28/02 · 12:40</div></td>
+              <td class="src"><div class="sn">welcome_msg</div><div class="sc">Template · English</div></td>
+              <td><span class="sev warn"><span class="sd"></span>Warning</span></td>
+              <td class="msg"><div class="mt">Meta didn't approve “welcome_msg”</div><div class="ms">It can't be sent until you fix and recreate it — Meta flagged a shortened link.</div><span class="show">Show details</span></td>
+              <td><button class="act">Edit &amp; recreate</button></td>
+            </tr>
+            <tr>
+              <td><div class="ts">28/02 · 12:46</div><span class="dup">×2 today</span></td>
+              <td class="src"><div class="sn">Demo-IYF PTS</div><div class="sc">Flow · PTS_PV3</div></td>
+              <td><span class="sev warn"><span class="sd"></span>Warning</span></td>
+              <td class="msg"><div class="mt">Couldn't send — the 24-hour window is closed</div><div class="ms">Use an approved template to reach this contact.</div><span class="show">Show details</span></td>
+              <td><button class="act">Send a template</button></td>
+            </tr>
+            <tr>
+              <td><div class="ts">28/02 · 11:20</div></td>
+              <td class="src"><div class="sn">March nudge</div><div class="sc">Broadcast</div></td>
+              <td><span class="sev warn"><span class="sd"></span>Warning</span></td>
+              <td class="msg"><div class="mt">18 of 500 messages didn't deliver</div><div class="ms">Some numbers aren't on WhatsApp or haven't opted in.</div><span class="show">Show details</span></td>
+              <td><button class="act">Retry failed (18)</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ACTIVITY -->
+      <div class="view" id="v-activity">
+        <div class="controls">
+          <span id="ac-chip"></span>
+          <input class="search" placeholder="Search">
+          <div class="filterwrap">
+            <button class="filterbtn" id="ac-btn" onclick="toggleF('ac',event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>Filter</button>
+            <div class="filterpop" id="ac-pop">
+              <div class="fp-h">Source</div>
+              <div class="fopt on" onclick="pickF('ac','all','All',this)"><span class="rd"></span>All</div>
+              <div class="fopt" onclick="pickF('ac','templates','Templates',this)"><span class="rd"></span>Templates</div>
+              <div class="fopt" onclick="pickF('ac','flows','Flows',this)"><span class="rd"></span>Flows</div>
+              <div class="fopt" onclick="pickF('ac','broadcasts','Broadcasts',this)"><span class="rd"></span>Broadcasts</div>
+              <div class="fopt" onclick="pickF('ac','integrations','Sync',this)"><span class="rd"></span>Sync</div>
+            </div>
+          </div>
+        </div>
+        <div class="fr" data-grp="templates"><span class="fd ok"></span><div class="ft">“welcome_msg” (English) approved by Meta<small>Templates</small></div><span class="fm">2h</span></div>
+        <div class="fr" data-grp="templates"><span class="fd info"></span><div class="ft">“reminder_msg” reclassified Utility → Marketing<small>Templates · affects cost</small></div><span class="fm">5h</span></div>
+        <div class="fr" data-grp="integrations"><span class="fd ok"></span><div class="ft">Daily Google Sheet sync completed — 14,203 rows<small>Integrations</small></div><span class="fm">6am</span></div>
+        <div class="fr" data-grp="broadcasts"><span class="fd ok"></span><div class="ft">Broadcast “Feb nudge” finished — 482 delivered<small>Broadcasts</small></div><span class="fm">Yest</span></div>
+        <div class="fr" data-grp="templates"><span class="fd prog"></span><div class="ft">“hindi_welcome” submitted to Meta — review 24–48h<small>Templates · pending</small></div><span class="fm">3h</span></div>
+        <div class="fr" data-grp="reporting"><span class="fd info"></span><div class="ft">Weekly usage report ready to download<small>Reporting</small></div><span class="fm">Mon</span></div>
+      </div>
+
+      <!-- STATUS -->
+      <div class="view" id="v-status">
+        <div class="stwrap">
+          <div>
+            <div class="grp">Connections <span class="sm">· from Settings</span></div>
+            <div class="srow"><div class="sn">WhatsApp <small>via Gupshup (BSP)</small></div><span class="pill ok">Connected</span></div>
+            <div class="srow"><div class="sn">Google Cloud <small>Sheets · GCS · BigQuery</small></div><span class="pill ok">Connected</span></div>
+            <div class="srow"><div class="sn">OpenAI <small>AI Assistant</small></div><span class="pill ok">Connected</span></div>
+            <div class="srow"><div class="sn">Maytapi <small>WhatsApp Groups</small></div><span class="pill off">Not configured</span></div>
+            <div class="grp" style="margin-top:20px">Messaging</div>
+            <div class="srow"><div class="sn">Daily limit <small>business-initiated conversations</small></div><span class="pill ok">Tier 2 · 10,000</span></div>
+            <div class="srow"><div class="sn">Quality rating</div><span class="pill ok">High</span></div>
+          </div>
+          <div>
+            <div class="grp">Wallet</div>
+            <div class="walletcard">
+              <button class="wbtn">Top up</button>
+              <div class="wb">$3.66</div>
+              <div class="wl">Low balance — outbound messages will stop when it runs out.</div>
+            </div>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.6">This tab pulls the 3rd-party connection statuses that live scattered across <b>Settings</b> today into one health view, alongside wallet and messaging. The nav status line reflects the worst item here.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  A full page reached from the nav — the same pattern as today's Notifications page and the v3 redesign, with Needs attention / Activity / Status as tabs. The table, filters and grouping match the rest of the platform; nothing is a transient panel.
+</div>
+
+<script>
+  function setTab(t){
+    document.querySelectorAll('.ptab').forEach(b=>b.classList.toggle('on', b.dataset.t===t));
+    document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on', v.id==='v-'+t));
+    document.querySelectorAll('.filterpop').forEach(p=>p.classList.remove('open'));
+  }
+  function toggleF(id, e){ e.stopPropagation();
+    const pop=document.getElementById(id+'-pop');
+    document.querySelectorAll('.filterpop').forEach(p=>{ if(p!==pop) p.classList.remove('open'); });
+    pop.classList.toggle('open');
+  }
+  function pickF(id, val, label, el){
+    const pop=document.getElementById(id+'-pop');
+    pop.querySelectorAll('.fopt').forEach(o=>o.classList.remove('on')); el.classList.add('on');
+    pop.classList.remove('open');
+    document.getElementById(id+'-btn').classList.toggle('active', val!=='all');
+    document.getElementById(id+'-chip').innerHTML = val==='all' ? '' :
+      '<span class="achip">'+label+' <span class="rm" onclick="resetF(\''+id+'\')">✕</span></span>';
+    applyF(id, val);
+  }
+  function resetF(id){ pickF(id,'all','All', document.querySelector('#'+id+'-pop .fopt')); }
+  function applyF(id, val){
+    if(id==='nf'){
+      document.querySelectorAll('#v-notif tbody tr').forEach(tr=>{
+        const sev = tr.querySelector('.sev.crit') ? 'critical' : (tr.querySelector('.sev.warn') ? 'warning' : '');
+        tr.style.display = (val==='all' || sev===val) ? '' : 'none';
+      });
+    } else {
+      document.querySelectorAll('#v-activity .fr').forEach(fr=>{
+        fr.style.display = (val==='all' || fr.dataset.grp===val) ? '' : 'none';
+      });
+    }
+  }
+  document.addEventListener('click', e=>{ if(!e.target.closest('.filterwrap')) document.querySelectorAll('.filterpop').forEach(p=>p.classList.remove('open')); });
+</script>
+</body>
+</html>

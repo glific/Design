@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — UI Handling Framework</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#119656; --amber:#d97706; --red:#dc2626; --blue:#2563eb; --purple:#7c3aed; --teal:#0f766e;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f7f8f7; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
+  .wrap{max-width:1120px;margin:0 auto;padding:36px 24px 80px}
+  h1{font-size:28px;font-weight:800;margin:0 0 6px;color:var(--green)}
+  .sub{color:var(--muted);font-size:14.5px;margin:0}
+  header.masthead{border-bottom:3px solid var(--green);padding-bottom:18px;margin-bottom:18px}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:18px 0}
+  .intro p{margin:0 0 8px;font-size:14.5px}.intro p:last-child{margin:0}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 20px;margin:0 0 26px}
+  nav.toc b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  nav.toc ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  nav.toc a{font-size:13px;text-decoration:none;color:var(--ink);background:#eef2f0;padding:5px 11px;border-radius:999px}
+  nav.toc a:hover{background:#dcece4;color:var(--green)}
+  h2.sec{font-size:20px;font-weight:700;border-left:4px solid var(--green);padding-left:12px;margin:30px 0 6px}
+  .seclead{color:var(--muted);font-size:14px;margin:0 0 14px;padding-left:14px}
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+  .t-trans{background:var(--blue)} .t-persist{background:var(--teal)}
+  .t-block{background:var(--red)} .t-nonblock{background:var(--green)}
+  .t-treat{background:var(--purple)} .t-gap{background:#9333ea}
+  .legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 18px;font-size:12px;color:var(--muted)}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}}
+  .surf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .surf h3{margin:0 0 3px;font-size:16px;font-weight:700}
+  .surf .code{font-size:12px;color:var(--teal);font-weight:600;margin:0 0 8px}
+  .surf .props{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+  .surf p{margin:6px 0 0;font-size:13.5px}
+  .surf .use{color:#0d5c38}.surf .dont{color:#9a2020}
+  .surf .lbl{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+  .missing{border:1px dashed #9333ea;background:#faf5ff}
+  .surf figure{margin:12px 0 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fbfbfb}
+  .surf figure img{display:block;width:100%;height:auto}
+  .surf figure img.broken{display:none}
+  .surf figure img.broken + .fallback{display:block}
+  .surf figure .fallback{display:none;padding:9px 12px;font-size:12px;color:var(--muted);background:#f3f4f6}
+  .surf figcaption{font-size:11.5px;color:var(--muted);padding:6px 11px;border-top:1px solid var(--line)}
+  .surf .noshot{margin:12px 0 0;font-size:12px;color:#9ca3af;font-style:italic}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:920px;font-size:12.5px;background:var(--card)}
+  th{background:var(--ink);color:#fff;font-weight:600;text-align:left;padding:9px 11px;position:sticky;top:0}
+  td{padding:9px 11px;border-top:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafafa}
+  td.type{font-weight:700;white-space:nowrap}
+  .sev{font-weight:700;padding:1px 7px;border-radius:5px;color:#fff;font-size:11px}
+  .s-crit{background:var(--red)} .s-att{background:var(--amber)} .s-info{background:var(--blue)} .s-varies{background:var(--muted)}
+  .path{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 8px}
+  .step{display:flex;gap:12px;padding:12px 12px;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:none}
+  .step .q{flex:0 0 30px;font-weight:800;color:var(--green);font-size:16px}
+  .step .body{font-size:14px}.step .body b{color:var(--ink)}
+  .step .then{color:var(--teal);font-weight:600}
+  .rules{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 22px}
+  .rules li{margin:9px 0;font-size:14px}
+  code{background:#eef2f0;padding:1px 6px;border-radius:5px;font-size:12px}
+  footer{margin-top:36px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+  footer a{color:var(--green);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <h1>Glific — UI Handling Framework</h1>
+  <p class="sub">Which UI surface to use for which type of error, and how that surface should behave. A lookup layer that sits between the communication framework's five treatments and the actual components in code. Grounded in issue #5341.</p>
+</header>
+
+<div class="intro">
+  <p><b>How to use it:</b> identify the error's <i>type</i> (§2 matrix) → it gives you the surface, its behaviour, the next-step affordance, and the copy pattern. §1 is the catalogue of surfaces themselves; §3 is the decision path when a type could go more than one way; §4 is the rules that apply to all of them.</p>
+  <p>Two properties decide almost everything: <span class="tag t-trans">Transient</span> vs <span class="tag t-persist">Persistent</span> (does it disappear, or stay until resolved?) and <span class="tag t-block">Blocking</span> vs <span class="tag t-nonblock">Non-blocking</span> (does the user have to deal with it now?). Every surface is tagged with both.</p>
+</div>
+
+<nav class="toc">
+  <b>Contents</b>
+  <ul>
+    <li><a href="#surfaces">1 · The surfaces</a></li>
+    <li><a href="#matrix">2 · Error type → UI</a></li>
+    <li><a href="#path">3 · Decision path</a></li>
+    <li><a href="#rules">4 · Cross-cutting rules</a></li>
+  </ul>
+</nav>
+
+<!-- ========== 1. SURFACES ========== -->
+<h2 class="sec" id="surfaces">1 · The surfaces (component catalogue)</h2>
+<p class="seclead">The real primitives in the codebase today (#5341), plus the one that's missing. Each maps to one of the framework's five treatments. Cards show a <b>documented screenshot</b> where the docs picture that surface; surfaces the docs don't illustrate (toast, modal, callout, page state) are marked "capture live".</p>
+<div class="legend">
+  <span class="tag t-trans">Transient</span><span class="tag t-persist">Persistent</span>
+  <span class="tag t-block">Blocking</span><span class="tag t-nonblock">Non-blocking</span>
+  <span class="tag t-treat">Treatment</span>
+</div>
+
+<div class="cards">
+
+  <div class="surf">
+    <h3>Inline field error</h3>
+    <p class="code">Yup / Formik validation · shipping</p>
+    <div class="props"><span class="tag t-persist">Persistent (until fixed)</span><span class="tag t-nonblock">Non-blocking (blocks submit)</span><span class="tag t-treat">Inline error</span></div>
+    <p><span class="use"><span class="lbl">Use for</span> — sync validation the user can fix right there: required fields, format, length, ranges.</span></p>
+    <p><span class="dont"><span class="lbl">Don't</span> — for anything async or provider-side; those aren't at the field.</span></p>
+    <figure><img src="https://user-images.githubusercontent.com/32592458/218256077-dc53759d-3d33-44b7-aa45-47c681d3477f.png" onerror="this.classList.add('broken')" alt="Character policy violated validation"><div class="fallback">Documented screenshot: "Character policy violated" inline validation.</div><figcaption>Documented UI — validation error "Character policy violated" (interactive message).</figcaption></figure>
+  </div>
+
+  <div class="surf">
+    <h3>Inline callout / alert box</h3>
+    <p class="code">in-form banner (e.g. permanence warnings)</p>
+    <div class="props"><span class="tag t-persist">Persistent</span><span class="tag t-nonblock">Non-blocking</span><span class="tag t-treat">Inline warning</span></div>
+    <p><span class="use"><span class="lbl">Use for</span> — a warning about the whole form/action, not one field: "Template ID can't be changed after submit."</span></p>
+    <p><span class="dont"><span class="lbl">Don't</span> — for transient confirmations (use a toast).</span></p>
+    <p class="noshot">No documented screenshot — capture live.</p>
+  </div>
+
+  <div class="surf">
+    <h3>Toast / snackbar</h3>
+    <p class="code">setNotification() · auto-dismiss 5s · the workhorse</p>
+    <div class="props"><span class="tag t-trans">Transient</span><span class="tag t-nonblock">Non-blocking</span><span class="tag t-treat">Inline warning / confirmation</span></div>
+    <p><span class="use"><span class="lbl">Use for</span> — success confirmations, and non-fatal, recoverable failures the user doesn't have to act on immediately.</span></p>
+    <p><span class="dont"><span class="lbl">Don't</span> — for anything Critical, org-level, or that must persist. <b>Today it's overused as a catch-all — that's the main misuse to correct.</b></span></p>
+    <p class="noshot">No documented screenshot — capture live.</p>
+  </div>
+
+  <div class="surf">
+    <h3>Modal / dialog</h3>
+    <p class="code">setErrorMessage() → ErrorHandler · shipping</p>
+    <div class="props"><span class="tag t-trans">Transient (until dismissed)</span><span class="tag t-block">Blocking</span><span class="tag t-treat">Inline error</span></div>
+    <p><span class="use"><span class="lbl">Use for</span> — failures the user must acknowledge before continuing: validation-error arrays (flow publish), network errors, confirmations.</span></p>
+    <p><span class="dont"><span class="lbl">Don't</span> — for routine feedback (too heavy) or for raw error strings.</span></p>
+    <p class="noshot">No documented screenshot — capture live.</p>
+  </div>
+
+  <div class="surf">
+    <h3>Object status badge / chip</h3>
+    <p class="code">template status, language-chip dots · shipping</p>
+    <div class="props"><span class="tag t-persist">Persistent</span><span class="tag t-nonblock">Non-blocking</span><span class="tag t-treat">Object state banner / badge</span></div>
+    <p><span class="use"><span class="lbl">Use for</span> — an async state attached to a specific object: template Approved/Pending/Rejected, flow error, broadcast partial-fail.</span></p>
+    <p><span class="dont"><span class="lbl">Don't</span> — for one-off transient events with no home object.</span></p>
+    <figure><img src="https://github.com/glific/docs/assets/122982753/e14e89c0-b8fe-439d-9a84-03679790d858" onerror="this.classList.add('broken')" alt="Template status badge"><div class="fallback">Documented screenshot: template status on the Templates list.</div><figcaption>Documented UI — template status badge (Approved / Pending / Rejected) on the list.</figcaption></figure>
+  </div>
+
+  <div class="surf">
+    <h3>In-chat message state</h3>
+    <p class="code">WarningIcon + tooltip · stop icon · delivery marker</p>
+    <div class="props"><span class="tag t-persist">Persistent</span><span class="tag t-nonblock">Non-blocking</span><span class="tag t-treat">Object state banner / badge</span></div>
+    <p><span class="use"><span class="lbl">Use for</span> — per-message state in chat: not-delivered, not-opted-in, session closed.</span></p>
+    <p><span class="dont"><span class="lbl">Don't</span> — show the raw provider reason in the tooltip (current bug — map it to friendly copy).</span></p>
+    <figure><img src="https://github.com/user-attachments/assets/27b136c4-afad-457f-bc23-69c47c605db9" onerror="this.classList.add('broken')" alt="Not opted in stop icon in chat"><div class="fallback">Documented screenshot: stop icon on messages (contact not opted in).</div><figcaption>Documented UI — stop icon on chat messages = contact not opted in.</figcaption></figure>
+    <figure><img src="https://github.com/glific/docs/assets/143380171/14649b61-1fd1-4680-8619-e621567b2d1b" onerror="this.classList.add('broken')" alt="Session timer in chat"><div class="fallback">Documented screenshot: session timer in the chat.</div><figcaption>Documented UI — session timer; <code>0</code> means the 24h window is closed.</figcaption></figure>
+  </div>
+
+  <div class="surf">
+    <h3>Page / section error state</h3>
+    <p class="code">ErrorPage · ErrorBoundary · empty states · shipping</p>
+    <div class="props"><span class="tag t-persist">Persistent</span><span class="tag t-block">Blocking (in place)</span><span class="tag t-treat">Passive status</span></div>
+    <p><span class="use"><span class="lbl">Use for</span> — a page or panel that can't load, or an uncaught crash. Offers Refresh / Retry / route away.</span></p>
+    <p><span class="dont"><span class="lbl">Don't</span> — expose stack traces (ErrorBoundary already avoids this — keep it).</span></p>
+    <p class="noshot">No documented screenshot — capture live.</p>
+  </div>
+
+  <div class="surf missing">
+    <h3>Persistent global / page banner <span class="tag t-gap">MISSING</span></h3>
+    <p class="code">not built today — the key gap #5341 exposes</p>
+    <div class="props"><span class="tag t-persist">Persistent</span><span class="tag t-nonblock">Non-blocking</span><span class="tag t-treat">Proactive push + banner</span></div>
+    <p><span class="use"><span class="lbl">Use for</span> — org-wide states that persist until fixed: <b>org suspended</b> (471/1003), balance critical, rate-limit paused. Today these only reach a toast or email, so they're missed.</span></p>
+    <p><span class="dont"><span class="lbl">Note</span> — this is the single highest-value new component to build.</span></p>
+  </div>
+
+  <div class="surf">
+    <h3>Notifications table entry</h3>
+    <p class="code">notifications table · Critical/Warning/Info · shipping</p>
+    <div class="props"><span class="tag t-persist">Persistent (log)</span><span class="tag t-nonblock">Non-blocking</span><span class="tag t-treat">Passive status</span></div>
+    <p><span class="use"><span class="lbl">Use for</span> — a durable record of errors/warnings and async failures that need staff follow-up. The log, in addition to a live surface.</span></p>
+    <p><span class="dont"><span class="lbl">Don't</span> — put Info/Success here (it's the noise that makes staff ignore the tab), and don't make it the <i>only</i> place a Critical shows.</span></p>
+    <figure><img src="https://github.com/glific/docs/assets/141305477/3ec19223-01b1-4b69-bf1a-a7cd45e8b384" onerror="this.classList.add('broken')" alt="Notifications table"><div class="fallback">Documented screenshot: the Notifications list.</div><figcaption>Documented UI — the Notifications table (Critical / Warning / Info entries).</figcaption></figure>
+  </div>
+
+  <div class="surf">
+    <h3>Email (out-of-app)</h3>
+    <p class="code">critical_mail · warning_mail · balance alerts · shipping</p>
+    <div class="props"><span class="tag t-persist">Persistent</span><span class="tag t-nonblock">Non-blocking</span><span class="tag t-treat">Proactive push</span></div>
+    <p><span class="use"><span class="lbl">Use for</span> — Critical-tier events the operator must know even when not in the app: org suspended, balance, critical errors.</span></p>
+    <p><span class="dont"><span class="lbl">Don't</span> — rely on it <i>alone</i>; pair with an in-app banner (email is easily missed too).</span></p>
+    <figure><img src="https://github.com/glific/docs/assets/143380171/10aa2a07-ba85-4c3f-974a-cbdd41f71845" onerror="this.classList.add('broken')" alt="Low wallet balance warning"><div class="fallback">Documented screenshot: low wallet balance warning.</div><figcaption>Documented UI — low wallet balance warning.</figcaption></figure>
+  </div>
+
+</div>
+
+<!-- ========== 2. MATRIX ========== -->
+<h2 class="sec" id="matrix">2 · Error type → UI</h2>
+<p class="seclead">The core lookup. Find the error type (the #5341 "Error Type" column), read across for the surface, severity, owner, recoverability, next-step affordance, and copy pattern.</p>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+  <th>Error type</th><th>Severity</th><th>Owner</th><th>Recoverable?</th><th>Primary surface</th><th>Affordance</th><th>Copy pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td class="type">Validation</td>
+  <td><span class="sev s-att">Attention</span></td><td>You</td><td>Yes</td>
+  <td>Inline field error</td><td>Fix inline (blocks submit)</td>
+  <td>"[Field] must be [rule]." — specific, tells them the fix.</td>
+</tr>
+<tr>
+  <td class="type">Business rule<br><span style="color:var(--muted);font-weight:400">(not opted in, flow inactive, blocked)</span></td>
+  <td><span class="sev s-att">Attention</span></td><td>You</td><td>Yes</td>
+  <td>Toast (per-action) or in-chat state</td><td>Corrective path (opt-in, activate…)</td>
+  <td>"Can't [do X] — [reason]. [Do Y to fix]."</td>
+</tr>
+<tr>
+  <td class="type">Business rule<br><span style="color:var(--muted);font-weight:400">(org suspended)</span></td>
+  <td><span class="sev s-crit">Critical</span></td><td>Glific + You</td><td>No (in-app)</td>
+  <td><b>Persistent banner</b> + email</td><td>Contact support / billing</td>
+  <td>"Messages are paused — [rate limit / balance]. [ETA or action]."</td>
+</tr>
+<tr>
+  <td class="type">External dependency<br><span style="color:var(--muted);font-weight:400">(provider reject: Gupshup/Meta/OpenAI)</span></td>
+  <td><span class="sev s-att">Attention</span></td><td>External</td><td>Sometimes</td>
+  <td>Object badge / in-chat state (per item); toast if one-off</td><td>Retry, or name the provider</td>
+  <td>"[Provider] couldn't [action] — [plain reason]." Name the owner.</td>
+</tr>
+<tr>
+  <td class="type">External dependency<br><span style="color:var(--muted);font-weight:400">(provider outage)</span></td>
+  <td><span class="sev s-crit">Critical</span></td><td>External</td><td>Auto (retry)</td>
+  <td>Passive status / banner if prolonged</td><td>None — "we're retrying"</td>
+  <td>"[Provider] is having issues — we'll keep trying. Nothing to do."</td>
+</tr>
+<tr>
+  <td class="type">Network</td>
+  <td><span class="sev s-att">Attention</span></td><td>Glific / External</td><td>Yes</td>
+  <td>Modal (blocking) or toast</td><td>Retry</td>
+  <td>"Please check your connection and try again." (not the raw "Failed to fetch")</td>
+</tr>
+<tr>
+  <td class="type">Server / unexpected<br><span style="color:var(--muted);font-weight:400">(SafeResolution catch-all)</span></td>
+  <td><span class="sev s-crit">Critical</span></td><td>Glific</td><td>Yes (retry)</td>
+  <td>Modal or page error state</td><td>Retry / Contact support</td>
+  <td>"Something went wrong on our end. Please try again or contact support." (raw → Show details only)</td>
+</tr>
+<tr>
+  <td class="type">Partial failure<br><span style="color:var(--muted);font-weight:400">(CSV, import, multi-file, broadcast)</span></td>
+  <td><span class="sev s-att">Attention</span></td><td>You / External</td><td>Partial</td>
+  <td>Object summary + per-item detail (hover / report)</td><td>Retry the failed subset</td>
+  <td>"[X] of [Y] failed. [Review / retry failed]."</td>
+</tr>
+<tr>
+  <td class="type">Conflict<br><span style="color:var(--muted);font-weight:400">(concurrent edit, import running)</span></td>
+  <td><span class="sev s-att">Attention</span></td><td>You</td><td>Yes</td>
+  <td>Toast / inline</td><td>Refresh &amp; re-apply</td>
+  <td>"This changed elsewhere. Refresh to get the latest version."</td>
+</tr>
+<tr>
+  <td class="type">Not found<br><span style="color:var(--muted);font-weight:400">(deleted / other org)</span></td>
+  <td><span class="sev s-att">Attention</span></td><td>You</td><td>No</td>
+  <td>Page error state</td><td>Back to list</td>
+  <td>"This [item] no longer exists." — no raw id.</td>
+</tr>
+<tr>
+  <td class="type">Permission</td>
+  <td><span class="sev s-att">Attention</span></td><td>You</td><td>No</td>
+  <td><b>Prevent</b> — hide the action; else toast</td><td>Contact admin</td>
+  <td>"You don't have access to [action]. Ask an admin." (best: they never see the control)</td>
+</tr>
+<tr>
+  <td class="type">Timeout<br><span style="color:var(--muted);font-weight:400">(webhook, async)</span></td>
+  <td><span class="sev s-att">Attention</span></td><td>External / Glific</td><td>Yes</td>
+  <td>Notifications entry (async) / toast</td><td>Retry / wait</td>
+  <td>"This took too long and didn't finish. [Retry]."</td>
+</tr>
+<tr>
+  <td class="type">Rate limit<br><span style="color:var(--muted);font-weight:400">(local ExRated)</span></td>
+  <td><span class="sev s-info">Info</span></td><td>Glific</td><td>Auto (snooze)</td>
+  <td>None — invisible delay</td><td>None</td>
+  <td>Not surfaced — self-heals. Correct as-is.</td>
+</tr>
+<tr>
+  <td class="type">Rate limit<br><span style="color:var(--muted);font-weight:400">(WABA 471 — org level)</span></td>
+  <td><span class="sev s-crit">Critical</span></td><td>External</td><td>No (waits)</td>
+  <td><b>Persistent banner</b> + email</td><td>Wait (auto-resumes)</td>
+  <td>"Sending is paused — WhatsApp rate limit. Resumes tomorrow."</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ========== 3. DECISION PATH ========== -->
+<h2 class="sec" id="path">3 · Decision path (when a type could go two ways)</h2>
+<p class="seclead">Ask these in order; the first "yes" picks the surface.</p>
+<div class="path">
+  <div class="step"><div class="q">0</div><div class="body"><b>Should it reach the user at all?</b> If it's preventable, pre-emptable, or auto-recoverable (retry/dedup/re-enable) → <span class="then">handle it upstream — no surface.</span> This is the avoidability gate; the best error is the one never shown.</div></div>
+  <div class="step"><div class="q">1</div><div class="body"><b>Is the user right there when it happens (sync)?</b> → <span class="then">Inline field error or callout.</span></div></div>
+  <div class="step"><div class="q">2</div><div class="body"><b>Must they acknowledge it before continuing?</b> → <span class="then">Modal.</span> (Use sparingly — only when continuing would be wrong.)</div></div>
+  <div class="step"><div class="q">3</div><div class="body"><b>Is it tied to a specific object they'll visit?</b> (a template, flow, broadcast, message) → <span class="then">Object badge / in-chat state</span> on that object.</div></div>
+  <div class="step"><div class="q">4</div><div class="body"><b>Is it org-wide and persists until fixed?</b> (suspended, balance, rate-limit) → <span class="then">Persistent banner</span> + email if they may be away.</div></div>
+  <div class="step"><div class="q">5</div><div class="body"><b>Is it a completed action or pure FYI?</b> → <span class="then">Toast</span> (transient) — and never the log.</div></div>
+  <div class="step"><div class="q">6</div><div class="body"><b>Does a page/panel fail to load, or the app crash?</b> → <span class="then">Page error state / ErrorBoundary.</span></div></div>
+  <div class="step"><div class="q">+</div><div class="body"><b>Always, in parallel:</b> if it's an error or warning that needs follow-up, also write a <span class="then">Notifications log entry</span> — as a record, not the primary surface.</div></div>
+</div>
+
+<!-- ========== 4. RULES ========== -->
+<h2 class="sec" id="rules">4 · Cross-cutting UI rules</h2>
+<ul class="rules">
+  <li><b>Never render a raw backend / provider / Stripe string.</b> Route every message through a mapper: known → friendly copy; unknown → generic fallback; raw always logged to Sentry and available behind "Show details". (#5341's top recommendation — it's copy review in code.)</li>
+  <li><b>Match the affordance to the owner.</b> Network / timeout / server → <b>Retry</b>. Validation / user-fixable business rule → <b>Fix</b> (inline or corrective path). Glific-owned / permission / org-suspended → <b>Contact support</b>, not Retry. Offering Retry on an unrecoverable error is a documented anti-pattern here.</li>
+  <li><b>Info and Success are transient</b> — toast or inline confirmation, never the persistent log. Mixing them into the Notifications tab is why staff stop looking.</li>
+  <li><b>Critical never lives in only one place.</b> A Critical must appear on a live surface (banner) <i>and</i> be logged (and emailed if the operator may be away). Today several Criticals reach only a toast or only email.</li>
+  <li><b>Build the persistent banner.</b> It's the one missing primitive, and it's what org-level states (suspended, balance, rate-limit) actually need.</li>
+  <li><b>Prevent over report where you can.</b> Hide actions a role can't perform (no permission error), validate before an async submit (no doomed Meta round-trip), auto-recover transient failures silently. Surface only the residual.</li>
+  <li><b>One toast style per severity, consistently.</b> success / warning / error map to the severity ladder — don't send an Attention issue as a success-coloured toast.</li>
+</ul>
+
+<footer>
+  <p>Grounded in the codebase audit (issue <a href="https://github.com/glific/glific/issues/5341">#5341</a>) and the Glific System Communication Framework. Surface names in italics-code are the real primitives shipping today; the persistent banner is the one gap. This is the UI layer beneath the framework's five treatments — use it as the lookup once an error's type, severity, and owner are known.</p>
+</footer>
+
+</div>
+</body>
+</html>

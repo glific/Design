@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — Chat composer (blocked state)</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#119656; --green-d:#0b6b3f; --bubble:#1b4d33; --amber:#d97706; --red:#dc2626;
+    --ink:#1f2937; --muted:#6b7280; --faint:#9aa0a6; --line:#e6e9e6; --bg:#eef1ee; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
+  .wrap{max-width:900px;margin:0 auto;padding:32px 22px 70px}
+  h1{font-size:24px;font-weight:800;margin:0 0 6px;color:var(--green)}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+
+  .switch{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin-bottom:18px}
+  .switch button{border:none;background:none;font-family:inherit;font-size:13px;font-weight:600;color:var(--muted);
+    padding:9px 15px;cursor:pointer;border-right:1px solid var(--line)}
+  .switch button:last-child{border-right:none}
+  .switch button.on{background:#eef7f2;color:var(--green)}
+
+  /* chat screen */
+  .screen{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+  .chatarea{background:#f6f8f6;padding:20px 20px 16px;min-height:150px}
+  .msgrow{display:flex;align-items:flex-start;gap:10px;justify-content:flex-end}
+  .avatar{width:22px;height:22px;border-radius:50%;border:1.5px solid #cdd6ce;color:#9aa0a6;display:flex;
+    align-items:center;justify-content:center;font-size:11px;margin-top:6px}
+  .bubble{background:var(--bubble);color:#fff;border-radius:12px 12px 4px 12px;padding:8px 12px 6px;max-width:70%;
+    font-size:14px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+  .bubble .t{font-size:10px;color:#b9d6c4;text-align:right;margin-top:2px}
+
+  /* composer */
+  .composer{border-top:1px solid #eef0ee;padding:16px 18px}
+  .pill{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e3e7e3;border-radius:30px;
+    padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .ib{width:26px;height:26px;display:flex;align-items:center;justify-content:center;color:#6b7280;cursor:pointer;flex:0 0 26px}
+  .ib svg{width:20px;height:20px}
+  .input{flex:1;font-size:15px;color:#9aa0a6;padding:2px 0}
+  .rightset{display:flex;align-items:center;gap:12px}
+  .emoji{width:30px;height:30px;border-radius:50%;border:1.5px solid #dfe3df;display:flex;align-items:center;justify-content:center;color:#9aa0a6}
+  .send{width:36px;height:36px;border-radius:50%;background:#8fc7a8;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 36px}
+  .send.active{background:var(--green)}
+
+  /* blocked state */
+  .pill.blocked{background:#faf9f7;border-color:#e7e2da}
+  .blocked .input{color:#8a6d3b;font-size:13.5px;display:flex;align-items:center;gap:7px}
+  .blocked .input .lk{color:#b4791a}
+  .blocked .rightset .emoji,.blocked .rightset .send,.blocked .ib.clip{opacity:.35;pointer-events:none}
+  .plusbtn{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;
+    justify-content:center;cursor:pointer;flex:0 0 30px;box-shadow:0 2px 6px rgba(17,150,86,.35)}
+  .plusbtn svg{width:18px;height:18px}
+  .hint{font-size:12px;color:var(--green);font-weight:600;margin-left:2px}
+
+  /* popover */
+  .composer{position:relative}
+  .pop{position:absolute;left:22px;bottom:78px;background:#fff;border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.14);padding:6px;width:230px;display:none}
+  .pop.open{display:block}
+  .pop .po{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:9px;cursor:pointer;font-size:13.5px}
+  .pop .po:hover{background:#f2f6f3}
+  .pop .po .pi{width:30px;height:30px;border-radius:8px;background:#eef7f2;color:var(--green);display:flex;align-items:center;justify-content:center;flex:0 0 30px}
+  .pop .po b{display:block;font-weight:600;color:var(--ink)} .pop .po small{color:var(--muted);font-size:11.5px}
+  .pop::after{content:"";position:absolute;left:16px;bottom:-7px;width:14px;height:14px;background:#fff;
+    border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+
+  .note{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:13px;color:var(--muted);line-height:1.6}
+  .note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Chat composer — blocked state</h1>
+  <p class="sub">When the user can't send a free-form message, the text area is blocked with a plain reason and the left chevron becomes a <b>+</b> that opens templates / interactive messages.</p>
+
+  <div class="switch">
+    <button class="on" onclick="setState('normal',this)">Normal</button>
+    <button onclick="setState('window',this)">24-hour window closed</button>
+    <button onclick="setState('optin',this)">Not opted in</button>
+  </div>
+
+  <div class="screen">
+    <div class="chatarea">
+      <div class="msgrow">
+        <div class="avatar">◔</div>
+        <div class="bubble">hi<div class="t">12:07</div></div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <!-- popover -->
+      <div class="pop" id="pop">
+        <div class="po"><span class="pi">▤</span><div><b>Templates</b><small>Approved HSM messages</small></div></div>
+        <div class="po"><span class="pi">⚡</span><div><b>Interactive message</b><small>Buttons or a list</small></div></div>
+      </div>
+
+      <div class="pill" id="pill">
+        <!-- left control: chevron (normal) / plus (blocked) -->
+        <span id="leftctl" class="ib" onclick="leftClick()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 15 12 9 18 15"/></svg>
+        </span>
+        <span class="ib clip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a5 5 0 0 1-7.07-7.07l9.19-9.19a3.5 3.5 0 0 1 4.95 4.95l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </span>
+        <div class="input" id="inputarea">Type a message…</div>
+        <div class="rightset">
+          <span class="ib">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+          </span>
+          <span class="emoji">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </span>
+          <span class="send" id="send">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note" id="note">
+    <b>Normal:</b> the composer works as today — chevron to expand, type freely, send.
+  </div>
+</div>
+
+<script>
+  const chevron = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 15 12 9 18 15"/></svg>';
+  const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+  const pill=document.getElementById('pill'), left=document.getElementById('leftctl'),
+        input=document.getElementById('inputarea'), send=document.getElementById('send'),
+        note=document.getElementById('note'), pop=document.getElementById('pop');
+
+  const copy = {
+    window: {msg:'The 24-hour window is closed — reach this contact with an approved template.',
+             note:'<b>24-hour window closed:</b> free-form messages can\'t be sent, so the text area is blocked with the reason. The chevron becomes a green <b>+</b> — tap it to send an approved <b>template</b> or an <b>interactive message</b> instead.'},
+    optin:  {msg:'This contact hasn\'t opted in yet — ask them to send your opt-in keyword to start.',
+             note:'<b>Not opted in:</b> nothing can be sent until the contact opts in. The text area is blocked with the reason. The <b>+</b> offers the only things you can queue (a template, sent once they opt in) rather than a dead-end.'}
+  };
+
+  function setState(s, btn){
+    document.querySelectorAll('.switch button').forEach(b=>b.classList.remove('on'));
+    if(btn) btn.classList.add('on');
+    pop.classList.remove('open');
+    if(s==='normal'){
+      pill.classList.remove('blocked');
+      left.innerHTML=chevron; left.classList.add('ib'); left.classList.remove('plusbtn');
+      input.innerHTML='Type a message…';
+      send.classList.remove('active');
+      note.innerHTML='<b>Normal:</b> the composer works as today — chevron to expand, type freely, send.';
+    } else {
+      pill.classList.add('blocked');
+      left.innerHTML=plus; left.classList.remove('ib'); left.classList.add('plusbtn');
+      input.innerHTML='<span class="lk">🔒</span>'+copy[s].msg;
+      send.classList.remove('active');
+      note.innerHTML=copy[s].note;
+    }
+  }
+  function leftClick(){
+    if(pill.classList.contains('blocked')) pop.classList.toggle('open');
+  }
+  document.addEventListener('click',e=>{ if(!e.target.closest('.composer')) pop.classList.remove('open'); });
+</script>
+</body>
+</html>

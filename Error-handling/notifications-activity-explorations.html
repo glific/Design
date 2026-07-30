@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — Notifications &amp; Activity · explorations</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#119656;--amber:#d97706;--red:#dc2626;--blue:#2563eb;
+    --ink:#1f2937;--muted:#6b7280;--faint:#9aa0a6;--line:#e5e7eb;--bg:#f4f7f3;--card:#fff;--tint:#eef7f2;}
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:34px 22px 80px}
+  header.mast{border-bottom:3px solid var(--green);padding-bottom:18px;margin-bottom:6px}
+  h1{font-size:26px;font-weight:800;margin:0 0 6px;color:var(--green)}
+  .sub{color:var(--muted);font-size:14.5px;margin:0}
+  .journey{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:18px 0 4px;font-size:13.5px;color:var(--muted)}
+  .journey b{color:var(--ink)}
+  .journey .s{display:inline-block;background:var(--tint);color:var(--green);font-weight:600;border-radius:999px;padding:2px 11px;margin:2px 2px}
+  .journey .a{color:var(--faint);margin:0 2px}
+
+  h2{font-size:20px;font-weight:700;border-left:4px solid var(--green);padding-left:12px;margin:36px 0 6px}
+  .lead{color:var(--muted);font-size:13.5px;margin:0 0 14px;padding-left:14px}
+
+  .expl{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 22px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .ebar{display:flex;align-items:center;gap:11px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fbfcfb}
+  .dots{display:flex;gap:5px}.dots i{width:10px;height:10px;border-radius:50%;display:block}
+  .dots i:nth-child(1){background:#f6a5a5}.dots i:nth-child(2){background:#f6d59a}.dots i:nth-child(3){background:#a9dcbb}
+  .etitle{font-weight:700;font-size:14.5px}
+  .etitle small{font-weight:500;color:var(--faint);font-size:12px;margin-left:6px}
+  .chip{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:6px;padding:2px 8px}
+  .cur{background:#e9f7ef;color:var(--green)}.sup{background:#f1f2f4;color:#94a3b8}.new{background:#eef2ff;color:#4338ca}
+  .openf{margin-left:auto;font-size:12px;font-weight:600;color:var(--green);text-decoration:none;white-space:nowrap}
+  .note{padding:11px 16px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+  .note b.k{color:var(--ink)} .note b.win{color:var(--green)} .note b.gap{color:var(--amber)}
+  iframe{width:100%;height:580px;border:none;display:block;background:#fff}
+  .tall iframe{height:680px}
+
+  footer{margin-top:20px;background:var(--tint);border:1px solid #cfe6da;border-radius:12px;padding:16px 20px;font-size:14px}
+  footer b{color:var(--green)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <h1>Notifications &amp; Activity — explorations</h1>
+  <p class="sub">Every notification/activity exploration on one page, in order, so the journey is legible. Each frame is live — scroll inside it, or open it full-screen.</p>
+</header>
+
+<div class="journey">
+  <b>The path:</b>
+  <span class="s">v1 · tabs + health strip</span><span class="a">→</span>
+  <span class="s">v2 · back to the table</span><span class="a">→</span>
+  <span class="s">v3 · framework-aligned</span><span class="a">→</span>
+  <span class="s">activity variations</span><span class="a">→</span>
+  <span class="s">in-app panel</span>
+</div>
+
+<!-- 1. NOTIFICATIONS JOURNEY -->
+<h2>1 · Notifications redesign — the journey</h2>
+<p class="lead">Three passes, from over-structured to a faithful, framework-aligned table.</p>
+
+<div class="expl">
+  <div class="ebar"><span class="dots"><i></i><i></i><i></i></span><span class="etitle">v1 <small>tabs + health strip</small></span><span class="chip sup">Superseded</span><a class="openf" href="notifications-redesign.html" target="_blank">Open full ↗</a></div>
+  <div class="note"><b class="k">What it tried:</b> Needs-action / Resolved / Activity tabs, a health strip, grouped collapsibles, owner chips. <b class="gap">Why moved on:</b> too much structure at once, and it walked away from the existing table — it reorganised boxes instead of fixing the unreadable message content.</div>
+  <iframe src="notifications-redesign.html" loading="lazy"></iframe>
+</div>
+
+<div class="expl">
+  <div class="ebar"><span class="dots"><i></i><i></i><i></i></span><span class="etitle">v2 <small>back to the table, readable content</small></span><span class="chip sup">Superseded</span><a class="openf" href="notifications-redesign-v2.html" target="_blank">Open full ↗</a></div>
+  <div class="note"><b class="k">What it tried:</b> kept your existing table + radio filters, and fixed the real pain — the raw Elixir dump becomes a plain title + Show-details, colour-coded severity, real actions, dedup. <b class="gap">Still missing:</b> owner tag, and Info was still in the table.</div>
+  <iframe src="notifications-redesign-v2.html" loading="lazy"></iframe>
+</div>
+
+<div class="expl">
+  <div class="ebar"><span class="dots"><i></i><i></i><i></i></span><span class="etitle">v3 <small>framework-aligned</small></span><span class="chip cur">Current</span><a class="openf" href="notifications-redesign-v3.html" target="_blank">Open full ↗</a></div>
+  <div class="note"><b class="win">Where it landed:</b> Entity + Category merged into one Source column, contextual "Contact support" only when urgent, Info &amp; persistent states moved out, a clearly-pinned Critical row, wider real error set with #5341 source comments.</div>
+  <iframe src="notifications-redesign-v3.html" loading="lazy"></iframe>
+</div>
+
+<!-- 2. ACTIVITY -->
+<h2>2 · Activity surface — where info/success lives</h2>
+<p class="lead">Once Info/Success leave the bell, where do they go? Three variations to compare.</p>
+<div class="expl tall">
+  <div class="ebar"><span class="dots"><i></i><i></i><i></i></span><span class="etitle">Activity surface <small>3 variations</small></span><span class="chip new">New exploration</span><a class="openf" href="activity-surface-variations.html" target="_blank">Open full ↗</a></div>
+  <div class="note"><b class="k">Compares:</b> (A) dashboard feed + on-object history, (B) on-object only, (C) a separate Activity page. Bell stays errors/warnings-only in all three. <b class="win">Recommendation:</b> A.</div>
+  <iframe src="activity-surface-variations.html" loading="lazy"></iframe>
+</div>
+
+<!-- 3. INTEGRATED -->
+<h2>3 · Bringing it together in the app</h2>
+<p class="lead">The three surfaces inside the real Glific chrome.</p>
+<div class="expl tall">
+  <div class="ebar"><span class="dots"><i></i><i></i><i></i></span><span class="etitle">In-app panel <small>Notifications · Activity · Status</small></span><span class="chip new">New exploration</span><a class="openf" href="app-panel-integration.html" target="_blank">Open full ↗</a></div>
+  <div class="note"><b class="k">Shows:</b> a <b>full page</b> reached from the nav (same pattern as today's page + the v3 redesign) with tabs — Needs attention (errors/warnings), Activity (info/success), and Status (3rd-party connectivity from Settings + wallet + messaging health), plus a nav status line by the wallet. Not a transient panel.</div>
+  <iframe src="app-panel-integration.html" loading="lazy"></iframe>
+</div>
+
+<footer>
+  <b>Where we landed:</b> the notifications page is the <b>v3</b> table (errors/warnings only). Activity uses <b>variation A</b> — object history as the source of truth, a dashboard roll-up to scan. And the <b>in-app panel</b> unifies Notifications / Activity / Status behind the existing nav, with a status line by the wallet for monitoring. If a frame doesn't load (some browsers block local iframes), use the “Open full ↗” link.
+</footer>
+
+</div>
+</body>
+</html>

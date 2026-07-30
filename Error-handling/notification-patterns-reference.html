@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notification &amp; Activity Patterns — how other platforms handle urgency</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#119656; --amber:#d97706; --red:#dc2626; --blue:#2563eb; --slate:#475569;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f7f8f7; --card:#fff; --tint:#eef7f2;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
+  .wrap{max-width:1040px;margin:0 auto;padding:36px 24px 80px}
+  h1{font-size:27px;font-weight:800;margin:0 0 6px;color:var(--green)}
+  .sub{color:var(--muted);font-size:14.5px;margin:0}
+  header.mast{border-bottom:3px solid var(--green);padding-bottom:18px;margin-bottom:20px}
+  h2.sec{font-size:20px;font-weight:700;border-left:4px solid var(--green);padding-left:12px;margin:34px 0 6px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 16px;padding-left:14px}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 20px;margin:0 0 8px}
+  nav.toc b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  nav.toc ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  nav.toc a{font-size:13px;text-decoration:none;color:var(--ink);background:#eef2f0;padding:5px 11px;border-radius:999px}
+  nav.toc a:hover{background:#dcece4;color:var(--green)}
+
+  /* ladder */
+  .ladder{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+  .rung{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .rung .band{width:8px;flex:0 0 8px}
+  .rung .rb{padding:13px 16px;flex:1;display:grid;grid-template-columns:1.4fr 1.5fr 1.4fr 1.3fr;gap:14px;align-items:center}
+  .rung .lvl{font-weight:700;font-size:15px}
+  .rung .lvl small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+  .rung .c{font-size:13px;color:var(--muted)}
+  .rung .c b{color:var(--ink);font-weight:600}
+  .b-pass{background:#94a3b8} .b-act{background:var(--blue)} .b-time{background:var(--amber)} .b-crit{background:var(--red)}
+  .lhead{display:grid;grid-template-columns:1.4fr 1.5fr 1.4fr 1.3fr;gap:14px;padding:0 16px 0 24px;font-size:11px;
+    font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .card h3{margin:0 0 3px;font-size:16px;font-weight:700}
+  .card .who{font-size:12px;color:var(--green);font-weight:600;margin:0 0 8px}
+  .card p{margin:0;font-size:13.5px;color:var(--muted)}
+  .card .k{color:var(--ink);font-weight:600}
+
+  table{border-collapse:collapse;width:100%;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th{background:var(--ink);color:#fff;text-align:left;padding:9px 12px;font-weight:600}
+  td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top;color:var(--muted)}
+  td b{color:var(--ink)}
+  tr:nth-child(even) td{background:#fafafa}
+
+  .takeaway{background:var(--tint);border:1px solid #cfe6da;border-radius:12px;padding:16px 20px;margin-top:8px}
+  .takeaway h3{margin:0 0 8px;color:var(--green);font-size:16px}
+  .takeaway ul{margin:0;padding-left:20px;font-size:14px}
+  .takeaway li{margin:7px 0}
+  .takeaway b{color:var(--ink)}
+
+  footer{margin-top:34px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;line-height:1.7}
+  footer a{color:var(--green);text-decoration:none}
+  code{background:#eef2f0;padding:1px 6px;border-radius:5px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <h1>How other platforms handle notifications, activity &amp; urgency</h1>
+  <p class="sub">Web-product patterns from established tools, mapped to the three surfaces we're designing for Glific (a web app): the notifications centre, the activity feed, and persistent system status. Focused on web UI — no mobile-app-only patterns. Compiled July 2026.</p>
+</header>
+
+<nav class="toc">
+  <b>Contents</b>
+  <ul>
+    <li><a href="#gallery">Pattern gallery</a></li>
+    <li><a href="#ladder">1 · The urgency ladder</a></li>
+    <li><a href="#centre">2 · Notification centres</a></li>
+    <li><a href="#activity">3 · Activity feeds</a></li>
+    <li><a href="#status">4 · System status</a></li>
+    <li><a href="#surface">5 · Which surface for which urgency</a></li>
+    <li><a href="#glific">6 · What this means for Glific</a></li>
+  </ul>
+</nav>
+
+<!-- GALLERY -->
+<h2 class="sec" id="gallery">Pattern gallery <span style="font-size:12px;font-weight:500;color:var(--muted)">— illustrative recreations</span></h2>
+<p class="lead">These are simplified wireframes drawn to show each pattern's <b>structure</b>, not actual product screenshots. Links to the real UIs are in Sources at the bottom.</p>
+<style>
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+  @media(max-width:720px){.gallery{grid-template-columns:1fr}}
+  .wf{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .wf svg{display:block;width:100%;height:auto;background:#fbfcfd}
+  .wf .cap{padding:10px 14px;border-top:1px solid var(--line)}
+  .wf .cap b{font-size:13.5px;color:var(--ink)}
+  .wf .cap span{font-size:12px;color:var(--muted);display:block;margin-top:1px}
+</style>
+<div class="gallery">
+
+  <!-- A. Web urgency ladder -->
+  <div class="wf">
+    <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" font-family="Heebo,Arial,sans-serif">
+      <rect x="8" y="10" width="384" height="52" rx="11" fill="#f3f4f6" stroke="#e5e7eb"/>
+      <circle cx="32" cy="36" r="7" fill="#94a3b8"/>
+      <rect x="292" y="19" width="92" height="16" rx="8" fill="#e9edf1"/><text x="338" y="31" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="middle">TOAST · AUTO-DISMISS</text>
+      <text x="50" y="34" font-size="12.5" font-weight="600" fill="#374151">Weekly summary ready</text>
+      <text x="50" y="51" font-size="10.5" fill="#9ca3af">Silent — transient, or just in the activity feed</text>
+      <rect x="8" y="70" width="384" height="52" rx="11" fill="#ffffff" stroke="#e5e7eb"/>
+      <circle cx="32" cy="96" r="7" fill="#2563eb"/>
+      <rect x="312" y="79" width="72" height="16" rx="8" fill="#eaf1fd"/><text x="348" y="91" font-size="8.5" font-weight="700" fill="#2563eb" text-anchor="middle">BELL ENTRY</text>
+      <text x="50" y="94" font-size="12.5" font-weight="600" fill="#1f2937">A step in your flow failed</text>
+      <text x="50" y="111" font-size="10.5" fill="#9ca3af">Passive — a badge on the notification bell</text>
+      <rect x="8" y="130" width="384" height="52" rx="11" fill="#fffdf5" stroke="#f4d9a8"/>
+      <rect x="8" y="130" width="6" height="52" rx="3" fill="#d97706"/>
+      <rect x="298" y="139" width="86" height="16" rx="8" fill="#fdf3e6"/><text x="341" y="151" font-size="8.5" font-weight="700" fill="#b45f06" text-anchor="middle">IN-APP BANNER</text>
+      <text x="26" y="156" font-size="12.5" font-weight="600" fill="#1f2937">Balance low — sending will stop soon</text>
+      <text x="26" y="173" font-size="10.5" fill="#9ca3af">Prominent — unmissable while in the app</text>
+      <rect x="8" y="190" width="384" height="52" rx="11" fill="#fef6f6" stroke="#f2c4c4"/>
+      <rect x="8" y="190" width="6" height="52" rx="3" fill="#dc2626"/>
+      <rect x="298" y="199" width="86" height="16" rx="8" fill="#fdeaea"/><text x="341" y="211" font-size="8.5" font-weight="700" fill="#dc2626" text-anchor="middle">MODAL + EMAIL</text>
+      <text x="26" y="216" font-size="12.5" font-weight="600" fill="#1f2937">Sending stopped — account suspended</text>
+      <text x="26" y="233" font-size="10.5" fill="#9ca3af">Blocking — plus email, since a closed tab can't be reached</text>
+    </svg>
+    <div class="cap"><b>The web urgency ladder</b><span>The four tiers as web surfaces you control: toast/feed → bell entry → in-app banner → modal + email.</span></div>
+  </div>
+
+  <!-- B. Triage inbox -->
+  <div class="wf">
+    <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" font-family="Heebo,Arial,sans-serif">
+      <text x="16" y="26" font-size="14" font-weight="700" fill="#1f2937">Inbox</text>
+      <text x="70" y="26" font-size="12.5" fill="#2563eb" font-weight="600">Inbox</text>
+      <text x="120" y="26" font-size="12.5" fill="#9ca3af">Saved</text>
+      <text x="168" y="26" font-size="12.5" fill="#9ca3af">Done</text>
+      <line x1="16" y1="38" x2="384" y2="38" stroke="#eef0f2"/>
+      <!-- rows -->
+      <g>
+        <circle cx="24" cy="60" r="4" fill="#2563eb"/>
+        <text x="40" y="58" font-size="12" font-weight="600" fill="#1f2937">Review requested on “notifications”</text>
+        <rect x="40" y="66" width="96" height="15" rx="7" fill="#eef2f0"/><text x="48" y="77" font-size="9" fill="#475569">review-requested</text>
+        <text x="330" y="63" font-size="12" fill="#16a34a">✓</text><text x="356" y="63" font-size="12" fill="#9ca3af">⧉</text>
+        <line x1="16" y1="92" x2="384" y2="92" stroke="#f2f4f6"/>
+      </g>
+      <g>
+        <circle cx="24" cy="112" r="4" fill="#2563eb"/>
+        <text x="40" y="110" font-size="12" font-weight="600" fill="#1f2937">@you mentioned in “sync failing”</text>
+        <rect x="40" y="118" width="72" height="15" rx="7" fill="#eef2f0"/><text x="48" y="129" font-size="9" fill="#475569">@mentioned</text>
+        <text x="330" y="115" font-size="12" fill="#16a34a">✓</text><text x="356" y="115" font-size="12" fill="#9ca3af">⧉</text>
+        <line x1="16" y1="144" x2="384" y2="144" stroke="#f2f4f6"/>
+      </g>
+      <g>
+        <text x="40" y="162" font-size="12" fill="#6b7280">Assigned to you: “fix opt-in copy”</text>
+        <rect x="40" y="170" width="60" height="15" rx="7" fill="#f3f4f6"/><text x="48" y="181" font-size="9" fill="#6b7280">assigned</text>
+        <text x="330" y="167" font-size="12" fill="#16a34a">✓</text><text x="356" y="167" font-size="12" fill="#9ca3af">⧉</text>
+        <line x1="16" y1="196" x2="384" y2="196" stroke="#f2f4f6"/>
+      </g>
+      <text x="40" y="216" font-size="12" fill="#6b7280">Subscribed: release v2.3 shipped</text>
+      <text x="330" y="221" font-size="12" fill="#16a34a">✓</text><text x="356" y="221" font-size="12" fill="#9ca3af">⧉</text>
+    </svg>
+    <div class="cap"><b>Triage inbox (GitHub / Linear)</b><span>Unread dots, a reason chip per item, and Done ✓ / Save ⧉ to clear — triaged like email.</span></div>
+  </div>
+
+  <!-- C. Activity feed tabs -->
+  <div class="wf">
+    <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" font-family="Heebo,Arial,sans-serif">
+      <text x="16" y="26" font-size="12.5" fill="#2563eb" font-weight="700">All</text>
+      <text x="52" y="26" font-size="12.5" fill="#9ca3af">Unread</text>
+      <text x="112" y="26" font-size="12.5" fill="#9ca3af">Following</text>
+      <line x1="16" y1="38" x2="384" y2="38" stroke="#eef0f2"/>
+      <g fill="#6b7280" font-size="12">
+        <circle cx="24" cy="60" r="3.5" fill="#93c5fd"/><text x="40" y="64">Template “welcome_msg” approved by Meta</text><text x="360" y="64" font-size="10" fill="#9ca3af" text-anchor="end">2h</text>
+        <line x1="16" y1="82" x2="384" y2="82" stroke="#f4f6f8"/>
+        <circle cx="24" cy="102" r="3.5" fill="#93c5fd"/><text x="40" y="106">Category reclassified to Marketing</text><text x="360" y="106" font-size="10" fill="#9ca3af" text-anchor="end">5h</text>
+        <line x1="16" y1="124" x2="384" y2="124" stroke="#f4f6f8"/>
+        <circle cx="24" cy="144" r="3.5" fill="#93c5fd"/><text x="40" y="148">Daily sheet sync completed — 14,203 rows</text><text x="360" y="148" font-size="10" fill="#9ca3af" text-anchor="end">6am</text>
+        <line x1="16" y1="166" x2="384" y2="166" stroke="#f4f6f8"/>
+        <circle cx="24" cy="186" r="3.5" fill="#93c5fd"/><text x="40" y="190">Weekly usage report ready</text><text x="360" y="190" font-size="10" fill="#9ca3af" text-anchor="end">Mon</text>
+        <line x1="16" y1="208" x2="384" y2="208" stroke="#f4f6f8"/>
+        <circle cx="24" cy="228" r="3.5" fill="#93c5fd"/><text x="40" y="232">Broadcast “Feb nudge” finished sending</text><text x="360" y="232" font-size="10" fill="#9ca3af" text-anchor="end">Sun</text>
+      </g>
+    </svg>
+    <div class="cap"><b>Activity feed (Notion)</b><span>All / Unread / Following tabs over a quiet, non-interruptive stream of non-errors.</span></div>
+  </div>
+
+  <!-- D. Status page -->
+  <div class="wf">
+    <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" font-family="Heebo,Arial,sans-serif">
+      <rect x="8" y="10" width="384" height="34" rx="9" fill="#fffdf5" stroke="#f4d9a8"/>
+      <circle cx="28" cy="27" r="6" fill="#d97706"/>
+      <text x="44" y="31" font-size="12.5" font-weight="700" fill="#b45f06">Investigating — template sync delays</text>
+      <g font-size="12">
+        <text x="16" y="72" fill="#1f2937" font-weight="600">Messaging (send / receive)</text>
+        <rect x="300" y="61" width="84" height="17" rx="8" fill="#e9f7ef"/><text x="342" y="73" font-size="9.5" font-weight="700" fill="#119656" text-anchor="middle">OPERATIONAL</text>
+        <line x1="16" y1="88" x2="384" y2="88" stroke="#f2f4f6"/>
+        <text x="16" y="112" fill="#1f2937" font-weight="600">HSM template review</text>
+        <rect x="312" y="101" width="72" height="17" rx="8" fill="#fdf3e6"/><text x="348" y="113" font-size="9.5" font-weight="700" fill="#b45f06" text-anchor="middle">DEGRADED</text>
+        <line x1="16" y1="128" x2="384" y2="128" stroke="#f2f4f6"/>
+        <text x="16" y="152" fill="#1f2937" font-weight="600">Google Sheet sync</text>
+        <rect x="300" y="141" width="84" height="17" rx="8" fill="#e9f7ef"/><text x="342" y="153" font-size="9.5" font-weight="700" fill="#119656" text-anchor="middle">OPERATIONAL</text>
+        <line x1="16" y1="168" x2="384" y2="168" stroke="#f2f4f6"/>
+        <text x="16" y="192" fill="#1f2937" font-weight="600">Webhooks</text>
+        <rect x="300" y="181" width="84" height="17" rx="8" fill="#e9f7ef"/><text x="342" y="193" font-size="9.5" font-weight="700" fill="#119656" text-anchor="middle">OPERATIONAL</text>
+      </g>
+      <text x="16" y="228" font-size="11" fill="#9ca3af">Subscribe to updates →</text>
+    </svg>
+    <div class="cap"><b>Status page (Atlassian Statuspage)</b><span>Component health, severity-coded, with an active incident banner and subscribe-for-updates.</span></div>
+  </div>
+
+  <!-- E. Persistent app banner -->
+  <div class="wf">
+    <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" font-family="Heebo,Arial,sans-serif">
+      <rect x="0" y="0" width="400" height="46" fill="#fef2f2"/>
+      <rect x="0" y="0" width="400" height="46" fill="none" stroke="#f6c6c6"/>
+      <circle cx="26" cy="23" r="9" fill="#dc2626"/><text x="26" y="28" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">!</text>
+      <text x="44" y="21" font-size="12.5" font-weight="700" fill="#1f2937">Sending is paused — your account is on hold</text>
+      <text x="44" y="37" font-size="10.5" fill="#9ca3af">Persists across every page until resolved</text>
+      <rect x="322" y="12" width="62" height="22" rx="7" fill="#dc2626"/><text x="353" y="27" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Fix</text>
+      <!-- greyed page below -->
+      <rect x="16" y="64" width="150" height="14" rx="4" fill="#eef0f2"/>
+      <rect x="16" y="88" width="368" height="1" fill="#eef0f2"/>
+      <rect x="16" y="104" width="368" height="40" rx="8" fill="#f6f7f9"/>
+      <rect x="16" y="156" width="180" height="40" rx="8" fill="#f6f7f9"/>
+      <rect x="204" y="156" width="180" height="40" rx="8" fill="#f6f7f9"/>
+      <rect x="16" y="208" width="368" height="26" rx="8" fill="#f6f7f9"/>
+    </svg>
+    <div class="cap"><b>Persistent banner (Shopify)</b><span>Org-level state sits in a standing top banner, not a log row — follows the user everywhere.</span></div>
+  </div>
+
+  <!-- F. Urgency by badge -->
+  <div class="wf">
+    <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" font-family="Heebo,Arial,sans-serif">
+      <rect x="0" y="0" width="150" height="250" fill="#f7f8fa"/>
+      <text x="18" y="30" font-size="13" font-weight="700" fill="#1f2937">Programme</text>
+      <g font-size="12" fill="#475569">
+        <text x="18" y="70">Threads</text>
+        <text x="18" y="100" font-weight="700" fill="#1f2937">Mentions</text>
+        <rect x="112" y="88" width="26" height="17" rx="8" fill="#dc2626"/><text x="125" y="100" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+        <text x="18" y="130">DMs</text>
+        <circle cx="120" cy="125" r="4" fill="#dc2626"/>
+        <text x="18" y="160">#general</text>
+        <circle cx="121" cy="155" r="3.5" fill="#9ca3af"/>
+        <text x="18" y="190">#random</text>
+        <circle cx="121" cy="185" r="3.5" fill="#9ca3af"/>
+        <text x="18" y="220">#updates</text>
+      </g>
+      <text x="176" y="120" font-size="12" fill="#6b7280">Red badge = aimed at you</text>
+      <text x="176" y="142" font-size="12" fill="#6b7280">(mentions, DMs)</text>
+      <text x="176" y="176" font-size="12" fill="#6b7280">Grey dot = ambient</text>
+      <text x="176" y="198" font-size="12" fill="#6b7280">channel activity</text>
+    </svg>
+    <div class="cap"><b>Urgency by badge (Slack)</b><span>A red count for things aimed at you vs a grey dot for ambient activity — urgency without extra chrome.</span></div>
+  </div>
+
+</div>
+
+<!-- SEE REAL UI -->
+<h2 class="sec" id="realui">See the real UI</h2>
+<p class="lead">Direct links to the official pages where each real interface lives — open these to view or screenshot the genuine UI. <b>Tip:</b> the live status pages are public and freely screenshot-able.</p>
+<style>
+  .links{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 20px;margin-top:6px}
+  .links div{padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .links div:last-child{border-bottom:none}
+  .links b{color:var(--ink)} .links a{color:var(--green);text-decoration:none}
+  .links a:hover{text-decoration:underline} .links .m{color:var(--muted)}
+</style>
+<div class="links">
+  <div><b>Urgency ladder concept</b> <span class="m">(from iOS — mobile; on web you choose the surface yourself)</span> — <a href="https://developer.apple.com/videos/play/wwdc2021/10091/">Apple WWDC21</a> · <a href="https://onesignal.com/blog/ios-notification-changes-updates-from-apples-wwdc-21/">OneSignal</a></div>
+  <div><b>GitHub notifications inbox</b> — <a href="https://docs.github.com/en/subscriptions-and-notifications/how-tos/viewing-and-triaging-notifications/managing-notifications-from-your-inbox">GitHub Docs (screenshots of the inbox, Done/Save, reasons)</a></div>
+  <div><b>Linear inbox</b> — <a href="https://linear.app/docs/inbox">Linear Docs — Inbox</a></div>
+  <div><b>Slack notifications &amp; Activity</b> — <a href="https://slack.com/help/articles/201355156-Configure-your-Slack-notifications">Slack Help Center</a></div>
+  <div><b>Notion notifications</b> (All / Unread / Following) — <a href="https://www.notion.com/help/updates-and-notifications">Notion Help</a></div>
+  <div><b>Stripe events &amp; logs</b> — <a href="https://docs.stripe.com/workbench/guides/events">Stripe Docs — Events</a></div>
+  <div><b>Shopify banner</b> (real component + examples) — <a href="https://polaris.shopify.com/components/feedback-indicators/banner">Shopify Polaris — Banner</a></div>
+  <div><b>Status pages — live &amp; screenshot-able</b> — <a href="https://www.githubstatus.com/">githubstatus.com</a> · <a href="https://status.stripe.com/">status.stripe.com</a> · <a href="https://slack-status.com/">slack-status.com</a></div>
+  <div><b>Design-system notification specs</b> — <a href="https://carbondesignsystem.com/patterns/notification-pattern/">IBM Carbon</a> · <a href="https://www.nngroup.com/articles/indicators-validations-notifications/">NN/g</a> · <a href="https://www.astrouxds.com/patterns/notifications/">Astro UXDS</a></div>
+</div>
+
+<!-- 1 LADDER -->
+<h2 class="sec" id="ladder">1 · The urgency ladder</h2>
+<p class="lead">On the web there's no OS layer deciding how hard a message interrupts — <b>you choose the surface yourself</b>. But the four-tier model still holds (it's the concept behind Apple's iOS interruption levels, and incident tools' <b>SEV / P levels</b>); each tier is just a different web surface. One web-specific catch: you can't reliably reach someone who isn't in the app, so the top of the ladder falls back to <b>email</b>.</p>
+<div class="lhead"><span>Tier</span><span>How it shows on web</span><span>Example</span><span>Glific tier</span></div>
+<div class="ladder">
+  <div class="rung"><div class="band b-pass"></div><div class="rb">
+    <div class="lvl">Silent<small>toast / feed</small></div>
+    <div class="c">A toast that auto-dismisses, or just an entry in the activity feed — no interruption.</div>
+    <div class="c">"Your weekly summary is ready."</div>
+    <div class="c"><b>Info / Success</b> → activity feed, never interrupts</div>
+  </div></div>
+  <div class="rung"><div class="band b-act"></div><div class="rb">
+    <div class="lvl">Passive<small>bell badge</small></div>
+    <div class="c">A badge on the notification bell — seen when they look, not pushed at them.</div>
+    <div class="c">"A step in your flow failed."</div>
+    <div class="c"><b>Attention (Warning)</b> → notifications centre entry</div>
+  </div></div>
+  <div class="rung"><div class="band b-time"></div><div class="rb">
+    <div class="lvl">Prominent<small>in-app banner</small></div>
+    <div class="c">A persistent in-app banner they can't miss while using the app — for things that matter <i>now</i>.</div>
+    <div class="c">"Balance low — sending will stop soon."</div>
+    <div class="c"><b>High Attention</b> → banner + entry (+ email)</div>
+  </div></div>
+  <div class="rung"><div class="band b-crit"></div><div class="rb">
+    <div class="lvl">Blocking<small>modal + email</small></div>
+    <div class="c">Interrupts with a modal, and reaches them by email when they're away — a web app can't notify a closed tab.</div>
+    <div class="c">"Sending stopped" · "account suspended".</div>
+    <div class="c"><b>Critical</b> → banner + email + pinned</div>
+  </div></div>
+</div>
+<p class="lead" style="margin-top:12px">The discipline everyone shares: <b>reserve the loud levels.</b> If everything is Critical, nothing is — the same reason Glific's Notifications tab is ignored today. Incident practice makes this explicit: a SEV1 triggers a status-page update + customer email within 30 minutes; a SEV3 just gets logged.</p>
+
+<!-- 2 CENTRE -->
+<h2 class="sec" id="centre">2 · Notification centres (the triage-inbox model)</h2>
+<p class="lead">The best notification centres behave like an <b>email inbox you triage</b> — not a feed you scroll. The recurring features: read/unread, mark <b>done</b>/archive, <b>save</b>/snooze, <b>group</b>, <b>filter</b>, and a <b>reason</b> for each item.</p>
+<div class="grid">
+  <div class="card"><h3>GitHub</h3><p class="who">Inbox triage — the reference</p>
+    <p>Notifications are an <span class="k">inbox</span>: triage many at once, mark <span class="k">Done</span> to clear, <span class="k">Save</span> for later, and each item shows a <span class="k">reason</span> ("review-requested", "@mentioned"). Up to 15 custom <span class="k">filters</span>.</p></div>
+  <div class="card"><h3>Linear</h3><p class="who">Inbox + snooze</p>
+    <p>A clean <span class="k">Inbox</span> with unread state, <span class="k">snooze</span> until later, and keyboard triage. Grouped by issue, so related updates collapse together.</p></div>
+  <div class="card"><h3>Slack</h3><p class="who">Urgency by mention</p>
+    <p>Separates the noise by <span class="k">mention level</span> — a red badge for @mentions/DMs vs a grey dot for channel activity. An <span class="k">Activity</span> tab collects mentions, reactions, and threads.</p></div>
+  <div class="card"><h3>Asana / Jira</h3><p class="who">Inbox as to-do</p>
+    <p>An <span class="k">Inbox</span> where notifications are triaged and archived; assignments and @mentions are elevated above passive activity.</p></div>
+</div>
+<p class="lead" style="margin-top:12px"><b>What Glific's notifications page already borrows:</b> "Mark done" (GitHub's Done), grouping by object (Linear), severity filters. <b>What it could add:</b> read/unread state, and a "reason/owner" label per row (GitHub's reasons ≈ our owner tag).</p>
+
+<!-- 3 ACTIVITY -->
+<h2 class="sec" id="activity">3 · Activity feeds (for the non-errors)</h2>
+<p class="lead">Products keep a separate, quiet <b>activity feed</b> for things that happened but need no action — the exact role for Glific's Info messages. It's reverse-chronological, filterable, and never interrupts.</p>
+<div class="grid">
+  <div class="card"><h3>Notion</h3><p class="who">All / Unread / Following tabs</p>
+    <p>A notifications panel split into <span class="k">All</span>, <span class="k">Unread</span>, and <span class="k">Following</span> — so ambient updates never compete with things aimed at you.</p></div>
+  <div class="card"><h3>Stripe</h3><p class="who">Events &amp; logs, separate from alerts</p>
+    <p>A dedicated <span class="k">Events / Logs</span> stream (every API event) lives under Developers — entirely apart from the account alerts that warn about disputes or failed payments.</p></div>
+  <div class="card"><h3>Shopify</h3><p class="who">Per-object timeline</p>
+    <p>Activity lives <span class="k">on the object</span> — each order/customer has its own timeline — rather than in one global list. The framework's "success lives on the object" idea.</p></div>
+  <div class="card"><h3>GitHub</h3><p class="who">Feed vs inbox, split</p>
+    <p>The <span class="k">activity feed</span> (what's happening in repos you follow) is deliberately separate from the <span class="k">notifications inbox</span> (things needing your triage).</p></div>
+</div>
+
+<!-- 4 STATUS -->
+<h2 class="sec" id="status">4 · Persistent system status (for org-level criticals)</h2>
+<p class="lead">Ongoing, system-wide problems don't go in a list — they get a <b>persistent surface</b>: an app-wide banner and/or a dedicated status page, severity-coded, that stays until resolved.</p>
+<div class="grid">
+  <div class="card"><h3>Atlassian Statuspage</h3><p class="who">The status-page standard</p>
+    <p>A standing page with component health and severity-coded incidents (Operational → Degraded → Partial → Major outage), plus subscribe-for-updates. Powers thousands of products' status.</p></div>
+  <div class="card"><h3>Stripe · AWS · Google Cloud</h3><p class="who">Health dashboard + banner</p>
+    <p>A persistent <span class="k">status/health dashboard</span> for platform state, and an in-product <span class="k">banner</span> when your account is affected (failed billing, service disruption).</p></div>
+  <div class="card"><h3>Shopify</h3><p class="who">Account-state banner</p>
+    <p>A persistent top <span class="k">banner</span> for account-level problems (payment on hold, store suspended) that follows you across pages until resolved.</p></div>
+  <div class="card"><h3>Google Workspace</h3><p class="who">Nav status indicator</p>
+    <p>A quiet always-visible <span class="k">status indicator</span> that expands to show any active service issues — the low-key alternative to a banner.</p></div>
+</div>
+
+<!-- 5 SURFACE -->
+<h2 class="sec" id="surface">5 · Which surface for which urgency</h2>
+<p class="lead">The consensus rule across design systems (NN/g, Carbon, Astro) — match the surface to urgency and reserve interruption.</p>
+<table>
+  <thead><tr><th>Surface</th><th>Interrupts?</th><th>Persists?</th><th>Use for</th></tr></thead>
+  <tbody>
+    <tr><td><b>Toast / snackbar</b></td><td>No</td><td>No (auto-dismiss)</td><td>Confirmations &amp; low-stakes success — "brief, instant feedback"</td></tr>
+    <tr><td><b>Inline / validation</b></td><td>No</td><td>Until fixed</td><td>Errors at the point of action (a form field)</td></tr>
+    <tr><td><b>Banner</b></td><td>No (but unmissable)</td><td>Yes</td><td>Important system state, no immediate action — top of screen, non-blocking</td></tr>
+    <tr><td><b>Modal</b></td><td>Yes (blocks)</td><td>Until dismissed</td><td>Urgent, requires an immediate decision — use sparingly</td></tr>
+    <tr><td><b>Notification centre</b></td><td>No</td><td>Yes (log)</td><td>The persistent record of things to triage — survives a missed toast</td></tr>
+    <tr><td><b>Email (out-of-app)</b></td><td>Out-of-app</td><td>Yes</td><td>Critical, when the user isn't in the app — a web app can't notify a closed tab, so email is the real reach channel (browser push is optional and easily missed)</td></tr>
+  </tbody>
+</table>
+
+<!-- 6 GLIFIC -->
+<h2 class="sec" id="glific">6 · What this means for Glific</h2>
+<div class="takeaway">
+  <h3>The three-surface split we proposed is exactly what these products do</h3>
+  <ul>
+    <li><b>Notifications centre</b> → run it as a <b>triage inbox</b> (GitHub/Linear): our "Mark done" and grouping are right; add read/unread and keep the owner tag as the "reason."</li>
+    <li><b>Activity feed</b> → a <b>quiet, separate</b> Info stream (Notion/GitHub), ideally with success also shown <b>on the object</b> (Shopify) — not in the alert path.</li>
+    <li><b>Persistent status</b> → org-level criticals get a <b>banner + optional status indicator</b> (Shopify/Google), not a log row — matching where we landed.</li>
+    <li><b>The urgency ladder</b> → adopt the <b>four web tiers</b>: Info/Success = toast/activity, Warning = bell entry, high-Warning = in-app banner (+ email), Critical = modal + email + pinned. On the web you can't reach a user who's away, so <b>email is the real critical channel</b> — this matters more here than on mobile.</li>
+    <li><b>The golden rule</b> → <b>reserve the loud levels.</b> Every product that gets this right is ruthless about what earns Critical/push. That single rule is what fixes "nobody reads the notifications tab."</li>
+  </ul>
+</div>
+
+<footer>
+  <b>Sources:</b>
+  iOS interruption levels — <a href="https://developer.apple.com/videos/play/wwdc2021/10091/">Apple WWDC21</a>, <a href="https://documentation.onesignal.com/docs/en/ios-focus-modes-and-interruption-levels">OneSignal</a> ·
+  GitHub notifications inbox — <a href="https://docs.github.com/en/subscriptions-and-notifications/how-tos/viewing-and-triaging-notifications/managing-notifications-from-your-inbox">GitHub Docs</a> ·
+  Incident severity (SEV/P) &amp; escalation — <a href="https://rootly.com/incident-response/support-levels">Rootly</a>, <a href="https://uptimerobot.com/knowledge-hub/monitoring/severity-levels-explained/">UptimeRobot</a> ·
+  Surface-vs-urgency — <a href="https://www.nngroup.com/articles/indicators-validations-notifications/">NN/g</a>, <a href="https://carbondesignsystem.com/patterns/notification-pattern/">Carbon Design System</a>, <a href="https://www.astrouxds.com/patterns/notifications/">Astro UXDS</a>.
+  Product behaviours (Slack, Linear, Notion, Stripe, Shopify, Atlassian Statuspage, Google Workspace) summarised from their published product docs and design guidelines.
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Language — HSM Template — Glific</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px}
+body{font-family:'Heebo',sans-serif;background:#f4f3ef;color:#111;min-height:100vh;display:flex}
+
+/* ── SIDEBAR ── */
+.sidebar{width:180px;min-height:100vh;background:#fff;border-right:1px solid #e5e7eb;display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar-logo{padding:16px 14px 10px}
+.logo-badge{background:#073F24;color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:6px;letter-spacing:-.3px}
+.wallet-card{margin:6px 10px 12px;background:#f0faf4;border:1px solid #c8e6d0;border-radius:8px;padding:10px 12px}
+.wallet-label{font-size:11px;color:#555;margin-bottom:3px;font-weight:500}
+.wallet-amount{font-size:16px;font-weight:700;color:#119656}
+.nav-section{padding:10px 14px 4px;font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#9ca3af}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 12px 8px 14px;font-size:13px;font-weight:500;color:#4b5563;text-decoration:none;cursor:pointer;border-radius:6px;margin:1px 8px;transition:all .13s}
+.nav-item:hover{background:#f3f4f6;color:#111}
+.nav-item.active{background:#e8f5ee;color:#073F24;font-weight:600}
+.nav-item svg{width:15px;height:15px;flex-shrink:0;opacity:.75}
+.nav-item.active svg{opacity:1}
+
+/* ── MAIN ── */
+.main{flex:1;padding:36px 40px;min-width:0}
+.page-header{max-width:1020px;margin-bottom:28px}
+.page-header h1{font-size:26px;font-weight:800;color:#111;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.info-icon-btn{width:22px;height:22px;border-radius:50%;border:1.5px solid #d1d5db;background:none;cursor:pointer;font-size:12px;color:#9ca3af;display:inline-flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0}
+.page-subtitle{font-size:14px;color:#6b7280;line-height:1.5}
+
+/* ── CONTENT GRID ── */
+.content-grid{display:grid;grid-template-columns:1fr 360px;gap:24px;max-width:1080px;align-items:start}
+.form-column{min-width:0}
+
+/* ── FORM CARD ── */
+.form-card{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.07);overflow:hidden;margin-bottom:16px}
+.form-section{padding:28px 32px;border-bottom:1px solid #f0f0f0}
+.form-section:last-child{border-bottom:none}
+.section-heading{font-size:20px;font-weight:700;color:#111;margin-bottom:22px}
+.section-heading-row{display:flex;align-items:center;gap:8px;margin-bottom:22px}
+.section-heading-row h2{font-size:20px;font-weight:700;color:#111}
+
+
+/* ── FIELDS ── */
+.field{margin-bottom:22px}
+.field:last-child{margin-bottom:0}
+.field-label{font-size:14px;font-weight:600;color:#111;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.req{color:#dc2626;margin-left:1px}
+.field-label-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.field-label-row .field-label{margin-bottom:0}
+.use-existing-link{font-size:13px;font-weight:600;color:#119656;cursor:pointer;text-decoration:none}
+.use-existing-link:hover{text-decoration:underline}
+.field-hint{font-size:12px;color:#6b7280;margin-top:5px;line-height:1.5}
+.field-error{font-size:12px;color:#dc2626;margin-top:4px;display:none;font-weight:500}
+.info-q{width:16px;height:16px;border-radius:50%;border:1.5px solid #d1d5db;background:none;cursor:pointer;font-size:10px;color:#9ca3af;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* ── INPUTS ── */
+.inp{width:100%;height:44px;padding:0 12px;border:1.5px solid #d1d5db;border-radius:8px;font-family:'Heebo',sans-serif;font-size:14px;color:#111;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s;appearance:none}
+.inp:focus{border-color:#119656;box-shadow:0 0 0 3px rgba(17,150,86,.12)}
+.inp::placeholder{color:#9ca3af}
+.inp.err{border-color:#dc2626!important}
+select.inp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath fill='%236b7280' d='M5 7L0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer}
+.textarea-wrap{position:relative}
+.textarea-header{display:flex;align-items:center;border:1.5px solid #d1d5db;border-bottom:none;border-radius:8px 8px 0 0;padding:8px 12px;transition:border-color .15s}
+.autotranslate-wrap{position:relative;display:inline-flex}
+.auto-translate-pill{display:none;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#119656;background:#fff;border:1.5px solid #b9e4cc;border-radius:6px;padding:5px 11px;cursor:pointer;font-family:'Heebo',sans-serif;transition:background .15s,border-color .15s;white-space:nowrap}
+.auto-translate-pill:hover{background:#f0faf4;border-color:#119656}
+.auto-translate-pill svg{flex-shrink:0}
+.autotranslate-tooltip{position:absolute;top:calc(100% + 7px);right:0;width:220px;background:#1f2937;color:#f9fafb;font-size:11.5px;line-height:1.45;border-radius:7px;padding:8px 11px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:200;font-family:'Heebo',sans-serif}
+.autotranslate-tooltip::before{content:'';position:absolute;bottom:100%;right:16px;border:5px solid transparent;border-bottom-color:#1f2937}
+.autotranslate-wrap:hover .autotranslate-tooltip{opacity:1}
+.textarea-wrap:focus-within .textarea-header{border-color:#119656}
+.textarea-header-label{font-size:13px;font-weight:600;color:#111}
+.body-textarea{width:100%;min-height:130px;padding:12px;border:1.5px solid #d1d5db;border-top:none;border-bottom:none;border-radius:0;font-family:'Heebo',sans-serif;font-size:14px;color:#111;background:#fff;resize:vertical;outline:none;line-height:1.55;transition:border-color .15s,box-shadow .15s;box-sizing:border-box}
+.textarea-wrap:focus-within .body-textarea{border-color:#119656}
+.textarea-toolbar{display:flex;align-items:center;gap:6px;border:1.5px solid #d1d5db;border-top:1px solid #e5e7eb;border-radius:0 0 8px 8px;padding:7px 10px;background:#fafafa;transition:border-color .15s}
+.textarea-wrap:focus-within .textarea-toolbar{border-color:#119656;border-top-color:#e5e7eb}
+.textarea-wrap:focus-within .body-textarea,.textarea-wrap:focus-within .textarea-toolbar{box-shadow:none}
+.textarea-wrap:focus-within{box-shadow:0 0 0 3px rgba(17,150,86,.12);border-radius:8px}
+.add-var-btn{font-size:12px;font-weight:600;color:#119656;background:none;border:1.5px solid #b9e4cc;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:4px;padding:4px 10px;transition:background .15s,border-color .15s}
+.add-var-btn:hover{background:#f0faf4;border-color:#119656}
+.fmt-btn{width:28px;height:28px;border:none;background:none;cursor:pointer;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;color:#6b7280;transition:background .12s,color .12s;flex-shrink:0;font-family:'Heebo',sans-serif;font-size:13px;font-weight:700;padding:0}
+.fmt-btn:hover{background:#f0f0ed;color:#111}
+.fmt-btn.active{background:#e8f5ee;color:#119656}
+.fmt-btn-bold{font-weight:800}
+.fmt-btn-italic{font-style:italic;font-weight:600}
+.fmt-btn-strike{text-decoration:line-through}
+
+/* ── AI ASSIST MENU ── */
+.ai-assist-wrap{position:relative;display:inline-flex}
+.ai-assist-menu{position:absolute;bottom:calc(100% + 8px);left:0;background:#fff;border:1.5px solid #e5e7eb;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.13);z-index:300;min-width:230px;overflow:hidden;display:none}
+.ai-assist-menu.open{display:block}
+.ai-assist-option{display:flex;align-items:center;gap:9px;width:100%;padding:10px 14px;font-size:13px;font-weight:500;color:#374151;background:none;border:none;cursor:pointer;text-align:left;font-family:'Heebo',sans-serif;transition:background .1s;white-space:nowrap}
+.ai-assist-option:hover{background:#f4fbf7;color:#073F24}
+.ai-assist-option svg{flex-shrink:0;color:#6b7280}
+.ai-assist-option:hover svg{color:#119656}
+.ai-assist-back{display:none;align-items:center;gap:7px;width:100%;padding:9px 14px;font-size:12px;font-weight:600;color:#6b7280;background:none;border:none;border-bottom:1px solid #f0f0f0;cursor:pointer;text-align:left;font-family:'Heebo',sans-serif;transition:color .1s}
+.ai-assist-back:hover{color:#119656}
+.ai-assist-menu.custom-mode .ai-assist-back{display:flex}
+.ai-assist-menu.custom-mode .ai-main-options{display:none}
+.ai-assist-menu.custom-mode .ai-custom-area{display:block}
+.ai-assist-divider{border:none;border-top:1px solid #f0f0f0;margin:3px 0}
+.ai-custom-area{padding:10px 14px 12px;border-top:1px solid #f0f0f0;display:none}
+.ai-custom-area.visible{display:block}
+.ai-custom-inp{width:100%;border:1.5px solid #d1d5db;border-radius:7px;font-family:'Heebo',sans-serif;font-size:12px;color:#111;padding:8px 10px;resize:none;min-height:68px;outline:none;line-height:1.5;transition:border-color .15s;box-sizing:border-box}
+.ai-custom-inp:focus{border-color:#119656;box-shadow:0 0 0 3px rgba(17,150,86,.08)}
+.ai-custom-inp::placeholder{color:#9ca3af}
+.ai-custom-run{margin-top:8px;width:100%;background:#119656;color:#fff;border:none;border-radius:7px;padding:9px;font-family:'Heebo',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.ai-custom-run:hover{background:#0e7a47}
+.ai-custom-run:disabled{background:#d1d5db;cursor:not-allowed}
+.toolbar-divider{width:1px;height:16px;background:#e5e7eb;margin:0 2px}
+.toolbar-hint{font-size:11px;color:#b0b7c3;margin-left:auto}
+
+/* ── LANGUAGE CHIPS ── */
+.lang-chips-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.lang-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:100px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid;transition:all .15s;white-space:nowrap}
+.lang-chip.approved{background:#f0faf5;border-color:#28a745;color:#073F24}
+.lang-chip.pending{background:#fffbeb;border-color:#ffc107;color:#856404}
+.lang-chip.rejected{background:#fef9ec;border-color:#d97706;color:#92400e}
+.lang-chip.add-new{background:#fff;border:1.5px dashed #d1d5db;color:#6b7280}
+.lang-chip.add-new:hover{border-color:#119656;color:#119656;background:#f0faf5}
+.lang-chip.chip-active{outline:2px solid #073F24;outline-offset:2px}
+.lang-status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-green{background:#28a745}
+.dot-amber{background:#ffc107}
+.dot-red{background:#d97706}
+
+/* ── ADD LANGUAGE PANEL ── */
+.add-lang-panel{background:#f8fafb;border:1.5px solid #c8e6d0;border-radius:12px;padding:20px;margin-top:12px}
+.add-lang-panel-step{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#9ca3af;margin-bottom:4px}
+.add-lang-panel-title{font-size:15px;font-weight:700;color:#073F24;margin-bottom:14px}
+.method-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0}
+.method-card{border:1.5px solid #e5e7eb;border-radius:10px;padding:14px 16px;cursor:pointer;background:#fff;transition:all .15s;display:flex;flex-direction:column;gap:5px;text-align:left}
+.method-card:hover{border-color:#a7d8be;background:#fafffe}
+.method-card.selected{border-color:#119656;background:#f4fbf7}
+.method-card-icon{font-size:18px;margin-bottom:2px}
+.method-card-title{font-size:13px;font-weight:700;color:#111}
+.method-card.selected .method-card-title{color:#073F24}
+.method-card-desc{font-size:12px;color:#6b7280;line-height:1.45}
+.method-card-badge{display:inline-flex;align-items:center;gap:4px;background:#e8f5ee;color:#073F24;font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;margin-top:3px;width:fit-content}
+.add-lang-actions{display:flex;align-items:center;gap:12px;margin-top:16px}
+.btn-green-solid{background:#119656;color:#fff;border:none;border-radius:100px;padding:9px 20px;font-family:'Heebo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}
+.btn-green-solid:hover{background:#0e7a47}
+.btn-green-solid:disabled{background:#d1d5db;cursor:not-allowed}
+.btn-text-cancel{background:none;border:none;font-family:'Heebo',sans-serif;font-size:13px;color:#6b7280;cursor:pointer}
+.btn-text-cancel:hover{color:#111}
+
+/* ── VARIABLE ROWS ── */
+.vars-section{border:1.5px solid #119656;border-top:none;border-radius:0 0 8px 8px;overflow:hidden}
+.vars-list{padding:8px 12px 4px}
+.var-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.var-tag{font-family:monospace;font-size:12px;font-weight:700;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:4px;padding:6px 10px;white-space:nowrap;min-width:52px;text-align:center}
+.var-name-inp{flex:1;height:36px;padding:0 10px;border:1.5px solid #e5e7eb;border-radius:6px;font-family:'Heebo',sans-serif;font-size:13px;outline:none;transition:border-color .15s}
+.var-name-inp:focus{border-color:#119656}
+.var-remove{background:none;border:none;cursor:pointer;color:#ef4444;font-size:16px;line-height:1;padding:4px;flex-shrink:0}
+.vars-info{background:#f9fafb;padding:10px 12px;display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#374151;border-top:1px solid #f0f0f0}
+
+/* ── CATEGORY CARDS ── */
+.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat-card{border:1.5px solid #e5e7eb;border-radius:10px;padding:16px;cursor:pointer;transition:all .15s;display:flex;gap:10px;align-items:flex-start}
+.cat-card:hover{border-color:#a7d8be;background:#fafffe}
+.cat-card.selected{border-color:#119656;background:#f4fbf7}
+.cat-radio{width:18px;height:18px;border:2px solid #d1d5db;border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.cat-card.selected .cat-radio{border-color:#119656;background:#119656}
+.cat-card.selected .cat-radio::after{content:'';width:7px;height:7px;background:#fff;border-radius:50%}
+.cat-card-body h4{font-size:14px;font-weight:700;color:#111;margin-bottom:4px}
+.cat-card-body p{font-size:12px;color:#6b7280;line-height:1.5}
+.cat-card.locked{cursor:default;opacity:.8}
+.cat-lock-badge{font-size:10px;font-weight:600;color:#119656;background:#e8f5ee;padding:2px 7px;border-radius:100px;margin-left:6px}
+
+/* ── BUTTON TYPES ── */
+.btn-type-row{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.btn-type-seg{flex:1;min-width:120px;padding:11px 16px;border:1.5px solid #d1d5db;border-radius:8px;font-family:'Heebo',sans-serif;font-size:14px;font-weight:500;color:#374151;background:#fff;cursor:pointer;text-align:center;transition:all .15s}
+.btn-type-seg:hover{border-color:#a7d8be;color:#073F24}
+.btn-type-seg.selected{border-color:#073F24;color:#073F24;font-weight:600}
+.clear-btn-link{font-size:13px;font-weight:600;color:#dc2626;cursor:pointer;margin-bottom:14px;display:inline-block}
+.btn-content-area{background:#f9fafb;border-radius:8px;padding:16px}
+.btn-subheading{font-size:13px;font-weight:700;color:#111;margin-bottom:10px}
+.btn-limit-note{font-size:12px;color:#6b7280;margin-bottom:14px}
+.url-btn-row{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin-bottom:10px;position:relative}
+.url-type-row{display:flex;gap:16px;margin-bottom:12px;align-items:center}
+.url-type-label{font-size:12px;font-weight:600;color:#374151;margin-right:4px}
+.radio-opt{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#374151}
+.radio-opt input{accent-color:#119656;width:15px;height:15px;cursor:pointer}
+.url-btn-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field-mini-label{font-size:12px;font-weight:600;color:#374151;margin-bottom:4px}
+.remove-btn-abs{position:absolute;top:10px;right:10px;background:none;border:none;cursor:pointer;color:#ef4444;font-size:16px;padding:2px}
+.qr-btn-row{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.form-btn-fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.green-pill-btn{display:inline-flex;align-items:center;gap:6px;background:#119656;color:#fff;border:none;border-radius:100px;padding:9px 18px;font-family:'Heebo',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s}
+.green-pill-btn:hover{background:#0e7a47}
+
+/* ── MEDIA ── */
+.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.media-card{border:1.5px solid #e5e7eb;border-radius:10px;padding:20px 12px;cursor:pointer;text-align:center;transition:all .15s}
+.media-card:hover{border-color:#a7d8be;background:#fafffe}
+.media-card.selected{border-color:#119656;background:#f4fbf7}
+.media-icon{margin-bottom:8px;color:#6b7280}
+.media-card.selected .media-icon{color:#119656}
+.media-card h4{font-size:14px;font-weight:600;color:#111;margin-bottom:2px}
+.media-card p{font-size:12px;color:#9ca3af}
+.media-size-limit{font-size:11px;color:#c4c9d1;margin-top:2px!important}
+.media-method-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.method-btn{padding:11px;border:1.5px solid #d1d5db;border-radius:8px;font-family:'Heebo',sans-serif;font-size:14px;font-weight:500;color:#374151;background:#fff;cursor:pointer;text-align:center;transition:all .15s}
+.method-btn:hover{border-color:#a7d8be}
+.method-btn.selected{border-color:#119656;background:#f4fbf7;color:#073F24;font-weight:600}
+.upload-zone{border:2px dashed #d1d5db;border-radius:10px;padding:36px;text-align:center;cursor:pointer;transition:all .15s}
+.upload-zone:hover{border-color:#119656;background:#fafffe}
+.upload-icon{margin-bottom:12px;color:#119656}
+.upload-zone h4{font-size:14px;font-weight:600;color:#374151;margin-bottom:4px}
+.upload-zone p{font-size:12px;color:#9ca3af}
+
+/* ── TAGS ── */
+.tag-dropdown-wrap{position:relative}
+.tag-dropdown-list{position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1.5px solid #d1d5db;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.1);z-index:50;overflow:hidden;max-height:220px;overflow-y:auto}
+.tag-dropdown-option{padding:9px 14px;font-size:13px;color:#374151;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .1s}
+.tag-dropdown-option:hover,.tag-dropdown-option.focused{background:#f4fbf7;color:#073F24}
+.tag-dropdown-option .tag-dot{width:8px;height:8px;border-radius:50%;background:#c8e6d0;flex-shrink:0}
+.tag-dropdown-create{padding:9px 14px;font-size:13px;font-weight:600;color:#119656;cursor:pointer;display:flex;align-items:center;gap:7px;border-top:1px solid #f0f0f0;transition:background .1s}
+.tag-dropdown-create:hover{background:#f0faf5}
+.selected-tags-row{margin-top:8px;display:flex;align-items:center;gap:6px}
+.tag-chip{display:inline-flex;align-items:center;gap:5px;background:#e8f5ee;border:1px solid #c8e6d0;color:#073F24;font-size:12px;font-weight:600;padding:4px 10px;border-radius:100px}
+.tag-chip-remove{background:none;border:none;cursor:pointer;color:#6b7280;font-size:14px;line-height:1;padding:0;margin-left:2px}
+.suggested-tags{font-size:12px;color:#6b7280;margin-top:6px}
+.suggested-tags strong{color:#374151}
+
+/* ── SUBMIT ROW ── */
+.form-submit-row{padding:24px 32px;display:flex;align-items:center;gap:16px;border-top:1px solid #f0f0f0}
+.submit-btn{height:48px;padding:0 32px;background:#0d6e53;color:#fff;border:none;border-radius:100px;font-family:'Heebo',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .15s}
+.submit-btn:hover:not(:disabled){background:#0a5a44}
+.submit-btn:disabled{background:#d1d5db;color:#9ca3af;cursor:not-allowed}
+.cancel-btn{background:none;border:none;font-family:'Heebo',sans-serif;font-size:15px;color:#6b7280;cursor:pointer}
+.cancel-btn:hover{color:#111}
+.delete-lang-btn{height:48px;padding:0 32px;background:#fff;color:#dc2626;border:1.5px solid #fca5a5;border-radius:100px;font-family:'Heebo',sans-serif;font-size:15px;font-weight:700;cursor:pointer;display:none;align-items:center;gap:8px;transition:all .15s}
+.delete-lang-btn:hover:not(:disabled){background:#fff5f5;border-color:#dc2626}
+.delete-lang-btn:disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+
+/* ── LIVE PREVIEW ── */
+.preview-panel{position:sticky;top:24px;max-height:calc(100vh - 48px);display:flex;flex-direction:column}
+.preview-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;flex-direction:column;max-height:inherit}
+.preview-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #f0f0f0}
+.preview-title{font-size:15px;font-weight:700;color:#111}
+.preview-emoji-btn{background:none;border:1px solid #e5e7eb;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.preview-bg{background:linear-gradient(170deg,#1a7a65 0%,#0a5742 100%);flex:1;min-height:580px;padding:20px 16px;display:flex;flex-direction:column;align-items:flex-end;overflow-y:auto}
+.wa-bubble{background:#e4f7b0;border-radius:10px 2px 10px 10px;padding:10px 12px;max-width:90%;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.wa-placeholder{color:#a8d4a0;font-size:13px;font-style:italic}
+.wa-msg-body{font-size:13px;color:#111;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.wa-msg-footer{font-size:11px;color:#6b7280;margin-top:5px;padding-top:5px;border-top:1px solid rgba(0,0,0,.1)}
+.wa-msg-time{font-size:10px;color:#92a88a;text-align:right;margin-top:4px}
+.wa-btn-list{margin-top:7px;border-top:1px solid rgba(0,0,0,.12);padding-top:7px;display:flex;flex-direction:column;gap:5px}
+.wa-btn-item{text-align:center;font-size:12px;font-weight:600;color:#0d6e53;padding:7px;background:rgba(255,255,255,.6);border-radius:6px;border:1px solid rgba(13,110,83,.25)}
+
+/* ── VALIDATION STATES ── */
+.field-error{font-size:12px;color:#dc2626;margin-top:5px;font-weight:500;display:flex;align-items:center;gap:5px}
+.field-error svg{flex-shrink:0}
+.field-warning{font-size:12px;color:#d97706;margin-top:5px;font-weight:500;display:flex;align-items:center;gap:5px;background:#fffbeb;border:1px solid #fcd34d;border-radius:6px;padding:7px 10px}
+.field-checking{font-size:12px;color:#6b7280;margin-top:5px;display:flex;align-items:center;gap:5px}
+.char-counter{font-size:12px;color:#9ca3af;text-align:right;margin-top:4px;transition:color .2s}
+.char-counter.warn{color:#d97706;font-weight:600}
+.char-counter.over{color:#dc2626;font-weight:700}
+.qr-char-counter{font-size:11px;color:#9ca3af;flex-shrink:0;min-width:36px;text-align:right}
+.qr-char-counter.warn{color:#d97706;font-weight:600}
+.qr-char-counter.over{color:#dc2626;font-weight:700}
+.submit-error-banner{display:none;margin:0 32px 16px;padding:12px 14px;background:#fff5f5;border:1.5px solid #fca5a5;border-radius:8px;font-size:13px;color:#b91c1c;font-weight:500;align-items:center;gap:8px}
+.submit-error-banner.show{display:flex}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ── READ-ONLY FORM STATE ── */
+.field-readonly .inp,
+.field-readonly .body-textarea{background:#f9fafb!important;color:#374151!important;cursor:default!important;pointer-events:none;border-color:#e5e7eb!important;box-shadow:none!important}
+.field-readonly .textarea-header{background:#f9fafb;border-color:#e5e7eb!important}
+.field-readonly .textarea-toolbar{background:#f9fafb;border-color:#e5e7eb!important;pointer-events:none}
+.field-readonly .add-var-btn{display:none}
+.field-readonly .fmt-btn{display:none}
+.field-readonly .toolbar-hint{display:none}
+.cat-card.readonly{pointer-events:none;opacity:.85}
+.form-section.readonly .btn-type-seg{pointer-events:none;cursor:default}
+.form-section.readonly .btn-content-area input,
+.form-section.readonly .btn-content-area select{background:#f9fafb;pointer-events:none;border-color:#e5e7eb}
+.form-section.readonly .clear-btn-link{display:none}
+.form-section.readonly .green-pill-btn{display:none}
+.form-section.readonly .remove-btn-abs{display:none}
+.tags-readonly input{pointer-events:none}
+
+/* ── PER-LANGUAGE CATEGORY BADGE ── */
+.lang-cat-pill{display:inline-flex;align-items:center;font-size:10px;font-weight:700;padding:1px 7px;border-radius:100px;white-space:nowrap;margin-left:5px;vertical-align:middle}
+.lcp-utility{background:#e8f5ee;color:#119656}
+.lcp-marketing{background:#f3e8ff;color:#7c3aed}
+.lcp-authentication{background:#fff0e8;color:#c2410c}
+
+/* ── LANGUAGE SECTION BOX ── */
+.lang-section-box{border:1.5px solid #e5e7eb;border-radius:10px;overflow:hidden;margin-top:4px}
+.lang-tabs-bar{display:flex;gap:0;border-bottom:1.5px solid #e5e7eb;background:#fafafa;padding:0 4px}
+.lang-tab{padding:8px 14px;font-size:12px;font-weight:600;color:#9ca3af;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1.5px;display:flex;align-items:center;gap:6px;transition:color .15s;white-space:nowrap}
+.lang-tab:hover{color:#374151}
+.lang-tab.active{color:#073F24;border-bottom-color:#073F24}
+.lang-tab.tab-rejected.active{color:#92400e;border-bottom-color:#d97706}
+.lang-tab-badge{font-size:10px;font-weight:700;padding:1px 6px;border-radius:100px;background:#f0f0f0;color:#6b7280}
+.lang-tab.active .lang-tab-badge{background:#e8f5ee;color:#073F24}
+.lang-tab.tab-rejected.active .lang-tab-badge{background:#fef3c7;color:#92400e}
+.lang-tab-panel{display:none;padding:4px 12px 8px}
+.lang-tab-panel.active{display:block}
+.lang-row-item{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:8px 4px;border-bottom:1px solid #f5f5f5;cursor:pointer;border-radius:4px}
+.lang-row-item:last-child{border-bottom:none}
+.lang-row-item:hover{background:#f9fafb}
+.lang-row-item.active{background:#f0faf5}
+.lang-row-item.rej-item:hover{background:#f9fafb}
+.lang-row-item.rej-item.active{background:#f0faf5}
+.lang-row-name{font-size:13px;font-weight:600;color:#374151}
+.lang-row-code{font-size:11px;color:#9ca3af;margin-left:4px;font-weight:400}
+.lang-row-reason{font-size:11px;color:#b91c1c;margin-top:3px;line-height:1.4}
+.lang-row-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-top:1px}
+.lang-act-view{font-size:12px;color:#073F24;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.lang-act-fix{font-size:12px;color:#119656;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.lang-act-del{font-size:12px;color:#9ca3af;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.lang-add-btn{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#119656;cursor:pointer;padding:10px 16px;border-top:1.5px solid #e5e7eb;background:#fff;transition:background .13s}
+.lang-add-btn:hover{background:#f0faf5}
+.lang-empty-tab{font-size:12px;color:#9ca3af;padding:10px 4px;font-style:italic}
+
+/* ── FORM CARD MODE STATES ── */
+.form-card.mode-view{border-top:3px solid #d1d5db}
+.form-card.mode-fix{border-top:3px solid #d1d5db}
+.form-card.mode-add{border-top:3px solid #c8e6d0}
+
+/* ── FORM CONTEXT BANNER (top of form card) ── */
+.form-context-banner{display:none;align-items:center;justify-content:space-between;padding:12px 32px;border-bottom:1px solid #f0f0f0;background:#fafafa}
+.form-context-banner.visible{display:flex}
+.form-context-banner.mode-fix{background:#fafafa;border-bottom-color:#f0f0f0}
+.form-context-banner.mode-add{background:#f0faf5;border-bottom-color:#c8e6d0}
+
+/* ── FORM MODE HEADER (above category in form) ── */
+.form-mode-header{display:none;align-items:center;justify-content:space-between;padding:12px 16px;background:#f9fafb;border:1px solid #f0f0f0;border-radius:8px;margin-bottom:16px}
+.form-mode-header.visible{display:flex}
+.form-mode-lang-name{font-size:14px;font-weight:700;color:#111}
+.form-mode-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;margin-left:8px}
+.badge-view-only{background:#f3f4f6;color:#6b7280}
+.badge-fix{background:#f3f4f6;color:#374151}
+.badge-add{background:#e8f5ee;color:#073F24}
+.form-mode-close{background:none;border:none;cursor:pointer;color:#9ca3af;padding:4px;display:flex;align-items:center;border-radius:4px}
+.form-mode-close:hover{color:#374151;background:#f0f0f0}
+.banner-edit-btn{display:none;align-items:center;gap:6px;height:32px;padding:0 14px;background:#fff;color:#119656;border:1.5px solid #119656;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Heebo',sans-serif;transition:background .15s}
+.banner-edit-btn:hover{background:#f0faf4}
+.badge-rejected{background:#f3f4f6;color:#6b7280}
+.badge-editing{background:#f0faf4;color:#119656}
+
+/* ── REJECTION NOTICE (in form, above category) ── */
+.rej-notice-strip{display:none;background:#fafafa;border:1.5px solid #e5e7eb;border-left:4px solid #dc2626;border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.rej-notice-strip.visible{display:block}
+.rej-notice-head{font-size:13px;font-weight:700;color:#374151;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.rej-notice-head svg{color:#dc2626;flex-shrink:0}
+.rej-notice-body{font-size:12px;color:#6b7280;line-height:1.6}
+.rej-notice-del{font-size:12px;color:#dc2626;cursor:pointer;text-decoration:underline;margin-top:8px;display:inline-block;font-weight:600}
+
+/* ── METHOD PICKER (in-form, add mode) ── */
+.method-picker-section{display:none;margin-bottom:22px}
+.method-picker-section.visible{display:block}
+
+/* ── REFERENCE STRIP (English source while translating) ── */
+.ref-strip{display:none;background:#f0faf5;border:1.5px solid #c8e6d0;border-radius:10px;margin-bottom:16px;overflow:hidden}
+.ref-strip-header{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;cursor:pointer;transition:background .12s}
+.ref-strip-header:hover{background:#e8f5ee}
+.ref-strip-label{font-size:12px;font-weight:600;color:#073F24}
+.ref-strip-toggle{font-size:11px;color:#119656;font-weight:600;display:flex;align-items:center;gap:3px}
+.ref-strip-body{padding:0 14px 12px}
+.ref-strip-content{font-size:13px;color:#374151;line-height:1.6;white-space:pre-wrap;word-break:break-word;background:#fff;border-radius:6px;padding:10px 12px;border:1px solid #e5e7eb}
+.ref-strip-footer-text{font-size:11px;color:#6b7280;margin-top:6px;padding-top:6px;border-top:1px solid #e5e7eb;font-style:italic}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:999}
+.modal-overlay{display:none}
+.modal{background:#fff;border-radius:16px;padding:40px 36px 32px;max-width:440px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal-check{width:60px;height:60px;background:#119656;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px;color:#fff}
+.modal h2{font-size:22px;font-weight:700;margin-bottom:10px}
+.modal p{font-size:14px;color:#6b7280;line-height:1.6;margin-bottom:20px}
+.modal-chip{background:#f4f3ef;border:1px solid #e5e7eb;border-radius:10px;padding:14px 20px;margin-bottom:24px}
+.modal-id{font-family:monospace;font-size:15px;font-weight:700;color:#073F24;margin-bottom:5px}
+.modal-meta{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#6b7280}
+.badge-pending{background:#fef9c3;color:#92400e;border:1px solid #fcd34d;font-size:11px;font-weight:600;padding:2px 8px;border-radius:100px}
+.modal-btns{display:flex;justify-content:center;gap:12px}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo"><span class="logo-badge">Glific</span></div>
+  <div class="wallet-card">
+    <div class="wallet-label">Wallet balance</div>
+    <div class="wallet-amount">$10</div>
+  </div>
+  <div class="nav-section">Quick tools</div>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Interactive msg
+  </a>
+  <a class="nav-item active" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Templates
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>Triggers
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Searches
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Speed sends
+  </a>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+  <div class="page-header">
+    <button onclick="window.location.href='hsm-list.html'" style="display:inline-flex;align-items:center;gap:6px;background:none;border:none;font-family:'Heebo',sans-serif;font-size:13px;font-weight:600;color:#6b7280;cursor:pointer;padding:0;margin-bottom:14px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to templates
+    </button>
+    <h1 id="page-heading">Add Language <button class="info-icon-btn" title="Add a new language translation to this existing template">i</button></h1>
+    <p class="page-subtitle" id="page-subtitle">Select a new language and fill in the translated content. The template structure is inherited and fixed.</p>
+  </div>
+
+  <div class="content-grid">
+    <div class="form-column">
+      <!-- ── CARD 1: Template identity + language list ── -->
+      <div class="form-card" id="form-card">
+        <div class="form-section">
+          <h2 class="section-heading">Template Details</h2>
+
+
+          <!-- Element Name -->
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="element-name">Element Name</label>
+            </div>
+            <input type="text" id="element-name" class="inp" placeholder="e.g., order_confirmation" autocomplete="off" oninput="onElementInput(this)" onblur="onElementBlur(this)">
+            <div id="element-name-checking" class="field-checking" style="display:none">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="animation:spin .8s linear infinite"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              Checking availability…
+            </div>
+            <div id="element-name-error" class="field-error" style="display:none">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span id="element-name-error-text"></span>
+            </div>
+            <div id="element-name-ok" style="display:none;font-size:12px;color:#119656;margin-top:5px;font-weight:500;display:none;align-items:center;gap:5px">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Template ID is available
+            </div>
+            <div id="existing-dd" style="display:none;border:1px solid #e5e7eb;border-radius:8px;margin-top:4px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.1);overflow:hidden;z-index:10;position:relative">
+              <div style="padding:10px 14px;font-size:13px;color:#9ca3af;background:#f9fafb;border-bottom:1px solid #f0f0f0">Select existing template</div>
+              <div onclick="selectExisting('welcome_message')" class="dd-option">welcome_message <span style="font-size:11px;color:#6b7280;margin-left:4px">EN · HI · MR</span></div>
+              <div onclick="selectExisting('otp_verification')" class="dd-option">otp_verification <span style="font-size:11px;color:#6b7280;margin-left:4px">EN</span></div>
+              <div onclick="selectExisting('order_confirmation')" class="dd-option">order_confirmation <span style="font-size:11px;color:#6b7280;margin-left:4px">EN · HI</span></div>
+              <div onclick="selectExisting('shipping_update')" class="dd-option">shipping_update <span style="font-size:11px;color:#6b7280;margin-left:4px">EN</span></div>
+            </div>
+            <div class="field-hint">Only lowercase letters, numbers, and underscores allowed.</div>
+          </div>
+
+          <!-- Language — simple dropdown (new template) -->
+          <div class="field" id="lang-new-field">
+            <label class="field-label" for="language">Language<span class="req">*</span></label>
+            <select id="language" class="inp" onchange="onLangSelect(this.value)">
+              <option value="">Select language...</option>
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+              <option value="mr">Marathi</option>
+              <option value="te">Telugu</option>
+              <option value="ta">Tamil</option>
+              <option value="bn">Bengali</option>
+              <option value="gu">Gujarati</option>
+            </select>
+          </div>
+
+          <!-- Language — tabbed list (existing template) -->
+          <div class="field" id="lang-existing-field" style="display:none">
+            <label class="field-label">Language versions</label>
+            <!-- Bordered language section -->
+            <div class="lang-section-box">
+              <!-- Tab bar -->
+              <div class="lang-tabs-bar" id="lang-tabs-bar"><!-- populated by JS --></div>
+              <!-- Tab panels -->
+              <div id="lang-tab-panels"><!-- populated by JS --></div>
+              <!-- Add language button — anchored at the bottom of the box -->
+              <div class="lang-add-btn" id="lang-add-btn" onclick="openAddLangRow()">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add a new language
+              </div>
+            </div>
+
+
+          </div><!-- /lang-existing-field -->
+
+        </div><!-- /form-section -->
+      </div><!-- /form-card 1 -->
+
+      <!-- ── CARD 2: Language content form — hidden until a language row is selected ── -->
+      <div class="form-card" id="lang-form-card" style="display:none">
+
+        <!-- Context banner: which language + mode -->
+        <div class="form-context-banner" id="form-context-banner">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span id="form-mode-lang-name" style="font-size:14px;font-weight:700;color:#111">–</span>
+          </div>
+          <button class="form-mode-close" onclick="closeFormMode()" title="Close">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="form-section">
+
+          <!-- Rejection notice -->
+          <div class="rej-notice-strip" id="rej-notice-strip" style="margin-bottom:16px">
+            <div class="rej-notice-head">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span id="rej-notice-head-text">Rejected by Meta</span>
+            </div>
+            <div class="rej-notice-body" id="rej-notice-body"></div>
+            <span class="rej-notice-del" onclick="deleteCurrentLang()">Delete this version instead</span>
+          </div>
+
+          <!-- Language picker — visible only when adding a new language -->
+          <div class="method-picker-section" id="method-picker-section">
+            <div class="field" style="margin-bottom:0">
+              <label class="field-label">Language<span class="req">*</span></label>
+              <select id="new-lang-select" class="inp" onchange="onNewLangSelect(this.value)"></select>
+            </div>
+          </div>
+
+          <!-- Category -->
+          <div class="field" id="field-category">
+            <label class="field-label">Category<span class="req">*</span></label>
+            <div class="category-grid" id="category-grid">
+              <div class="cat-card" id="cat-utility" onclick="selectCategory('utility')">
+                <div class="cat-radio" id="cat-radio-utility"></div>
+                <div class="cat-card-body"><h4>Utility</h4><p>Account updates, order confirmations, shipping notifications, alerts, and transactional messages</p></div>
+              </div>
+              <div class="cat-card" id="cat-marketing" onclick="selectCategory('marketing')">
+                <div class="cat-radio" id="cat-radio-marketing"></div>
+                <div class="cat-card-body"><h4>Marketing</h4><p>Promotional content, offers, announcements, product launches, and sales campaigns</p></div>
+              </div>
+            </div>
+            <div id="cat-add-note" style="display:none;margin-top:6px;font-size:12px;color:#6b7280">Pre-filled from existing versions — you can change this for the new language if needed.</div>
+            <div id="cat-view-note" style="display:none;margin-top:6px;font-size:12px;color:#6b7280;display:none;align-items:center;gap:5px">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              Category is locked for this approved version.
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 2: Message Content ── -->
+        <div class="form-section">
+          <div class="section-heading-row" style="justify-content:space-between">
+            <h2>Message Content</h2>
+            <div class="autotranslate-wrap">
+              <button type="button" class="auto-translate-pill" id="picker-autotranslate-btn" onclick="aiTranslate()">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                Auto-translate
+              </button>
+              <div class="autotranslate-tooltip">Google Translate will auto-translate in the selected language based on English reference</div>
+            </div>
+          </div>
+
+          <!-- Reference strip — shown when adding a new language -->
+          <div class="ref-strip" id="ref-strip">
+            <div class="ref-strip-header" onclick="toggleRefStrip()">
+              <div style="display:flex;align-items:center;gap:6px">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#119656" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+                <span class="ref-strip-label" id="ref-strip-label">English — source reference</span>
+              </div>
+              <span class="ref-strip-toggle" id="ref-strip-toggle">Hide <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></span>
+            </div>
+            <div class="ref-strip-body" id="ref-strip-body">
+              <div class="ref-strip-content" id="ref-strip-content"></div>
+              <div class="ref-strip-footer-text" id="ref-strip-footer" style="display:none"></div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div class="field">
+            <div class="textarea-wrap">
+              <div class="textarea-header">
+                <span class="textarea-header-label">Message Body<span class="req" style="margin-left:2px">*</span></span>
+              </div>
+              <textarea id="body" class="body-textarea" placeholder="Enter your message template here..." oninput="updatePreview();checkValidity();updateBodyCounter();checkVarMismatch()"></textarea>
+              <div class="textarea-toolbar">
+                <button type="button" class="fmt-btn fmt-btn-bold" onclick="applyFormat('bold')" title="Bold (*text*)">B</button>
+                <button type="button" class="fmt-btn fmt-btn-italic" onclick="applyFormat('italic')" title="Italic (_text_)">I</button>
+                <button type="button" class="fmt-btn fmt-btn-strike" onclick="applyFormat('strike')" title="Strikethrough (~text~)">S</button>
+                <div class="toolbar-divider"></div>
+                <button type="button" class="add-var-btn" onclick="addVariable()">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Variable
+                </button>
+                <div class="ai-assist-wrap" id="ai-assist-wrap">
+                  <button type="button" class="add-var-btn" id="ai-translate-btn" onclick="toggleAiAssistMenu(event)">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 014-10z"/></svg>
+                    <span id="ai-translate-label">AI Assist</span>
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left:1px"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="ai-assist-menu" id="ai-assist-menu">
+                    <button class="ai-assist-back" onclick="exitCustomPrompt()">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                      Back
+                    </button>
+                    <div class="ai-main-options">
+                      <button class="ai-assist-option" onclick="runAiAssist('professional')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        Make it sound professional
+                      </button>
+                      <button class="ai-assist-option" onclick="runAiAssist('utility')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                        Make it utility
+                      </button>
+                      <hr class="ai-assist-divider">
+                      <button class="ai-assist-option" onclick="toggleCustomPrompt()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                        Custom prompt
+                      </button>
+                    </div>
+                    <div class="ai-custom-area" id="ai-custom-area">
+                      <textarea class="ai-custom-inp" id="ai-custom-inp" placeholder="e.g. Shorten this to 2 sentences…" rows="3" oninput="updateCustomRunBtn()"></textarea>
+                      <button class="ai-custom-run" id="ai-custom-run" onclick="runAiAssist('custom')" disabled>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 014-10z"/></svg>
+                        Apply
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="toolbar-divider"></div>
+                <span class="toolbar-hint">Use {{1}}, {{2}}… for dynamic values</span>
+              </div>
+              <div id="body-counter" class="char-counter">0 / 1024</div>
+              <div id="body-var-warning" class="field-warning" style="display:none">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span id="body-var-warning-text"></span>
+              </div>
+              <div id="vars-section" class="vars-section" style="display:none">
+                <div class="vars-list" id="vars-list"></div>
+                <div class="vars-info">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span><strong>Use variables for dynamic content:</strong> Click "Add Variable" to automatically insert placeholders like {{1}}, {{2}} into your message. Name each variable to describe what it represents.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="field">
+            <label class="field-label">Footer <button class="info-q" title="Short text shown below the message. Variables not supported here.">?</button></label>
+            <input type="text" id="footer" class="inp" placeholder="e.g., Powered by YourCompany | Reply STOP to unsubscribe" maxlength="60" oninput="updatePreview();updateFooterCounter()">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+              <span class="field-hint" style="margin:0">Common uses: company name, opt-out instructions, or legal disclaimers</span>
+              <span id="footer-counter" class="char-counter" style="margin:0;flex-shrink:0;margin-left:8px">0 / 60</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 3: Interactive Buttons ── -->
+        <div class="form-section">
+          <div class="section-heading-row">
+            <h2>Interactive Buttons</h2>
+            <button class="info-q" title="Buttons appear below your message and recipients can tap them.">?</button>
+          </div>
+
+          <div class="field">
+            <label class="field-label" style="margin-bottom:10px">Button Type</label>
+            <div class="btn-type-row">
+              <button class="btn-type-seg" id="btn-cta" onclick="selectBtnType('cta',this)">Call to Action</button>
+              <button class="btn-type-seg" id="btn-qr" onclick="selectBtnType('qr',this)">Quick Reply</button>
+              <button class="btn-type-seg" id="btn-form" onclick="selectBtnType('form',this)">WhatsApp Form</button>
+            </div>
+            <div id="btn-content-cta" style="display:none">
+              <div class="clear-btn-link" onclick="clearBtnType()">Clear button selection</div>
+              <div class="btn-content-area">
+                <div class="btn-limit-note">You can add up to 2 URL buttons and 1 phone button per template</div>
+                <div class="btn-subheading">URL Buttons</div>
+                <div id="url-btns-list"></div>
+                <button type="button" class="green-pill-btn" id="add-url-btn-trigger" onclick="addURLBtn()" style="margin-bottom:20px">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add URL Button
+                </button>
+                <div class="btn-subheading">Phone Button</div>
+                <div id="phone-btn-area">
+                  <button type="button" class="green-pill-btn" onclick="addPhoneBtn()">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Phone Button
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="btn-content-qr" style="display:none">
+              <div class="clear-btn-link" onclick="clearBtnType()">Clear button selection</div>
+              <div class="btn-content-area">
+                <div class="btn-limit-note">Maximum 10 quick reply buttons allowed per template</div>
+                <div id="qr-btns-list"></div>
+                <button type="button" class="green-pill-btn" id="add-qr-btn-trigger" onclick="addQRBtn()">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Quick Reply Button
+                </button>
+              </div>
+            </div>
+            <div id="btn-content-form" style="display:none">
+              <div class="clear-btn-link" onclick="clearBtnType()">Clear button selection</div>
+              <div class="btn-content-area">
+                <div class="form-btn-fields">
+                  <div><div class="field-mini-label">Select Form*</div><select class="inp" style="height:40px;font-size:13px"><option>Select form...</option><option>Registration form</option><option>Feedback form</option></select></div>
+                  <div><div class="field-mini-label">Screen Name*</div><input type="text" class="inp" style="height:40px;font-size:13px" placeholder="e.g., contact_us" oninput="updatePreview()"></div>
+                  <div><div class="field-mini-label">Button Title*</div><input type="text" id="form-btn-title" class="inp" style="height:40px;font-size:13px" placeholder="e.g., Fill Form" oninput="updatePreview()"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 4: Media Attachment ── -->
+        <div class="form-section">
+          <div class="section-heading-row"><h2>Media Attachment</h2></div>
+          <p style="font-size:12px;color:#6b7280;margin-bottom:16px;margin-top:-12px">Supported formats: Image (JPG, PNG), Document (PDF), Video (MP4) &nbsp;·&nbsp; Not supported: Audio, Stickers</p>
+          <div class="field">
+            <label class="field-label" style="margin-bottom:10px">Attachment Type</label>
+            <div class="media-grid">
+              <div class="media-card" id="media-image" onclick="selectMedia('image',this)"><div class="media-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><h4>Image</h4><p>JPG, PNG</p><p class="media-size-limit">Max 5 MB</p></div>
+              <div class="media-card" id="media-document" onclick="selectMedia('document',this)"><div class="media-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><h4>Document</h4><p>PDF</p><p class="media-size-limit">Max 16 MB</p></div>
+              <div class="media-card" id="media-video" onclick="selectMedia('video',this)"><div class="media-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><h4>Video</h4><p>MP4</p><p class="media-size-limit">Max 16 MB</p></div>
+            </div>
+            <div id="media-method-area" style="display:none">
+              <div class="clear-btn-link" onclick="clearMedia()">Clear attachment selection</div>
+              <p style="font-size:13px;font-weight:600;color:#374151;margin-bottom:10px">How would you like to provide the attachment?</p>
+              <div class="media-method-toggle">
+                <button class="method-btn selected" id="method-url" onclick="selectMethod('url',this)">Provide URL</button>
+                <button class="method-btn" id="method-upload" onclick="selectMethod('upload',this)">Upload File</button>
+              </div>
+              <div id="method-url-content">
+                <label class="field-label" style="font-size:13px;margin-bottom:6px">Attachment URL*</label>
+                <input type="url" class="inp" placeholder="https://example.com/image.jpg">
+                <div class="field-hint">Provide a sample attachment URL for approval. You can send different content when using the template. <span id="url-size-hint" style="font-weight:500;color:#6b7280"></span></div>
+              </div>
+              <div id="method-upload-content" style="display:none">
+                <label class="field-label" style="font-size:13px;margin-bottom:6px">Upload File*</label>
+                <div class="upload-zone"><div class="upload-icon" id="upload-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><h4>Click to upload or drag and drop</h4><p id="upload-hint">JPG or PNG (max 5MB)</p></div>
+                <div class="field-hint" style="margin-top:8px">Upload a sample file for approval. You can send different content when using the template.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 5: Organization & Tags ── -->
+        <div class="form-section">
+          <div class="section-heading-row"><h2>Organization &amp; Tags</h2></div>
+          <div class="field">
+            <label class="field-label">Tag <span style="font-size:12px;color:#9ca3af;font-weight:400">(optional)</span></label>
+            <div class="tag-dropdown-wrap" id="tag-dropdown-wrap">
+              <input type="text" id="tag-select" class="inp" placeholder="Search or create a tag…" oninput="onTagInput(this.value)" onfocus="openTagDropdown()" autocomplete="off">
+              <div class="tag-dropdown-list" id="tag-dropdown-list" style="display:none">
+                <div class="tag-dropdown-options" id="tag-dropdown-options"></div>
+                <div class="tag-dropdown-create" id="tag-dropdown-create" style="display:none" onclick="confirmNewTag()">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Create tag "<span id="tag-create-label"></span>"
+                </div>
+              </div>
+            </div>
+            <div id="tag-locked-note" style="display:none;margin-top:6px;font-size:12px;color:#6b7280;align-items:center;gap:5px">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              Tag is shared across all language versions and cannot be changed here.
+            </div>
+            <div id="tag-free-hint" class="field-hint" style="margin-top:6px">Pick a suggestion or type your own — tags help you filter and organise templates later.</div>
+          </div>
+        </div>
+
+        <!-- Submit error banner -->
+        <div class="submit-error-banner" id="submit-error-banner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="submit-error-text"></span>
+        </div>
+        <!-- Submit -->
+        <div class="form-submit-row">
+          <button class="submit-btn" id="submit-btn" onclick="handleSubmit()" disabled><span id="submit-btn-label">Submit for Approval</span></button>
+          <button class="delete-lang-btn" id="delete-lang-btn" onclick="deleteCurrentLang()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+            Delete this language
+          </button>
+          <button class="cancel-btn" onclick="window.location.href='hsm-list.html'">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE PREVIEW -->
+    <div class="preview-panel">
+      <div class="preview-card">
+        <div class="preview-header">
+          <span class="preview-title">Live Preview</span>
+          <button class="preview-emoji-btn">&#128512;</button>
+        </div>
+        <div class="preview-bg">
+          <div class="wa-bubble" id="wa-bubble">
+            <div class="wa-placeholder" id="wa-placeholder">Your message will appear here...</div>
+            <div class="wa-msg-body" id="wa-body" style="display:none"></div>
+            <div class="wa-msg-footer" id="wa-footer-text" style="display:none"></div>
+            <div class="wa-btn-list" id="wa-btn-list" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="success-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-check">&#10003;</div>
+    <h2 id="modal-heading">Template submitted for approval</h2>
+    <p id="modal-body">Meta/WhatsApp will review your template — usually within 24–48 hours. You'll receive a notification when the status changes.</p>
+    <div class="modal-chip">
+      <div class="modal-id" id="modal-id">—</div>
+      <div class="modal-meta"><span class="badge-pending">Pending review</span><span id="modal-meta"></span></div>
+    </div>
+    <div class="modal-btns">
+      <button class="submit-btn" onclick="window.location.href='hsm-list.html'" style="height:44px">Back to templates</button>
+      <button class="cancel-btn" id="modal-secondary-btn" onclick="closeModal()">Create another</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.dd-option{padding:10px 14px;font-size:13px;font-family:monospace;color:#111;cursor:pointer;border-bottom:1px solid #f0f0f0;transition:background .1s}
+.dd-option:last-child{border-bottom:none}
+.dd-option:hover{background:#f0faf5}
+</style>
+
+<script>
+// ── DATA ──────────────────────────────────────────────
+const TEMPLATES = {
+  welcome_message:{
+    category:'utility',
+    langCats:{en:'utility',hi:'utility',mr:'marketing',te:'marketing',bn:'utility'},
+    languages:[
+      {code:'en',name:'English',status:'approved'},
+      {code:'hi',name:'Hindi',status:'approved'},
+      {code:'mr',name:'Marathi',status:'pending'},
+      {code:'te',name:'Telugu',status:'rejected',rejectionReason:'Promotional content detected in the message body. Either switch the category to Marketing, or remove discount and offer language and resubmit as Utility.'},
+      {code:'bn',name:'Bengali',status:'rejected',rejectionReason:'This template is too similar to an existing approved template. Make the message body at least 20% different before resubmitting.'}
+    ],
+    variables:['name','programme_name'],btnType:'qr',buttons:['Yes, sign me up','No, thanks'],tags:'welcome',
+    langContent:{
+      en:{body:"Hi {{1}}, welcome to {{2}}! We're so glad to have you here.\n\nYour journey starts today — feel free to reach out if you have any questions.",footer:'Powered by Glific'},
+      hi:{body:"नमस्ते {{1}}, {{2}} में आपका स्वागत है! 🎉\n\nआपकी यात्रा आज से शुरू होती है। कोई भी सवाल हो तो हमें बताएं।",footer:'Glific द्वारा संचालित'},
+      mr:{body:"नमस्कार {{1}}, {{2}} मध्ये आपले स्वागत आहे!\n\nतुमचा प्रवास आजपासून सुरू होतो. काही प्रश्न असल्यास आम्हाला कळवा.",footer:''},
+      te:{body:"నమస్కారం {{1}}, {{2}}కి స్వాగతం! 🎉\n\nమీ ప్రయాణం ఈరోజు మొదలవుతోంది. ఏదైనా సందేహాలు ఉంటే మాకు తెలియజేయండి.",footer:'Glific ద్వారా నడపబడింది'}
+    }
+  },
+  otp_verification:{
+    category:'utility',
+    langCats:{en:'authentication'},
+    languages:[{code:'en',name:'English',status:'approved'}],
+    variables:['otp'],btnType:'',buttons:[],tags:'transactional',
+    langContent:{
+      en:{body:"Your one-time password is {{1}}.\n\nThis OTP is valid for 10 minutes. Please do not share it with anyone — Glific will never ask for your OTP.",footer:'Glific Security'}
+    }
+  },
+  order_confirmation:{
+    category:'marketing',
+    langCats:{en:'marketing',hi:'marketing'},
+    languages:[{code:'en',name:'English',status:'approved'},{code:'hi',name:'Hindi',status:'approved'}],
+    variables:['name','order_id','amount'],btnType:'cta',buttons:['Track Order'],tags:'transactional',
+    langContent:{
+      en:{body:"Thank you {{1}}! 🛍️\n\nYour order #{{2}} worth ₹{{3}} has been confirmed and is being processed. We'll notify you as soon as it's dispatched.",footer:'Questions? Reply to this message'},
+      hi:{body:"धन्यवाद {{1}}! 🛍️\n\nआपका ऑर्डर #{{2}} जिसकी राशि ₹{{3}} है, कन्फर्म हो गया है। डिस्पैच होते ही हम आपको सूचित करेंगे।",footer:'सवाल? इस संदेश का जवाब दें'},
+      te:{body:"ధన్యవాదాలు {{1}}! 🛍️\n\nమీ ఆర్డర్ #{{2}} విలువ ₹{{3}} నిర్ధారించబడింది మరియు ప్రాసెస్ అవుతోంది. పంపిణీ అయిన వెంటనే మేము తెలియజేస్తాము.",footer:'ప్రశ్నలున్నాయా? ఈ సందేశానికి జవాబివ్వండి'}
+    }
+  },
+  shipping_update:{
+    category:'utility',
+    langCats:{en:'utility'},
+    languages:[{code:'en',name:'English',status:'pending'}],
+    variables:['name','tracking_id'],btnType:'',buttons:[],tags:'notification',
+    langContent:{
+      en:{body:"Great news {{1}}! 📦\n\nYour order with tracking ID {{2}} has been shipped and is on its way to you.\n\nExpected delivery: 3–5 business days.",footer:''}
+    }
+  },
+  health_screening_alert:{
+    category:'utility',
+    langCats:{en:'utility',hi:'utility',mr:'utility',te:'utility',ta:'utility',bn:'utility'},
+    languages:[
+      {code:'en',name:'English',status:'approved'},
+      {code:'hi',name:'Hindi',status:'approved'},
+      {code:'mr',name:'Marathi',status:'approved'},
+      {code:'te',name:'Telugu',status:'approved'},
+      {code:'ta',name:'Tamil',status:'approved'},
+      {code:'bn',name:'Bengali',status:'pending'}
+    ],
+    variables:['name','date','location'],btnType:'',buttons:[],tags:'health',
+    langContent:{
+      en:{body:"Dear {{1}}, your health screening is scheduled for {{2}} at {{3}}.\n\nPlease bring your ID card and any previous medical reports.",footer:'Health Programme — Glific'},
+      hi:{body:"प्रिय {{1}}, आपकी स्वास्थ्य जांच {{2}} को {{3}} में निर्धारित है।\n\nकृपया अपना ID कार्ड और पिछली मेडिकल रिपोर्ट साथ लाएं।",footer:''},
+      mr:{body:"प्रिय {{1}}, तुमची आरोग्य तपासणी {{2}} रोजी {{3}} येथे नियोजित आहे.\n\nकृपया तुमचा ID कार्ड आणि मागील वैद्यकीय अहवाल सोबत आणा.",footer:''},
+      te:{body:"ప్రియమైన {{1}}, మీ ఆరోగ్య పరీక్ష {{2}} న {{3}} లో నిర్ధారించబడింది.\n\nదయచేసి మీ ID కార్డ్ మరియు మునుపటి వైద్య నివేదికలు తీసుకువచ్చండి.",footer:''},
+      ta:{body:"அன்புள்ள {{1}}, உங்கள் உடல்நல பரிசோதனை {{2}} அன்று {{3}} இல் திட்டமிடப்பட்டுள்ளது.\n\nஉங்கள் ID அட்டை மற்றும் முந்தைய மருத்துவ அறிக்கைகளை கொண்டுவாருங்கள்.",footer:''}
+    }
+  }
+};
+const ALL_LANGS={en:'English',hi:'Hindi',mr:'Marathi',te:'Telugu',ta:'Tamil',bn:'Bengali',gu:'Gujarati'};
+function catLabel(c){return{utility:'Utility',marketing:'Marketing',authentication:'Auth'}[c]||c;}
+function catPill(code,tpl){
+  if(!tpl||!tpl.langCats) return '';
+  const c=tpl.langCats[code];
+  if(!c) return '';
+  return `<span class="lang-cat-pill lcp-${c}">${catLabel(c)}</span>`;
+}
+
+// ── STATE ─────────────────────────────────────────────
+let selectedCategory='', selectedBtnType='', urlBtnCount=0, qrBtnCount=0, phoneAdded=false;
+let selectedLang='', isExistingTemplate=false, currentTemplate=null, addLangMode=false;
+let varCount=0;
+
+// ── VALIDITY CHECK ────────────────────────────────────
+let elementNameValid=true; // tracks server-check result
+function checkValidity(){
+  const id=document.getElementById('element-name').value.trim();
+  const lang=selectedLang||document.getElementById('language').value;
+  const body=document.getElementById('body').value.trim();
+  const bodyLen=body.length;
+  const ok=id&&lang&&selectedCategory&&body&&bodyLen<=1024&&elementNameValid;
+  document.getElementById('submit-btn').disabled=!ok;
+}
+
+// ── ELEMENT NAME ──────────────────────────────────────
+let nameCheckTimer=null;
+const TAKEN_IDS=Object.keys(TEMPLATES); // simulate already-taken IDs
+
+function onElementInput(el){
+  el.value=el.value.toLowerCase().replace(/[^a-z0-9_]/g,'');
+  document.getElementById('existing-dd').style.display='none';
+  hideNameFeedback();
+  clearTimeout(nameCheckTimer);
+  elementNameValid=true;
+  if(!el.value){resetExistingMode();checkValidity();return;}
+  // debounce server check by 600ms
+  nameCheckTimer=setTimeout(()=>checkNameAvailability(el.value),600);
+  checkValidity();
+}
+
+function onElementBlur(el){
+  if(!el.value||isExistingTemplate)return;
+  hideNameFeedback();
+  checkNameAvailability(el.value);
+}
+
+function checkNameAvailability(name){
+  if(isExistingTemplate)return;
+  hideNameFeedback();
+  document.getElementById('element-name-checking').style.display='flex';
+  setTimeout(()=>{
+    document.getElementById('element-name-checking').style.display='none';
+    if(TAKEN_IDS.includes(name)){
+      elementNameValid=false;
+      showNameError('This template ID is already taken. Choose a different name.');
+      document.getElementById('element-name').classList.add('err');
+    } else {
+      elementNameValid=true;
+      document.getElementById('element-name').classList.remove('err');
+      const okEl=document.getElementById('element-name-ok');
+      okEl.style.display='flex';
+    }
+    checkValidity();
+  },800);
+}
+
+function hideNameFeedback(){
+  document.getElementById('element-name-checking').style.display='none';
+  document.getElementById('element-name-error').style.display='none';
+  document.getElementById('element-name-ok').style.display='none';
+  document.getElementById('element-name').classList.remove('err');
+}
+
+function showNameError(msg){
+  document.getElementById('element-name-error-text').textContent=msg;
+  document.getElementById('element-name-error').style.display='flex';
+}
+
+// ── BODY COUNTER ──────────────────────────────────────
+// ── FORMAT BUTTONS (Bold / Italic / Strikethrough) ───────
+const FORMAT_MARKERS={bold:'*',italic:'_',strike:'~'};
+function applyFormat(type){
+  const ta=document.getElementById('body');
+  const marker=FORMAT_MARKERS[type];
+  if(!marker)return;
+  const start=ta.selectionStart, end=ta.selectionEnd;
+  const val=ta.value;
+  const selected=val.slice(start,end);
+  if(start===end){
+    const insertion=marker+marker;
+    ta.value=val.slice(0,start)+insertion+val.slice(end);
+    ta.selectionStart=ta.selectionEnd=start+marker.length;
+  } else {
+    const before=val.slice(start-marker.length>=0?start-marker.length:0,start);
+    const after=val.slice(end,end+marker.length);
+    if(before===marker&&after===marker){
+      ta.value=val.slice(0,start-marker.length)+selected+val.slice(end+marker.length);
+      ta.selectionStart=start-marker.length;
+      ta.selectionEnd=end-marker.length;
+    } else {
+      ta.value=val.slice(0,start)+marker+selected+marker+val.slice(end);
+      ta.selectionStart=start+marker.length;
+      ta.selectionEnd=end+marker.length;
+    }
+  }
+  ta.focus();
+  updatePreview();checkValidity();updateBodyCounter();checkVarMismatch();
+}
+
+const BODY_MAX=1024;
+function updateBodyCounter(){
+  const len=document.getElementById('body').value.length;
+  const el=document.getElementById('body-counter');
+  el.textContent=`${len} / ${BODY_MAX}`;
+  el.className='char-counter'+(len>BODY_MAX?' over':len>900?' warn':'');
+}
+
+// ── VARIABLE MISMATCH ─────────────────────────────────
+function checkVarMismatch(){
+  const body=document.getElementById('body').value;
+  const warn=document.getElementById('body-var-warning');
+  // Find highest {{N}} used in body
+  const matches=[...body.matchAll(/\{\{(\d+)\}\}/g)];
+  if(!matches.length){warn.style.display='none';return;}
+  const maxInBody=Math.max(...matches.map(m=>parseInt(m[1])));
+  if(maxInBody>varCount){
+    document.getElementById('body-var-warning-text').textContent=
+      `Your message uses {{${maxInBody}}} but only ${varCount} variable${varCount===1?'':'s'} ${varCount===1?'is':'are'} defined. Add the missing variable${maxInBody-varCount>1?'s':''} below.`;
+    warn.style.display='flex';
+  } else if(varCount>0&&maxInBody<varCount){
+    document.getElementById('body-var-warning-text').textContent=
+      `${varCount} variable${varCount>1?'s are':' is'} defined but only {{${maxInBody}}} is used in the body. Check for unused variables.`;
+    warn.style.display='flex';
+  } else {
+    warn.style.display='none';
+  }
+}
+
+// ── FOOTER COUNTER ────────────────────────────────────
+function updateFooterCounter(){
+  const len=document.getElementById('footer').value.length;
+  const el=document.getElementById('footer-counter');
+  el.textContent=`${len} / 60`;
+  el.className='char-counter'+(len>=60?' over':len>50?' warn':'');
+}
+function toggleExistingDD(){
+  const dd=document.getElementById('existing-dd');
+  dd.style.display=dd.style.display==='none'?'block':'none';
+}
+function selectExisting(name){
+  document.getElementById('element-name').value=name;
+  document.getElementById('existing-dd').style.display='none';
+  loadExistingTemplate(name);
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.field'))document.getElementById('existing-dd').style.display='none';});
+
+// ── EXISTING TEMPLATE MODE ────────────────────────────
+function loadExistingTemplate(name){
+  const tpl=TEMPLATES[name];
+  if(!tpl){resetExistingMode();return;}
+  isExistingTemplate=true;currentTemplate=tpl;
+  // Lock element name — it's permanent once submitted
+  const inp=document.getElementById('element-name');
+  inp.readOnly=true;
+  inp.style.background='#f9fafb';
+  inp.style.color='#6b7280';
+  inp.style.cursor='default';
+  inp.style.borderColor='#e5e7eb';
+  // Category — editable when adding a new language; locked only when viewing existing
+  selectCategory(tpl.category,false);
+  showCatNote('none');
+  // Language table
+  document.getElementById('lang-new-field').style.display='none';
+  document.getElementById('lang-existing-field').style.display='block';
+  renderLangTable(tpl,null);
+  // Tags
+  if(tpl.tags){lockTag(tpl.tags);}else{unlockTag();}
+  checkValidity();
+}
+
+let _activeTab=''; // 'approved'|'pending'|'rejected'
+
+function renderLangTable(tpl, activeCode){
+  // bucket languages
+  const buckets={approved:[],pending:[],rejected:[]};
+  tpl.languages.filter(l=>l.status!=='new').forEach(l=>{
+    if(buckets[l.status]) buckets[l.status].push(l);
+  });
+
+  // determine which tab to show — default to rejected if any, else approved
+  if(!_activeTab || !buckets[_activeTab] || buckets[_activeTab].length===0){
+    _activeTab = buckets.rejected.length ? 'rejected' : buckets.approved.length ? 'approved' : 'pending';
+  }
+
+  // Tab bar
+  const tabs=[
+    {key:'approved',label:'Approved',dot:'dot-green'},
+    {key:'pending', label:'In progress',dot:'dot-amber'},
+    {key:'rejected',label:'Rejected',   dot:'dot-red'},
+  ];
+  const bar=document.getElementById('lang-tabs-bar');
+  bar.innerHTML=tabs.filter(t=>buckets[t.key].length>0).map(t=>`
+    <div class="lang-tab${t.key==='rejected'?' tab-rejected':''}${_activeTab===t.key?' active':''}" onclick="switchLangTab('${t.key}')">
+      <span class="lang-status-dot ${t.dot}" style="width:7px;height:7px;border-radius:50%;flex-shrink:0"></span>
+      ${t.label}
+      <span class="lang-tab-badge">${buckets[t.key].length}</span>
+    </div>`).join('');
+
+  // Tab panels
+  const panels=document.getElementById('lang-tab-panels');
+  panels.innerHTML=tabs.map(t=>{
+    const langs=buckets[t.key];
+    if(!langs.length) return '';
+    const rows=langs.map(l=>{
+      const isActive=l.code===activeCode;
+      const isRej=t.key==='rejected';
+      const reason='';
+      const actions=isRej
+        ? `<span class="lang-act-fix" onclick="event.stopPropagation();openForReapply('${l.code}')">Edit &amp; Re-apply</span><span class="lang-act-del" onclick="event.stopPropagation();deleteLang('${l.code}')">Delete</span>`
+        : `<span class="lang-act-view" onclick="event.stopPropagation();selectLangRow('${l.code}')">View</span>`;
+      return `<div class="lang-row-item${isRej?' rej-item':''}${isActive?' active':''}" onclick="selectLangRow('${l.code}')">
+        <div><span class="lang-row-name">${l.name}</span><span class="lang-row-code">${l.code.toUpperCase()}</span>${catPill(l.code,tpl)}${reason}</div>
+        <div class="lang-row-actions">${actions}</div>
+      </div>`;
+    }).join('');
+    return `<div class="lang-tab-panel${_activeTab===t.key?' active':''}" id="lang-panel-${t.key}">${rows}</div>`;
+  }).join('');
+
+  // View mode: hide add button
+  const addBtn=document.getElementById('lang-add-btn');
+  if(addBtn) addBtn.style.display='';
+}
+
+function switchLangTab(key){
+  _activeTab=key;
+  if(!currentTemplate) return;
+  // Auto-select the first language in the newly active tab
+  const buckets={approved:[],pending:[],rejected:[]};
+  currentTemplate.languages.filter(l=>l.status!=='new').forEach(l=>{
+    if(buckets[l.status]) buckets[l.status].push(l);
+  });
+  const firstInTab=buckets[key]&&buckets[key][0];
+  if(firstInTab){
+    selectedLang=firstInTab.code;
+    renderLangTable(currentTemplate,selectedLang);
+    showLangView(selectedLang);
+  } else {
+    renderLangTable(currentTemplate,null);
+  }
+}
+
+function selectLangRow(code){
+  if(!currentTemplate)return;
+  selectedLang=code;
+  renderLangTable(currentTemplate,code);
+  showLangView(code);
+  checkValidity();
+}
+
+// Keep old name as alias so any stray calls still work
+function selectLangChip(code){ selectLangRow(code); }
+
+function showLangView(code){
+  const tpl=currentTemplate;
+  const content=tpl.langContent&&tpl.langContent[code];
+  const lang=tpl.languages.find(l=>l.code===code);
+  if(!lang||!content)return;
+
+  // 1. Category — locked when viewing an existing approved language
+  selectCategory(tpl.category, true);
+  showCatNote('view');
+
+  // 2. Variables
+  varCount=0;
+  document.getElementById('vars-list').innerHTML='';
+  if(tpl.variables&&tpl.variables.length){
+    tpl.variables.forEach(vName=>{
+      varCount++;
+      const list=document.getElementById('vars-list');
+      const row=document.createElement('div');
+      row.className='var-row'; row.id='var-row-'+varCount;
+      row.innerHTML=`<span class="var-tag">{{${varCount}}}</span><input type="text" class="var-name-inp" value="${vName}" readonly style="background:#f9fafb;color:#6b7280;cursor:default"><button type="button" class="var-remove" style="display:none">&times;</button>`;
+      list.appendChild(row);
+    });
+    document.getElementById('vars-section').style.display='block';
+  } else {
+    document.getElementById('vars-section').style.display='none';
+  }
+
+  // 3. Body (after variables so preview renders correctly)
+  document.getElementById('body').value=content.body;
+
+  // 4. Footer
+  document.getElementById('footer').value=content.footer||'';
+
+  // 5. Buttons
+  clearBtnType();
+  if(tpl.btnType&&tpl.buttons.length){
+    selectBtnType(tpl.btnType,document.getElementById('btn-'+tpl.btnType));
+    if(tpl.btnType==='qr'){
+      tpl.buttons.forEach(b=>{addQRBtn();const inputs=document.querySelectorAll('#qr-btns-list .qr-btn-row input');inputs[inputs.length-1].value=b;});
+    }
+    if(tpl.btnType==='cta'){
+      tpl.buttons.forEach(b=>{addURLBtn();const inputs=document.querySelectorAll('#url-btns-list .url-btn-row input[placeholder="Visit Website"]');inputs[inputs.length-1].value=b;});
+    }
+  }
+
+  // 6. Tags
+  if(tpl.tags) selectTag(tpl.tags);
+
+  updatePreview();
+
+  const isRejected = lang.status === 'rejected';
+
+  // 7. Always locked on initial open — "Reapply" from the list unlocks separately
+  setFormLocked(true);
+
+  // 8. Show Card 2 — rejected uses same neutral view style (locked)
+  showLangFormCard('mode-view');
+  document.getElementById('form-mode-lang-name').textContent=`${lang.name} (${lang.code.toUpperCase()})`;
+
+  // 9. Rejection notice
+  const rejStrip=document.getElementById('rej-notice-strip');
+  if(isRejected && lang.rejectionReason){
+    document.getElementById('rej-notice-head-text').textContent=`${lang.name} rejected by Meta`;
+    document.getElementById('rej-notice-body').textContent=lang.rejectionReason;
+    rejStrip.classList.add('visible');
+  } else {
+    rejStrip.classList.remove('visible');
+  }
+
+  // 10. Hide method picker, reference strips, AI button (always hidden in view)
+  document.getElementById('method-picker-section').classList.remove('visible');
+  const _patBtn=document.getElementById('picker-autotranslate-btn');if(_patBtn)_patBtn.style.display='none';
+  const refStrip=document.getElementById('ref-strip');
+  if(refStrip)refStrip.style.display='none';
+  document.querySelectorAll('.btn-ref-inline').forEach(el=>el.remove());
+  const aiWrap=document.getElementById('ai-assist-wrap');
+  if(aiWrap)aiWrap.style.display='none';
+  closeAiAssistMenu();
+
+  // 11. CTAs: all states show Delete only; Submit shown only when entering edit mode via openForReapply
+  const submitBtn=document.getElementById('submit-btn');
+  const deleteBtn=document.getElementById('delete-lang-btn');
+  if(submitBtn) submitBtn.style.display='none';
+  if(deleteBtn){
+    deleteBtn.style.display='inline-flex';
+    deleteBtn.disabled=(lang.status==='pending');
+    deleteBtn.title=lang.status==='pending'?'Cannot delete a language that is pending Meta approval':'';
+  }
+}
+
+// Called only from the "Reapply" inline CTA in the language list
+function openForReapply(code){
+  if(!currentTemplate) return;
+  const lang=currentTemplate.languages.find(l=>l.code===code);
+  if(!lang) return;
+
+  clearViewMode();
+  selectedLang=code;
+  addLangMode=false;
+  _activeTab='rejected';
+  renderLangTable(currentTemplate,code);
+
+  // Card style same as "adding new language" — green top border
+  showLangFormCard('mode-add');
+  document.getElementById('form-mode-lang-name').textContent=`${lang.name} (${code.toUpperCase()})`;
+  const badge=document.getElementById('form-mode-badge');
+  if(badge){badge.textContent='Editing';badge.className='form-mode-badge badge-add';}
+
+  // Show rejection notice so user knows what to fix
+  const rejStrip=document.getElementById('rej-notice-strip');
+  if(lang.rejectionReason){
+    document.getElementById('rej-notice-head-text').textContent=`${lang.name} rejected by Meta`;
+    document.getElementById('rej-notice-body').textContent=lang.rejectionReason;
+    rejStrip.classList.add('visible');
+  } else {
+    rejStrip.classList.remove('visible');
+  }
+
+  // Language picker hidden — language already determined
+  document.getElementById('method-picker-section').classList.remove('visible');
+
+  // Set up variables, buttons, tags — same structure as add-new-language
+  setupAddLangForm(code);
+
+  // Override body/footer with the rejected language's saved content
+  const saved=currentTemplate.langContent&&currentTemplate.langContent[code];
+  const bodyEl=document.getElementById('body');
+  const footerEl=document.getElementById('footer');
+  if(bodyEl) bodyEl.value=(saved&&saved.body)||'';
+  if(footerEl) footerEl.value=(saved&&saved.footer)||'';
+
+  // Unlock the form — then re-hide button structure controls (setFormLocked(false) shows them)
+  setFormLocked(false);
+  hideButtonStructureControls();
+
+  // Show AI Assist + Auto-translate (same as add-new-language)
+  const aiWrap=document.getElementById('ai-assist-wrap');
+  if(aiWrap) aiWrap.style.display='inline-flex';
+  const atBtn=document.getElementById('picker-autotranslate-btn');
+  if(atBtn) atBtn.style.display='flex';
+
+  // Show English source reference strip
+  showReferenceStrip();
+
+  // CTAs: Submit ("Reapply for Approval") + Delete
+  const submitBtn=document.getElementById('submit-btn');
+  const submitLbl=document.getElementById('submit-btn-label');
+  const deleteBtn=document.getElementById('delete-lang-btn');
+  if(submitBtn){submitBtn.style.display='';submitBtn.disabled=false;}
+  if(submitLbl) submitLbl.textContent='Reapply for Approval';
+  if(deleteBtn){deleteBtn.style.display='inline-flex';deleteBtn.disabled=false;deleteBtn.title='';}
+
+  if(typeof updateBodyCounter==='function') updateBodyCounter();
+  if(typeof updatePreview==='function') updatePreview();
+  checkValidity();
+
+  // Scroll to form
+  const formCard=document.getElementById('lang-form-card');
+  if(formCard) setTimeout(()=>formCard.scrollIntoView({behavior:'smooth',block:'start'}),60);
+}
+
+function setFormLocked(lock){
+  // Body textarea
+  const bodyEl=document.getElementById('body');
+  const footerEl=document.getElementById('footer');
+  bodyEl.readOnly=lock;
+  footerEl.readOnly=lock;
+  [bodyEl,footerEl].forEach(el=>{
+    el.style.background=lock?'#f9fafb':'';
+    el.style.color=lock?'#374151':'';
+    el.style.cursor=lock?'default':'';
+    el.style.borderColor=lock?'#e5e7eb':'';
+  });
+  // Textarea header (Add Variable button + AI Assist)
+  const addVarBtn=document.querySelector('.add-var-btn');
+  if(addVarBtn) addVarBtn.style.display=lock?'none':'';
+  const aiWrapLock=document.getElementById('ai-assist-wrap');
+  if(aiWrapLock) aiWrapLock.style.display=lock?'none':'inline-flex';
+  if(lock) closeAiAssistMenu();
+  // Category cards
+  document.querySelectorAll('.cat-card').forEach(c=>{
+    c.style.pointerEvents=lock?'none':'';
+    c.style.opacity=lock?'0.85':'';
+  });
+  // Button type segments + add buttons
+  document.querySelectorAll('.btn-type-seg').forEach(b=>b.style.pointerEvents=lock?'none':'');
+  document.querySelectorAll('#btn-content-qr .qr-btn-row input, #btn-content-cta .url-btn-row input, #btn-content-cta select').forEach(el=>{
+    el.readOnly=lock; el.style.background=lock?'#f9fafb':''; el.style.pointerEvents=lock?'none':'';
+  });
+  document.querySelectorAll('.remove-btn-abs,.var-remove,.clear-btn-link,.green-pill-btn').forEach(el=>el.style.display=lock?'none':'');
+  // Tags input
+  const tagsInp=document.getElementById('tags-inp');
+  if(tagsInp){tagsInp.readOnly=lock;tagsInp.style.background=lock?'#f9fafb':'';}
+}
+
+function closeFormMode(){
+  if(currentTemplate){
+    currentTemplate.languages=currentTemplate.languages.filter(l=>l.status!=='new');
+    renderLangTable(currentTemplate,null);
+  }
+  selectedLang='';
+  addLangMode=false;
+  resetFormCardMode();
+  clearViewMode();
+  showCatNote('none');
+  // Reset edit button visibility
+  const eb=document.getElementById('banner-edit-btn');if(eb)eb.style.display='none';
+}
+
+function enterRejectedEditMode(){
+  // Unlock form for editing
+  setFormLocked(false);
+  // Show AI Assist
+  const aiWrap=document.getElementById('ai-assist-wrap');
+  if(aiWrap) aiWrap.style.display='inline-flex';
+  // Update badge (element may not exist if banner was simplified)
+  const badge=document.getElementById('form-mode-badge');
+  if(badge){badge.textContent='Editing';badge.className='form-mode-badge badge-editing';}
+  // Hide the edit button itself
+  const eb=document.getElementById('banner-edit-btn');if(eb)eb.style.display='none';
+  // Show Reapply + keep Delete
+  const submitBtn=document.getElementById('submit-btn');
+  const submitLbl=document.getElementById('submit-btn-label');
+  if(submitBtn){submitBtn.style.display='';submitBtn.disabled=false;}
+  if(submitLbl) submitLbl.textContent='Reapply for Approval';
+  checkValidity();
+}
+
+function deleteLang(code){
+  if(!currentTemplate)return;
+  if(!confirm(`Delete the ${ALL_LANGS[code]} version? This cannot be undone.`))return;
+  currentTemplate.languages=currentTemplate.languages.filter(l=>l.code!==code);
+  renderLangTable(currentTemplate,null);
+  if(selectedLang===code) closeFormMode();
+}
+
+function deleteCurrentLang(){
+  if(selectedLang) deleteLang(selectedLang);
+}
+
+function showLangFormCard(modeClass){
+  const card=document.getElementById('lang-form-card');
+  card.style.display='';
+  card.className='form-card '+modeClass;
+  document.getElementById('form-context-banner').className='form-context-banner visible '+modeClass;
+  setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+}
+
+function resetFormCardMode(){
+  document.getElementById('form-context-banner').className='form-context-banner';
+  const card=document.getElementById('lang-form-card');
+  card.style.display='none';
+  card.className='form-card';
+}
+
+function clearViewMode(){
+  resetFormCardMode();
+  document.getElementById('rej-notice-strip').classList.remove('visible');
+  document.getElementById('method-picker-section').classList.remove('visible');
+  const _patBtn2=document.getElementById('picker-autotranslate-btn');if(_patBtn2)_patBtn2.style.display='none';
+  const _eb=document.getElementById('banner-edit-btn');if(_eb)_eb.style.display='none';
+  // Hide reference strips and AI assist button
+  const refStrip=document.getElementById('ref-strip');
+  if(refStrip)refStrip.style.display='none';
+  document.querySelectorAll('.btn-ref-inline').forEach(el=>el.remove());
+  closeAiAssistMenu();
+  // Legacy readonly-notice (may still exist in DOM)
+  const rn=document.getElementById('readonly-notice');
+  if(rn)rn.style.display='none';
+  // Restore Submit / hide Delete
+  const _sb=document.getElementById('submit-btn');const _db=document.getElementById('delete-lang-btn');
+  if(_sb){_sb.style.display='';_sb.disabled=true;const _sl=document.getElementById('submit-btn-label');if(_sl)_sl.textContent='Submit for Approval';}
+  if(_db){_db.style.display='none';_db.disabled=false;}
+  setFormLocked(false);
+  document.getElementById('body').value='';
+  document.getElementById('footer').value='';
+  document.getElementById('vars-section').style.display='none';
+  document.getElementById('vars-list').innerHTML='';
+  varCount=0;
+  clearBtnType();
+}
+
+function resetExistingMode(){
+  isExistingTemplate=false;currentTemplate=null;selectedLang='';
+  document.getElementById('lang-new-field').style.display='block';
+  document.getElementById('lang-existing-field').style.display='none';
+
+  document.getElementById('language').value='';
+  // Unlock element name
+  const inp=document.getElementById('element-name');
+  inp.readOnly=false;
+  inp.style.background='';
+  inp.style.color='';
+  inp.style.cursor='';
+  inp.style.borderColor='';
+  clearViewMode();
+  checkValidity();
+}
+
+// ── ADD LANGUAGE PANEL ────────────────────────────────
+let _selectedMethod=''; // 'manual' or 'auto'
+
+function openAddLangRow(){
+  if(!currentTemplate)return;
+  clearViewMode();
+  selectedLang='';
+  // Default to Approved tab when adding — show what's been approved as context
+  _activeTab='approved';
+  renderLangTable(currentTemplate,null);
+
+  // Show Card 2 in add mode
+  showLangFormCard('mode-add');
+  document.getElementById('form-mode-lang-name').textContent='New language';
+  const badge=document.getElementById('form-mode-badge');
+  if(badge){badge.textContent='Adding';badge.className='form-mode-badge badge-add';}
+
+  // Hide rejection notice
+  document.getElementById('rej-notice-strip').classList.remove('visible');
+
+  // Show language picker
+  const picker=document.getElementById('method-picker-section');
+  picker.classList.add('visible');
+
+  // Populate language dropdown (exclude already-added languages)
+  const existing=currentTemplate.languages.filter(l=>l.status!=='new').map(l=>l.code);
+  const sel=document.getElementById('new-lang-select');
+  sel.innerHTML='<option value="">Choose a language...</option>';
+  Object.entries(ALL_LANGS).forEach(([code,name])=>{
+    if(!existing.includes(code))sel.innerHTML+=`<option value="${code}">${name}</option>`;
+  });
+  sel.value='';
+
+  picker.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// Keep old name as alias
+function openAddLangPanel(){ openAddLangRow(); }
+
+function onNewLangSelect(code){
+  if(!currentTemplate)return;
+  const atBtn=document.getElementById('picker-autotranslate-btn');
+  if(!code){
+    // User reset to "Choose a language..." — clear the form
+    currentTemplate.languages=currentTemplate.languages.filter(l=>l.status!=='new');
+    renderLangTable(currentTemplate,null);
+    document.getElementById('lang-form-card').style.display='none';
+    addLangMode=false; selectedLang='';
+    if(atBtn) atBtn.style.display='none';
+    return;
+  }
+  if(atBtn) atBtn.style.display='flex';
+  // Switch to new language — drop any previous 'new' draft and load fresh form
+  _commitAddLanguage(code);
+}
+
+function _commitAddLanguage(code){
+  selectedLang=code;
+  addLangMode=true;
+  // Remove any stale 'new' entry before adding fresh one
+  currentTemplate.languages=currentTemplate.languages.filter(l=>l.status!=='new');
+  currentTemplate.languages.push({code,name:ALL_LANGS[code],status:'new'});
+  renderLangTable(currentTemplate,code);
+  // Show Card 2 in add mode
+  showLangFormCard('mode-add');
+  document.getElementById('form-mode-lang-name').textContent=`${ALL_LANGS[code]} (${code.toUpperCase()})`;
+  const badge=document.getElementById('form-mode-badge');
+  if(badge){badge.textContent='New language';badge.className='form-mode-badge badge-add';}
+  document.getElementById('rej-notice-strip').classList.remove('visible');
+  // Set up form structure (variables/buttons/tags) — body starts empty
+  setupAddLangForm(code);
+  // Show English source reference strip
+  showReferenceStrip();
+  checkValidity();
+}
+
+function setupAddLangForm(code){
+  const tpl=currentTemplate;
+  selectCategory(tpl.category,false);
+  showCatNote('add');
+  // Body and footer start empty — user writes or uses AI Translate
+  document.getElementById('body').value='';
+  document.getElementById('footer').value='';
+  document.getElementById('vars-section').style.display='none';
+  document.getElementById('vars-list').innerHTML='';
+  varCount=0;
+  // Pre-fill variables (structural — same across all languages)
+  if(tpl.variables&&tpl.variables.length){
+    tpl.variables.forEach(vName=>{
+      varCount++;
+      const list=document.getElementById('vars-list');
+      const row=document.createElement('div');
+      row.className='var-row';row.id='var-row-'+varCount;
+      const n=varCount;
+      row.innerHTML=`<span class="var-tag">{{${n}}}</span><input type="text" class="var-name-inp" value="${vName}" oninput="updatePreview()"><button type="button" class="var-remove" onclick="removeVariable(${n})">&times;</button>`;
+      list.appendChild(row);
+    });
+    document.getElementById('vars-section').style.display='block';
+  }
+  // Pre-fill buttons (structural — same across all languages)
+  clearBtnType();
+  if(tpl.btnType&&tpl.buttons.length){
+    selectBtnType(tpl.btnType,document.getElementById('btn-'+tpl.btnType));
+    if(tpl.btnType==='qr'){tpl.buttons.forEach(b=>{addQRBtn();const rows=document.querySelectorAll('#qr-btns-list .qr-btn-row input');rows[rows.length-1].value=b;});}
+    if(tpl.btnType==='cta'){tpl.buttons.forEach(b=>{addURLBtn();const rows=document.querySelectorAll('#url-btns-list .url-btn-row input[placeholder="Visit Website"]');rows[rows.length-1].value=b;});}
+  }
+  if(tpl.tags){lockTag(tpl.tags);}else{unlockTag();}
+  // Reset AI Assist label (always visible, just ensure label is correct)
+  const aiLbl=document.getElementById('ai-translate-label');
+  if(aiLbl) aiLbl.textContent='AI Assist';
+  // Show button reference strip
+  showBtnRefStrip();
+  updatePreview();
+  // Buttons are structural (shared across all languages) — never allow add/remove per language
+  hideButtonStructureControls();
+}
+
+// Hide add/remove controls on button rows — buttons are fixed per template
+function hideButtonStructureControls(){
+  document.querySelectorAll('.remove-btn-abs,.var-remove').forEach(el=>el.style.display='none');
+  ['add-url-btn-trigger','add-qr-btn-trigger','add-cta-btn-trigger'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.style.display='none';
+  });
+  // Also hide "Add Phone Button" trigger and clear-btn-link
+  document.querySelectorAll('.clear-btn-link').forEach(el=>el.style.display='none');
+  const phoneArea=document.getElementById('phone-btn-area');
+  if(phoneArea){const gb=phoneArea.querySelector('.green-pill-btn');if(gb)gb.style.display='none';}
+}
+
+function showReferenceStrip(){
+  if(!currentTemplate)return;
+  const tpl=currentTemplate;
+  // Find best reference: English first, then first approved language
+  let refCode='en';
+  let refContent=tpl.langContent&&tpl.langContent['en'];
+  if(!refContent){
+    const approvedLang=tpl.languages.find(l=>l.status==='approved'&&tpl.langContent&&tpl.langContent[l.code]);
+    if(approvedLang){refCode=approvedLang.code;refContent=tpl.langContent[approvedLang.code];}
+  }
+  if(!refContent)return;
+  const strip=document.getElementById('ref-strip');
+  if(!strip)return;
+  document.getElementById('ref-strip-label').textContent=`${ALL_LANGS[refCode]||refCode} — source reference`;
+  document.getElementById('ref-strip-content').textContent=refContent.body||'';
+  const footerEl=document.getElementById('ref-strip-footer');
+  if(refContent.footer){footerEl.textContent=refContent.footer;footerEl.style.display='block';}
+  else{footerEl.style.display='none';}
+  strip.style.display='block';
+  document.getElementById('ref-strip-body').style.display='block';
+  document.getElementById('ref-strip-toggle').innerHTML='Hide <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>';
+}
+
+function toggleRefStrip(){
+  const body=document.getElementById('ref-strip-body');
+  const toggle=document.getElementById('ref-strip-toggle');
+  const isOpen=body.style.display!=='none';
+  body.style.display=isOpen?'none':'block';
+  toggle.innerHTML=isOpen?
+    'Show <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>':
+    'Hide <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>';
+}
+
+function showBtnRefStrip(){
+  if(!currentTemplate)return;
+  const tpl=currentTemplate;
+  if(!tpl.btnType||!tpl.buttons||!tpl.buttons.length)return;
+  // Remove any existing inline reference
+  document.querySelectorAll('.btn-ref-inline').forEach(el=>el.remove());
+  // Reference language label
+  const refCode=tpl.langContent&&tpl.langContent['en']?'en':((tpl.languages.find(l=>l.status==='approved')||{}).code||'en');
+  const langName=ALL_LANGS[refCode]||refCode;
+  // Build inline reference element: label + one chip per button
+  const chips=tpl.buttons.map(b=>`<span style="font-size:12px;color:#073F24;background:#fff;border:1px solid #c8e6d0;border-radius:6px;padding:3px 10px;white-space:nowrap">${b}</span>`).join('');
+  const refEl=document.createElement('div');
+  refEl.className='btn-ref-inline';
+  refEl.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:7px;background:#f0faf5;border:1.5px solid #c8e6d0;border-radius:8px;padding:8px 12px;margin-bottom:12px';
+  refEl.innerHTML=`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#119656" stroke-width="2" style="flex-shrink:0"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><span style="font-size:11px;font-weight:600;color:#073F24;white-space:nowrap">${langName}:</span>${chips}`;
+  // Inject directly above the button inputs list
+  if(tpl.btnType==='qr'){
+    const list=document.getElementById('qr-btns-list');
+    if(list)list.parentNode.insertBefore(refEl,list);
+  } else if(tpl.btnType==='cta'){
+    const list=document.getElementById('url-btns-list');
+    if(list)list.parentNode.insertBefore(refEl,list);
+  } else if(tpl.btnType==='form'){
+    const area=document.querySelector('#btn-content-form .btn-content-area');
+    if(area)area.prepend(refEl);
+  }
+}
+
+// ── AUTO-TRANSLATE (picker button — loads translation into body) ─────
+function aiTranslate(){
+  const code=selectedLang;
+  if(!code||!currentTemplate)return;
+  const btn=document.getElementById('picker-autotranslate-btn');
+  const origHTML=btn.innerHTML;
+  btn.disabled=true;
+  btn.innerHTML=`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="animation:spin .8s linear infinite"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Translating…`;
+  setTimeout(()=>{
+    const content=currentTemplate.langContent&&currentTemplate.langContent[code];
+    const enContent=currentTemplate.langContent&&currentTemplate.langContent['en'];
+    const bodyEl=document.getElementById('body');
+    const footerEl=document.getElementById('footer');
+    if(content){bodyEl.value=content.body||'';footerEl.value=content.footer||'';}
+    else if(enContent){bodyEl.value=enContent.body||'';footerEl.value=enContent.footer||'';}
+    btn.disabled=false;btn.innerHTML=origHTML;
+    updatePreview();checkValidity();updateBodyCounter();updateFooterCounter();
+  },1400);
+}
+
+// ── AI ASSIST MENU ────────────────────────────────────────
+function toggleAiAssistMenu(e){
+  e.stopPropagation();
+  const menu=document.getElementById('ai-assist-menu');
+  menu.classList.toggle('open');
+}
+function closeAiAssistMenu(){
+  const menu=document.getElementById('ai-assist-menu');
+  if(menu){menu.classList.remove('open');menu.classList.remove('custom-mode');}
+}
+document.addEventListener('click', e=>{
+  if(!e.target.closest('#ai-assist-wrap')) closeAiAssistMenu();
+});
+
+function toggleCustomPrompt(){
+  const menu=document.getElementById('ai-assist-menu');
+  menu.classList.add('custom-mode');
+  setTimeout(()=>document.getElementById('ai-custom-inp').focus(),50);
+}
+function exitCustomPrompt(){
+  const menu=document.getElementById('ai-assist-menu');
+  menu.classList.remove('custom-mode');
+}
+function updateCustomRunBtn(){
+  const val=(document.getElementById('ai-custom-inp').value||'').trim();
+  document.getElementById('ai-custom-run').disabled=!val;
+}
+
+// Split body on {{N}} tokens; apply fn only to plain-text segments; reassemble
+function rewriteBody(body, fn){
+  // split with capture group keeps the {{N}} tokens in the array
+  const parts = body.split(/(\{\{\d+\}\})/);
+  return parts.map(p => /^\{\{\d+\}\}$/.test(p) ? p : fn(p)).join('');
+}
+
+const AI_TRANSFORMS = {
+  professional: {
+    label: 'Refining tone…',
+    fn: text => text
+      .replace(/\bhi\b/gi, 'Dear')
+      .replace(/\bhey\b/gi, 'Dear')
+      .replace(/\bthanks\b/gi, 'Thank you')
+      .replace(/\bsoon\b/gi, 'at the earliest convenience')
+      .replace(/\bplease\b/gi, 'kindly')
+      .replace(/!\s/g, '. ')
+      .replace(/!$/gm, '.')
+      .replace(/[🎉🛍️📦✨💫🌟😊]/gu, '')
+      .trim()
+  },
+  utility: {
+    label: 'Adjusting tone…',
+    fn: text => text
+      .replace(/\bDear\b/gi, 'Hello')
+      .replace(/\bWe are (?:pleased|happy|glad) to inform you\b/gi, 'This is to inform you')
+      .replace(/\bfeel free to\b/gi, 'please')
+      .replace(/\bdo not hesitate to\b/gi, 'please')
+      .replace(/[🎉🛍️📦✨💫🌟😊]/gu, '')
+      .trim()
+  }
+};
+
+function runAiAssist(type){
+  const bodyEl=document.getElementById('body');
+  const currentBody=bodyEl.value;
+  if(!currentBody.trim()&&type!=='custom'){
+    closeAiAssistMenu();
+    // Give visible feedback instead of silent no-op
+    const bodyEl2=document.getElementById('body');
+    bodyEl2.placeholder='Type your message first, then use AI Assist to refine it.';
+    bodyEl2.focus();
+    return;
+  }
+
+  const btn=document.getElementById('ai-translate-btn');
+  const lbl=document.getElementById('ai-translate-label');
+  const origLbl=lbl?lbl.textContent:'AI Assist';
+
+  const labelMap={professional:'Refining tone…',utility:'Adjusting tone…',custom:'Applying prompt…'};
+  if(btn) btn.disabled=true;
+  if(lbl) lbl.textContent=labelMap[type]||'Processing…';
+  closeAiAssistMenu();
+
+  setTimeout(()=>{
+    let suggestion='';
+
+    if(type==='professional'||type==='utility'){
+      const t=AI_TRANSFORMS[type];
+      suggestion=rewriteBody(currentBody, t.fn);
+
+    } else if(type==='custom'){
+      const prompt=(document.getElementById('ai-custom-inp').value||'').trim();
+      if(prompt){
+        suggestion=rewriteBody(currentBody, text=>text.trim());
+      }
+      document.getElementById('ai-custom-inp').value='';
+      updateCustomRunBtn();
+    }
+
+    // Append suggestion below original — always give visible feedback
+    if(suggestion){
+      const note = suggestion!==currentBody
+        ? suggestion
+        : '✓ Text already meets this tone — no changes needed.';
+      bodyEl.value=currentBody+'\n\n── AI Suggestion ──\n'+note;
+    }
+    if(btn) btn.disabled=false;
+    if(lbl) lbl.textContent=origLbl;
+    updatePreview();checkValidity();updateBodyCounter();
+  },1200);
+}
+
+function closeAddLangPanel(){
+  // On this page, cancelling always goes back to the list
+  window.location.href='hsm-list.html';
+}
+
+function exitAddLanguageMode(){
+  addLangMode=false;selectedLang='';
+  if(currentTemplate)currentTemplate.languages=currentTemplate.languages.filter(l=>l.status!=='new');
+  if(currentTemplate)renderLangTable(currentTemplate,null);
+  clearViewMode();
+  clearTag();clearMedia();
+  showCatNote('none');
+  updatePreview();checkValidity();
+}
+
+// ── LANGUAGE (new template) ───────────────────────────
+function onLangSelect(val){selectedLang=val;checkValidity();}
+
+// ── CATEGORY ──────────────────────────────────────────
+function showCatNote(mode){
+  // mode: 'add' = editable helper, 'view' = locked notice, 'none' = hidden
+  const addN=document.getElementById('cat-add-note');
+  const viewN=document.getElementById('cat-view-note');
+  if(addN) addN.style.display = mode==='add'?'block':'none';
+  if(viewN) viewN.style.display = mode==='view'?'flex':'none';
+}
+
+function selectCategory(cat,locked){
+  selectedCategory=cat;
+  ['utility','marketing'].forEach(c=>{
+    const el=document.getElementById('cat-'+c);
+    el.classList.toggle('selected',c===cat);
+    if(locked){el.classList.add('locked');el.onclick=null;}
+    else{el.classList.remove('locked');el.onclick=()=>selectCategory(c);}
+  });
+  checkValidity();
+}
+
+// ── VARIABLES ─────────────────────────────────────────
+function addVariable(){
+  varCount++;const n=varCount;
+  const list=document.getElementById('vars-list');
+  const row=document.createElement('div');row.className='var-row';row.id='var-row-'+n;
+  row.innerHTML=`<span class="var-tag">{{${n}}}</span><input type="text" class="var-name-inp" placeholder="Variable name" oninput="updatePreview()"><button type="button" class="var-remove" onclick="removeVariable(${n})">&times;</button>`;
+  list.appendChild(row);
+  const ta=document.getElementById('body');
+  const s=ta.selectionStart,insert=`{{${n}}}`;
+  ta.value=ta.value.substring(0,s)+insert+ta.value.substring(ta.selectionEnd);
+  ta.selectionStart=ta.selectionEnd=s+insert.length;ta.focus();
+  document.getElementById('vars-section').style.display='block';
+  updatePreview();checkValidity();
+}
+function removeVariable(n){
+  const el=document.getElementById('var-row-'+n);if(el)el.remove();
+  if(!document.querySelectorAll('.var-row').length)document.getElementById('vars-section').style.display='none';
+  updatePreview();
+}
+
+// ── BUTTON TYPES ──────────────────────────────────────
+function selectBtnType(type,el){
+  selectedBtnType=type;
+  ['cta','qr','form'].forEach(t=>{document.getElementById('btn-'+t).classList.toggle('selected',t===type);document.getElementById('btn-content-'+t).style.display=t===type?'block':'none';});
+  updatePreview();
+}
+function clearBtnType(){
+  selectedBtnType='';urlBtnCount=0;phoneAdded=false;qrBtnCount=0;
+  ['cta','qr','form'].forEach(t=>{document.getElementById('btn-'+t).classList.remove('selected');document.getElementById('btn-content-'+t).style.display='none';});
+  document.getElementById('url-btns-list').innerHTML='';
+  document.getElementById('qr-btns-list').innerHTML='';
+  document.getElementById('phone-btn-area').innerHTML=`<button type="button" class="green-pill-btn" onclick="addPhoneBtn()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Phone Button</button>`;
+  updatePreview();
+}
+function addURLBtn(){
+  if(urlBtnCount>=2)return;urlBtnCount++;const n=urlBtnCount;
+  const list=document.getElementById('url-btns-list');const row=document.createElement('div');row.className='url-btn-row';row.id='url-btn-'+n;
+  row.innerHTML=`<button type="button" class="remove-btn-abs" onclick="removeURLBtn(${n})">&times;</button><div class="url-type-row"><span class="url-type-label">URL Type</span><label class="radio-opt"><input type="radio" name="url-type-${n}" value="static" checked> Static</label><label class="radio-opt"><input type="radio" name="url-type-${n}" value="dynamic"> Dynamic</label></div><div class="url-btn-fields"><div><div class="field-mini-label">Button Title</div><input type="text" class="inp" style="height:40px;font-size:13px" placeholder="Visit Website" oninput="updatePreview()"></div><div><div class="field-mini-label">Button Value (URL)</div><input type="text" class="inp" style="height:40px;font-size:13px" placeholder="https://example.com" oninput="updatePreview()"></div></div>`;
+  list.appendChild(row);
+  if(urlBtnCount>=2)document.getElementById('add-url-btn-trigger').style.display='none';
+  updatePreview();
+}
+function removeURLBtn(n){const el=document.getElementById('url-btn-'+n);if(el)el.remove();urlBtnCount--;document.getElementById('add-url-btn-trigger').style.display='';updatePreview();}
+function addPhoneBtn(){
+  if(phoneAdded)return;phoneAdded=true;
+  document.getElementById('phone-btn-area').innerHTML=`<div class="url-btn-row" style="padding-right:40px"><button type="button" class="remove-btn-abs" onclick="removePhoneBtn()">&times;</button><div class="url-btn-fields"><div><div class="field-mini-label">Button Title</div><input type="text" class="inp" style="height:40px;font-size:13px" placeholder="Call Us" oninput="updatePreview()"></div><div><div class="field-mini-label">Phone Number</div><input type="tel" class="inp" style="height:40px;font-size:13px" placeholder="+91 98765 43210"></div></div></div>`;
+  updatePreview();
+}
+function removePhoneBtn(){phoneAdded=false;document.getElementById('phone-btn-area').innerHTML=`<button type="button" class="green-pill-btn" onclick="addPhoneBtn()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Phone Button</button>`;updatePreview();}
+function addQRBtn(){
+  if(qrBtnCount>=10)return;qrBtnCount++;const n=qrBtnCount;
+  const list=document.getElementById('qr-btns-list');const row=document.createElement('div');row.className='qr-btn-row';row.id='qr-btn-'+n;
+  row.innerHTML=`<div style="flex:1;display:flex;flex-direction:column;gap:2px;"><input type="text" class="var-name-inp" maxlength="20" placeholder="e.g., Yes, No, More Info" oninput="updateQRCounter(this);updatePreview()"><span class="qr-char-counter">0 / 20</span></div><button type="button" class="var-remove" onclick="removeQRBtn(${n})">&times;</button>`;
+  list.appendChild(row);updatePreview();
+}
+function updateQRCounter(inp){
+  const len=inp.value.length;
+  const counter=inp.parentElement.querySelector('.qr-char-counter');
+  if(!counter)return;
+  counter.textContent=`${len} / 20`;
+  counter.style.color=len>=20?'#dc2626':len>=16?'#d97706':'#9ca3af';
+  counter.style.fontWeight=len>=16?'600':'400';
+}
+function removeQRBtn(n){const el=document.getElementById('qr-btn-'+n);if(el)el.remove();qrBtnCount--;updatePreview();}
+
+// ── MEDIA ─────────────────────────────────────────────
+const MEDIA_HINTS={image:'JPG or PNG (max 5MB)',document:'PDF (max 16MB)',video:'MP4 (max 16MB)'};
+const MEDIA_ICONS={
+  image:'<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+  document:'<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+  video:'<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>'
+};
+const MEDIA_SIZE_LIMITS={image:'Max file size: 5 MB',document:'Max file size: 16 MB',video:'Max file size: 16 MB'};
+function selectMedia(type,el){['image','document','video'].forEach(m=>document.getElementById('media-'+m).classList.toggle('selected',m===type));document.getElementById('media-method-area').style.display='block';document.getElementById('upload-icon').innerHTML=MEDIA_ICONS[type];document.getElementById('upload-hint').textContent=MEDIA_HINTS[type];const urlSizeHint=document.getElementById('url-size-hint');if(urlSizeHint)urlSizeHint.textContent=MEDIA_SIZE_LIMITS[type]||'';selectMethod('url',document.getElementById('method-url'));}
+function clearMedia(){['image','document','video'].forEach(m=>document.getElementById('media-'+m).classList.remove('selected'));document.getElementById('media-method-area').style.display='none';}
+function selectMethod(method,el){['url','upload'].forEach(m=>{document.getElementById('method-'+m).classList.toggle('selected',m===method);document.getElementById('method-'+m+'-content').style.display=m===method?'block':'none';});}
+
+// ── TAGS ─────────────────────────────────────────────
+function selectTag(val){const el=document.getElementById('tag-select');if(el&&val!==undefined)el.value=val;}
+function clearTag(){const el=document.getElementById('tag-select');if(el)el.value='';}
+function lockTag(val){
+  const el=document.getElementById('tag-select');
+  if(!el)return;
+  el.value=val||'';
+  el.readOnly=true;
+  el.style.background='#f9fafb';el.style.color='#6b7280';el.style.cursor='default';el.style.borderColor='#e5e7eb';el.style.pointerEvents='none';
+  const note=document.getElementById('tag-locked-note');
+  const hint=document.getElementById('tag-free-hint');
+  if(note)note.style.display='flex';
+  if(hint)hint.style.display='none';
+}
+function unlockTag(){
+  const el=document.getElementById('tag-select');
+  if(!el)return;
+  el.readOnly=false;el.style.background='';el.style.color='';el.style.cursor='';el.style.borderColor='';el.style.pointerEvents='';
+  const note=document.getElementById('tag-locked-note');
+  const hint=document.getElementById('tag-free-hint');
+  if(note)note.style.display='none';
+  if(hint)hint.style.display='block';
+}
+
+// ── LIVE PREVIEW ──────────────────────────────────────
+function updatePreview(){
+  const body=document.getElementById('body').value;
+  const footer=document.getElementById('footer').value;
+  const msgEl=document.getElementById('wa-body'),footEl=document.getElementById('wa-footer-text'),plEl=document.getElementById('wa-placeholder'),btnEl=document.getElementById('wa-btn-list');
+  if(body.trim()){msgEl.textContent=body;msgEl.style.display='block';plEl.style.display='none';}else{msgEl.style.display='none';plEl.style.display='block';}
+  footEl.textContent=footer;footEl.style.display=footer.trim()?'block':'none';
+  const btns=[];
+  if(selectedBtnType==='cta'){document.querySelectorAll('#url-btns-list .url-btn-row').forEach(r=>{const t=r.querySelectorAll('input[type=text]')[0];btns.push(t&&t.value?t.value:'URL Button');});if(phoneAdded){const t=document.querySelector('#phone-btn-area input[type=text]');btns.push(t&&t.value?t.value:'Call Us');}}
+  else if(selectedBtnType==='qr'){document.querySelectorAll('#qr-btns-list .qr-btn-row input').forEach(i=>btns.push(i.value||'Button'));}
+  else if(selectedBtnType==='form'){const t=document.getElementById('form-btn-title');btns.push(t&&t.value?t.value:'Form Button');}
+  if(btns.length){btnEl.innerHTML=btns.map(b=>`<div class="wa-btn-item">${b}</div>`).join('');btnEl.style.display='block';}else{btnEl.style.display='none';}
+}
+
+// ── SUBMIT ────────────────────────────────────────────
+function handleSubmit(){
+  const id=document.getElementById('element-name').value.trim();
+  const lang=selectedLang||document.getElementById('language').value;
+  const langName=ALL_LANGS[lang]||lang;
+  const btn=document.getElementById('submit-btn');
+  const errBanner=document.getElementById('submit-error-banner');
+  const errText=document.getElementById('submit-error-text');
+
+  // Hide any previous error
+  errBanner.classList.remove('show');
+
+  // Loading state
+  btn.disabled=true;
+  btn.innerHTML=`<svg class="spin-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation:spin 0.8s linear infinite;margin-right:6px"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>Submitting…`;
+  const submitLabel=document.getElementById('submit-btn-label');if(submitLabel)submitLabel.textContent='';
+
+  setTimeout(()=>{
+    // Simulate server check: if name is taken and this is a brand new template, show error
+    if(!isExistingTemplate && TAKEN_IDS.includes(id)){
+      btn.disabled=false;
+      btn.innerHTML=`<span id="submit-btn-label">${currentTemplate&&selectedLang&&currentTemplate.languages.find(l=>l.code===selectedLang&&l.status==='rejected')?'Reapply for Approval':'Submit for Approval'}</span>`;
+      checkValidity();
+      errText.textContent='A template with this ID already exists. Please choose a different Template ID.';
+      errBanner.classList.add('show');
+      errBanner.scrollIntoView({behavior:'smooth',block:'nearest'});
+      return;
+    }
+    // Success
+    btn.innerHTML=`<span id="submit-btn-label">Submit for Approval</span>`;
+    document.getElementById('modal-id').textContent=id;
+    document.getElementById('modal-meta').textContent=langName+' · '+(selectedCategory.charAt(0).toUpperCase()+selectedCategory.slice(1));
+    document.getElementById('modal-heading').textContent='Language added successfully';
+    document.getElementById('modal-body').textContent='The new language translation has been submitted to Meta/WhatsApp for review. You\'ll be notified when it\'s approved — usually within 24–48 hours.';
+    const secBtn=document.getElementById('modal-secondary-btn');
+    if(secBtn){secBtn.textContent='Add another language';secBtn.onclick=()=>{closeModal();window.location.href='hsm-list.html';};}
+    document.getElementById('success-modal').style.display='flex';
+  },1800);
+}
+function closeModal(){document.getElementById('success-modal').style.display='none';}
+
+// ── URL PARAM INIT ────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function(){
+  const params = new URLSearchParams(window.location.search);
+  const templateId = params.get('template');
+
+  if(!templateId || !TEMPLATES[templateId]){
+    // No valid template — redirect back to list
+    window.location.href = 'hsm-list.html';
+    return;
+  }
+
+  const action = params.get('action');
+  const isViewMode = (action === 'view');
+
+  // Load template (locks element name, category, shows lang chips)
+  loadExistingTemplate(templateId);
+
+  // Replace element name input with a styled read-only display
+  const nameInput = document.getElementById('element-name');
+  if(nameInput){
+    const display = document.createElement('div');
+    display.style.cssText = 'font-size:15px;font-weight:700;color:#374151;font-family:monospace;background:#f9fafb;border:1.5px solid #e5e7eb;border-radius:8px;padding:10px 12px;letter-spacing:-.3px';
+    display.textContent = templateId;
+    const hidden = document.createElement('input');
+    hidden.type = 'hidden'; hidden.id = 'element-name'; hidden.value = templateId;
+    nameInput.replaceWith(display);
+    display.after(hidden);
+  }
+
+  // Hide feedback divs, hint, existing-dd
+  ['element-name-checking','element-name-error','element-name-ok','existing-dd'].forEach(id=>{
+    const el = document.getElementById(id); if(el) el.style.display = 'none';
+  });
+  document.querySelectorAll('.field-hint').forEach(el=>{
+    if(el.textContent.includes('lowercase')) el.style.display='none';
+  });
+
+  const h1 = document.getElementById('page-heading');
+
+  if(isViewMode){
+    // ── VIEW MODE: heading = just the element name ─────
+    if(h1) h1.innerHTML = `<span style="font-family:monospace">${templateId}</span> <button class="info-icon-btn" title="Viewing this HSM template">i</button>`;
+    document.getElementById('page-subtitle').textContent = 'View the content and language versions for this template.';
+    // View mode: hide add-language button and keep Card 2 hidden until a row is clicked
+    setTimeout(()=>{
+      const addBtn=document.getElementById('lang-add-btn');
+      if(addBtn) addBtn.style.display='none';
+    },50);
+    const submitRow = document.querySelector('.form-submit-row');
+    if(submitRow) submitRow.style.display = 'none';
+    const errBanner = document.getElementById('submit-error-banner');
+    if(errBanner) errBanner.style.display = 'none';
+  } else {
+    // ── ADD LANGUAGE MODE ──────────────────────────────
+    addLangMode = true;
+    if(h1) h1.innerHTML = `Add Language — <span style="color:#119656;font-family:monospace;font-size:22px">${templateId}</span> <button class="info-icon-btn" title="Adding a new language translation to this existing template">i</button>`;
+    // Open the add-language row immediately
+    openAddLangRow();
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — Notifications (redesign prototype)</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#119656; --green-d:#0d7a46; --amber:#d97706; --red:#dc2626; --blue:#2563eb;
+    --ink:#1f2937; --muted:#6b7280; --line:#e8eaed; --bg:#f4f6f5; --card:#ffffff;
+    --tint:#eef7f2;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0}
+  .app{max-width:960px;margin:0 auto;padding:26px 22px 70px}
+
+  /* header */
+  .pagehead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+  .pagehead h1{font-size:26px;font-weight:800;margin:0}
+  .pagehead .hint{font-size:12.5px;color:var(--muted)}
+
+  /* tabs */
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:16px 0 18px}
+  .tab{border:none;background:none;font-family:inherit;font-size:14.5px;font-weight:600;color:var(--muted);
+    padding:10px 14px;cursor:pointer;border-bottom:2.5px solid transparent;display:flex;align-items:center;gap:8px}
+  .tab.active{color:var(--green);border-bottom-color:var(--green)}
+  .tab .count{background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:999px;
+    min-width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+  .tab.active .count{background:var(--green)}
+
+  /* health strip */
+  .health{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+  .banner{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;border:1px solid}
+  .banner.crit{background:#fef2f2;border-color:#f6c6c6}
+  .banner.warn{background:#fffaf0;border-color:#f4d9a8}
+  .banner .bi{width:34px;height:34px;border-radius:50%;flex:0 0 34px;display:flex;align-items:center;
+    justify-content:center;font-weight:800;color:#fff;font-size:18px}
+  .banner.crit .bi{background:var(--red)} .banner.warn .bi{background:var(--amber)}
+  .banner .bt{flex:1;font-size:14px}
+  .banner .bt b{display:block;font-size:14.5px;margin-bottom:1px}
+  .banner .bt span{color:var(--muted)}
+  .banner .bbtn{font-family:inherit;font-weight:600;font-size:13.5px;color:#fff;border:none;border-radius:8px;
+    padding:9px 16px;cursor:pointer}
+  .banner.crit .bbtn{background:var(--red)} .banner.warn .bbtn{background:var(--amber)}
+  .health-label{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+
+  /* controls */
+  .controls{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .search{flex:1;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-family:inherit;font-size:13.5px;background:#fff}
+  .seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+  .seg button{border:none;background:none;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--muted);
+    padding:8px 12px;cursor:pointer}
+  .seg button.on{background:var(--tint);color:var(--green)}
+
+  /* group */
+  .group{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+  .group-head{display:flex;align-items:center;gap:11px;padding:13px 16px;cursor:pointer;user-select:none}
+  .group-head:hover{background:#fafbfb}
+  .g-icon{width:30px;height:30px;border-radius:8px;background:var(--tint);color:var(--green);display:flex;
+    align-items:center;justify-content:center;font-size:15px;flex:0 0 30px}
+  .g-name{font-weight:700;font-size:15.5px}
+  .g-count{font-size:12px;font-weight:700;color:var(--muted);background:#f0f1f2;border-radius:999px;padding:2px 9px}
+  .g-worst{width:9px;height:9px;border-radius:50%;margin-left:2px}
+  .g-worst.crit{background:var(--red)} .g-worst.att{background:var(--amber)} .g-worst.info{background:var(--blue)}
+  .chev{margin-left:auto;color:var(--muted);font-size:13px;transition:transform .15s}
+  .group.collapsed .chev{transform:rotate(-90deg)}
+  .group.collapsed .g-items{display:none}
+  .g-items{border-top:1px solid var(--line)}
+
+  /* item */
+  .item{display:flex;gap:13px;padding:14px 16px;border-bottom:1px solid var(--line);align-items:flex-start}
+  .item:last-child{border-bottom:none}
+  .item.resolving{opacity:.4;transition:opacity .35s}
+  .sev-bar{width:4px;align-self:stretch;border-radius:3px;flex:0 0 4px;margin-top:2px}
+  .sev-bar.crit{background:var(--red)} .sev-bar.att{background:var(--amber)} .sev-bar.info{background:var(--blue)}
+  .im{flex:1;min-width:0}
+  .i-title{font-weight:600;font-size:14.5px;margin-bottom:2px}
+  .i-sub{font-size:13px;color:var(--muted);margin-bottom:8px;line-height:1.45}
+  .i-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .chip{font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px}
+  .chip.you{background:var(--tint);color:var(--green-d)}
+  .chip.ext{background:#eef1f4;color:#475569}
+  .chip.glific{background:#f3f0fb;color:#6d28d9}
+  .i-time{font-size:11.5px;color:#9aa0a6}
+  .details{font-size:11.5px;color:var(--blue);cursor:pointer;text-decoration:none}
+  .details:hover{text-decoration:underline}
+  .i-act{display:flex;flex-direction:column;gap:7px;align-items:flex-end;flex:0 0 auto}
+  .abtn{font-family:inherit;font-weight:600;font-size:12.5px;color:#fff;background:var(--green);border:none;
+    border-radius:8px;padding:8px 13px;cursor:pointer;white-space:nowrap}
+  .abtn.ghost{background:#fff;color:var(--muted);border:1px solid var(--line)}
+  .resolve{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;font-family:inherit;
+    font-size:12px;padding:6px 10px;cursor:pointer}
+  .resolve:hover{border-color:var(--green);color:var(--green)}
+
+  /* activity (info) */
+  .act-row{display:flex;align-items:center;gap:11px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
+  .act-row:last-child{border-bottom:none}
+  .act-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex:0 0 7px}
+  .act-row .at{flex:1;color:var(--ink)} .act-row .att-time{font-size:11.5px;color:#9aa0a6}
+  .plain-card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+
+  .empty{padding:34px;text-align:center;color:var(--muted);font-size:14px}
+  .view{display:none} .view.on{display:block}
+  .foot{margin-top:26px;font-size:12px;color:#9aa0a6;line-height:1.6}
+  .foot b{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="pagehead">
+    <h1>Notifications</h1>
+    <span class="hint">Prototype · redesigned structure</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-view="action">Needs action <span class="count" id="cnt">5</span></button>
+    <button class="tab" data-view="resolved">Resolved</button>
+    <button class="tab" data-view="activity">Activity</button>
+  </div>
+
+  <!-- ============ NEEDS ACTION ============ -->
+  <div class="view on" id="view-action">
+
+    <!-- health strip: org-level, persistent -->
+    <div class="health-label">System status</div>
+    <div class="health">
+      <div class="banner warn">
+        <div class="bi">!</div>
+        <div class="bt"><b>Your balance is running low</b><span>Outbound messages will stop when it runs out (about 2 days left).</span></div>
+        <button class="bbtn">Top up</button>
+      </div>
+      <div class="banner crit">
+        <div class="bi">!</div>
+        <div class="bt"><b>Sending is paused — WhatsApp rate limit reached</b><span>It resumes automatically tomorrow. Nothing you need to do.</span></div>
+        <button class="bbtn" style="background:#fff;color:var(--red);border:1px solid #f6c6c6">See status</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input class="search" placeholder="Search notifications…">
+      <div class="seg">
+        <button class="on">All</button>
+        <button>Critical</button>
+        <button>Attention</button>
+      </div>
+    </div>
+
+    <!-- Templates -->
+    <div class="group">
+      <div class="group-head" onclick="tog(this)">
+        <span class="g-icon">▤</span><span class="g-name">Templates</span>
+        <span class="g-count">2</span><span class="g-worst att"></span><span class="chev">▾</span>
+      </div>
+      <div class="g-items">
+        <div class="item">
+          <div class="sev-bar att"></div>
+          <div class="im">
+            <div class="i-title">Meta didn't approve “welcome_msg” (English)</div>
+            <div class="i-sub">This language can't be sent until you fix and resubmit it. Reason: the message used a shortened link.</div>
+            <div class="i-meta"><span class="chip ext">Meta</span><span class="i-time">2 hours ago</span><a class="details">Show details</a></div>
+          </div>
+          <div class="i-act"><button class="abtn">Edit &amp; recreate</button><button class="resolve" onclick="res(this)">Mark done</button></div>
+        </div>
+        <div class="item">
+          <div class="sev-bar att"></div>
+          <div class="im">
+            <div class="i-title">You're near your template limit</div>
+            <div class="i-sub">242 of 250 approved templates used. Delete unused ones or request an increase before adding more.</div>
+            <div class="i-meta"><span class="chip you">You</span><span class="i-time">Today</span></div>
+          </div>
+          <div class="i-act"><button class="abtn ghost">Manage templates</button><button class="resolve" onclick="res(this)">Mark done</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flows -->
+    <div class="group">
+      <div class="group-head" onclick="tog(this)">
+        <span class="g-icon">◧</span><span class="g-name">Flows</span>
+        <span class="g-count">1</span><span class="g-worst att"></span><span class="chev">▾</span>
+      </div>
+      <div class="g-items">
+        <div class="item">
+          <div class="sev-bar att"></div>
+          <div class="im">
+            <div class="i-title">A step in “Onboarding” failed for 12 contacts</div>
+            <div class="i-sub">Those contacts are stuck and won't get the next message until the step is fixed.</div>
+            <div class="i-meta"><span class="chip you">You</span><span class="i-time">4 hours ago</span><a class="details">Show details</a></div>
+          </div>
+          <div class="i-act"><button class="abtn">Open at failing step</button><button class="resolve" onclick="res(this)">Mark done</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Broadcasts -->
+    <div class="group">
+      <div class="group-head" onclick="tog(this)">
+        <span class="g-icon">◈</span><span class="g-name">Broadcasts</span>
+        <span class="g-count">1</span><span class="g-worst att"></span><span class="chev">▾</span>
+      </div>
+      <div class="g-items">
+        <div class="item">
+          <div class="sev-bar att"></div>
+          <div class="im">
+            <div class="i-title">18 of 500 messages didn't deliver</div>
+            <div class="i-sub">Those contacts didn't receive the broadcast — some numbers may be invalid or opted out.</div>
+            <div class="i-meta"><span class="chip you">You</span><span class="chip ext">WhatsApp</span><span class="i-time">Yesterday</span><a class="details">Show details</a></div>
+          </div>
+          <div class="i-act"><button class="abtn">Retry failed (18)</button><button class="resolve" onclick="res(this)">Mark done</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Integrations -->
+    <div class="group">
+      <div class="group-head" onclick="tog(this)">
+        <span class="g-icon">⧉</span><span class="g-name">Integrations</span>
+        <span class="g-count">1</span><span class="g-worst info"></span><span class="chev">▾</span>
+      </div>
+      <div class="g-items">
+        <div class="item">
+          <div class="sev-bar info"></div>
+          <div class="im">
+            <div class="i-title">A Google Sheet couldn't sync</div>
+            <div class="i-sub">“nudge_list” didn't sync — the sheet is missing a Key column. Flows using it won't send until it's fixed.</div>
+            <div class="i-meta"><span class="chip you">You</span><span class="i-time">6 am today</span><a class="details">Show details</a></div>
+          </div>
+          <div class="i-act"><button class="abtn ghost">How to fix</button><button class="resolve" onclick="res(this)">Mark done</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ RESOLVED ============ -->
+  <div class="view" id="view-resolved">
+    <div class="plain-card" id="resolved-list">
+      <div class="act-row"><span class="act-dot" style="background:var(--green)"></span><span class="at">“hindi_welcome” template was approved by Meta</span><span class="att-time">1 hour ago</span></div>
+      <div class="act-row"><span class="act-dot" style="background:var(--green)"></span><span class="at">Google Sheet “teacher_list” sync recovered on its own</span><span class="att-time">Today, 6:10 am</span></div>
+      <div class="act-row"><span class="act-dot" style="background:var(--green)"></span><span class="at">WhatsApp connection reconnected</span><span class="att-time">Yesterday</span></div>
+    </div>
+  </div>
+
+  <!-- ============ ACTIVITY (info, non-errors) ============ -->
+  <div class="view" id="view-activity">
+    <div class="plain-card">
+      <div class="act-row"><span class="act-dot"></span><span class="at">“welcome_msg” (Hindi) was submitted to Meta — usually 24–48 hrs to review</span><span class="att-time">2 hours ago</span></div>
+      <div class="act-row"><span class="act-dot"></span><span class="at">Meta moved “reminder_msg” from Utility to Marketing (affects per-message cost)</span><span class="att-time">Today</span></div>
+      <div class="act-row"><span class="act-dot"></span><span class="at">Daily Google Sheet sync completed — 14,203 rows</span><span class="att-time">Today, 6:00 am</span></div>
+      <div class="act-row"><span class="act-dot"></span><span class="at">Weekly usage report is ready to download</span><span class="att-time">Monday</span></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>What changed vs today:</b> a persistent <b>System status</b> strip pulls org-level states (balance, rate-limit) out of the list so they're never buried · items are split into <b>Needs action / Resolved / Activity</b> · <b>Information</b> (non-errors) moved to a quiet Activity feed · items are <b>grouped by object</b> with an <b>owner tag</b> (You / Meta / WhatsApp) and a <b>plain title + fix button</b> instead of a raw message and an arrow · each has a <b>resolution state</b>.
+  </div>
+</div>
+
+<script>
+  function show(v){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.view===v));
+    document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on', el.id==='view-'+v));
+  }
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>show(t.dataset.view)));
+  function tog(h){ h.parentElement.classList.toggle('collapsed'); }
+  function res(btn){
+    const item = btn.closest('.item');
+    item.classList.add('resolving');
+    const cnt = document.getElementById('cnt');
+    setTimeout(()=>{
+      const grp = item.closest('.group');
+      item.remove();
+      // update group count / remove empty group
+      const items = grp.querySelectorAll('.item');
+      if(items.length===0){ grp.remove(); }
+      else { grp.querySelector('.g-count').textContent = items.length; }
+      // update tab count
+      let n = document.querySelectorAll('#view-action .item').length;
+      cnt.textContent = n; if(n===0){ cnt.style.display='none';
+        document.getElementById('view-action').insertAdjacentHTML('beforeend','<div class="plain-card empty">All clear — nothing needs your action.</div>'); }
+    },320);
+  }
+  // segmented filter (visual only in prototype)
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+    b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  }));
+</script>
+</body>
+</html>

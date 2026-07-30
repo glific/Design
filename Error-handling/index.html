@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — Error &amp; Communication Framework · Index</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#119656;--amber:#d97706;--red:#dc2626;--blue:#2563eb;--purple:#7c3aed;
+    --ink:#1f2937;--muted:#6b7280;--faint:#9aa0a6;--line:#e5e7eb;--bg:#f4f7f3;--card:#fff;--tint:#eef7f2;}
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
+  .wrap{max-width:1000px;margin:0 auto;padding:38px 24px 80px}
+  header.mast{border-bottom:3px solid var(--green);padding-bottom:20px;margin-bottom:8px}
+  h1{font-size:30px;font-weight:800;margin:0 0 6px;color:var(--green)}
+  .sub{color:var(--muted);font-size:15px;margin:0}
+  .flow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:20px 0 6px;
+    font-size:13.5px;color:var(--muted)}
+  .flow b{color:var(--ink)}
+  .flow .step{display:inline-block;background:var(--tint);color:var(--green);font-weight:600;border-radius:999px;padding:2px 11px;margin:2px 3px}
+  .flow .arr{color:var(--faint);margin:0 2px}
+
+  h2{font-size:19px;font-weight:700;border-left:4px solid var(--green);padding-left:12px;margin:34px 0 12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  a.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:13px;
+    padding:16px 18px;text-decoration:none;color:inherit;transition:box-shadow .12s,border-color .12s}
+  a.card:hover{border-color:#bcd8c8;box-shadow:0 5px 18px rgba(0,0,0,.06)}
+  .card .top{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+  .card h3{margin:0;font-size:15.5px;font-weight:700;flex:1}
+  .badge{font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:6px;padding:2px 8px}
+  .b-doc{background:#eef2ff;color:#4338ca}.b-ref{background:#eef7f2;color:var(--green)}
+  .b-proto{background:#fef3e6;color:#b45f06}.b-tool{background:#e9f7ef;color:#0f766e}.b-deck{background:#fdeaea;color:var(--red)}
+  .card p{margin:0;font-size:13px;color:var(--muted)}
+  .card .ft{margin-top:9px;font-size:11.5px;color:var(--faint);display:flex;gap:8px;align-items:center}
+  .chip{font-size:10px;font-weight:600;border-radius:999px;padding:1px 8px}
+  .cur{background:#e9f7ef;color:var(--green)}.sup{background:#f1f2f4;color:#94a3b8}.fold{background:#fef3e6;color:#b45f06}
+  .open{margin-left:auto;color:var(--green);font-weight:700;font-size:12px}
+
+  .note{font-size:12.5px;color:var(--muted);margin:8px 0 0;padding-left:2px}
+  footer{margin-top:36px;font-size:12px;color:var(--faint);border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <h1>Glific — Error &amp; Communication Framework</h1>
+  <p class="sub">One place for everything produced so far: the framework, references, prototypes, tools and the deck. Open any card.</p>
+</header>
+
+<div class="flow">
+  <b>Suggested reading order:</b>
+  <span class="step">1 · Framework doc</span><span class="arr">→</span>
+  <span class="step">2 · Coverage &amp; references</span><span class="arr">→</span>
+  <span class="step">3 · Prototypes</span><span class="arr">→</span>
+  <span class="step">4 · Worksheet</span><span class="arr">→</span>
+  <span class="step">5 · Deck</span>
+</div>
+
+<!-- FRAMEWORK & STRATEGY -->
+<h2>Framework &amp; strategy</h2>
+<div class="grid">
+  <a class="card" href="glific-communication-framework.md">
+    <div class="top"><h3>System Communication Framework</h3><span class="badge b-doc">Doc</span></div>
+    <p>The canonical framework: message classes, the funnel, five treatments, severity ladder, ownership, copy skeleton, end-to-end flow, copy review, and the adoption model.</p>
+    <div class="ft"><span class="chip cur">Current · start here</span><span class="open">Open →</span></div>
+  </a>
+  <a class="card" href="deep-dive-crosscutting-and-hsm.md">
+    <div class="top"><h3>Deep dive — Cross-cutting &amp; HSM</h3><span class="badge b-doc">Doc</span></div>
+    <p>The cross-cutting layer (three primitives, the error-message mapper, affordance defaults) and the HSM feature worked through in depth.</p>
+    <div class="ft"><span class="chip cur">Current</span><span class="open">Open →</span></div>
+  </a>
+  <a class="card" href="cross-cutting-review.md">
+    <div class="top"><h3>Cross-cutting review (traceable)</h3><span class="badge b-doc">Doc</span></div>
+    <p>Every cross-cutting error → handled today / needs to change, mapped to its #5341 section <b>and code file</b> for full traceability.</p>
+    <div class="ft"><span class="chip cur">Current</span><span class="open">Open →</span></div>
+  </a>
+  <a class="card" href="error-framework-rollout.md">
+    <div class="top"><h3>Rollout / adoption plan</h3><span class="badge b-doc">Doc</span></div>
+    <p>Gates-not-campaign, roles, ratchet, tracker. Now largely folded into the framework doc's adoption section.</p>
+    <div class="ft"><span class="chip sup">Superseded → framework doc</span><span class="open">Open →</span></div>
+  </a>
+  <a class="card" href="process-and-decision-log.md">
+    <div class="top"><h3>Process &amp; decision log</h3><span class="badge b-doc">Doc</span></div>
+    <p>How the work was approached and why the main calls were made — the narrative plus the decision log (D-01…D-12) in the repo's D-NN format, ready to lift into <code>design-decisions.md</code>.</p>
+    <div class="ft"><span class="chip cur">Current</span><span class="open">Open →</span></div>
+  </a>
+</div>
+
+<!-- REFERENCES -->
+<h2>References</h2>
+<div class="grid">
+  <a class="card" href="error-coverage-matrix.html">
+    <div class="top"><h3>Error coverage matrix</h3><span class="badge b-ref">Reference</span></div>
+    <p>All 41 Chats / HSM / AI-Assistant errors run through the framework — tier, surface, owner, source, and whether it's rendered or reuses a treatment. Nothing unaccounted for.</p>
+    <div class="ft"><span class="chip cur">Current</span><span class="open">Open →</span></div>
+  </a>
+  <a class="card" href="glific-documented-errors.html">
+    <div class="top"><h3>Documented errors catalogue</h3><span class="badge b-ref">Reference</span></div>
+    <p>Every error the official Glific docs describe, feature-by-feature, with the docs' own screenshots and framework tags (40 errors, 11 features).</p>
+    <div class="ft"><span class="chip cur">Current</span><span class="open">Open →</span></div>
+  </a>
+  <a class="card" href="glific-ui-handling-framework.html">
+    <div class="top"><h3>UI handling framework</h3><span class="badge b-ref">Reference</span></div>
+    <p>Which surface for which error: the component catalogue (with documented screenshots), the error-type → UI matrix, and the decision path.</p>
+    <div class="ft"><span class="chip cur">Current</span><span class="open">Open →</span></div>
+  </a>
+  <a class="card" href="error-ui-component-spec.html">
+    <div class="top"><h3>Error UI component spec</h3><span class="badge b-ref">Reference</span></div>
+    <p>Every error UI element defined — inline, toast, modal, badge, in-chat, banner, notification, activity, status, email — tagged transient/persistent &amp; blocking/non-blocking, with the error types each is for and a decision order.</p>
+    <div class="ft"><span class="chip cur">Current</span><span class="open">Open →</span></div>
+  </a>
+  <a class="card" href="ui-elements.html">
+    <div class="top"><h3>UI elements for errors</h3><span class="badge b-ref">Reference</span></div>
+    <p>The UI for each error type — inline, toast, callout, modal, badge, in-chat, page state, notification, activity, status tile, email — plus <b>real product captures</b> (Knowledge Base errors) and the persistent banner tagged "to be built".</p>
+    <div class="ft"><span class="chip cur">Current</span><span class="open">Open →</span></div>
+  </a>
+  <a class="card" href="notification-patterns-reference.html">
+    <div class="top"><h3>Notification patterns (other products)</h3><span class="badge b-ref">Reference</span></div>
+    <p>How web products handle notification centres, activity feeds and urgency — the four-tier web ladder, wireframes, and links to the real UIs.</p>
+    <div class="ft"><span class="chip cur">Current · web-focused</span><span class="open">Open →</span></div>
+  </a>
+</div>
+
+<!-- PROTOTYPES -->
+<h2>Prototypes</h2>
+<div class="grid">
+  <a class="card" href="notifications-activity-explorations.html">
+    <div class="top"><h3>Notifications &amp; Activity — explorations</h3><span class="badge b-proto">Prototype</span></div>
+    <p>All notification &amp; activity explorations on one page: the redesign journey (v1 → v2 → v3), the activity-surface variations, and the in-app Notifications / Activity / Status panel — each embedded live.</p>
+    <div class="ft"><span class="chip cur">Current · start here</span><span class="open">Open →</span></div>
+  </a>
+  <a class="card" href="notification-centre-variants.html">
+    <div class="top"><h3>Notification centre — variants</h3><span class="badge b-proto">Prototype</span></div>
+    <p>Three structural options for the centre: bucketed (Needs you / In progress / Resolved), separate activity panel (App/Activity toggle), and the combo with status as a sidebar tile. With pros/cons.</p>
+    <div class="ft"><span class="chip cur">Current · decide</span><span class="open">Open →</span></div>
+  </a>
+  <a class="card" href="feature-explorations.html">
+    <div class="top"><h3>Feature UI explorations</h3><span class="badge b-proto">Prototype</span></div>
+    <p>Feature-specific prototypes: the sidebar system-status display variants (card+list, icon strip, dot summary, tile grid, icon-only), the App/Activity toggle iterations, and the persistent critical banner.</p>
+    <div class="ft"><span class="chip cur">Current</span><span class="open">Open →</span></div>
+  </a>
+  <a class="card" href="error-ui-implementation.html">
+    <div class="top"><h3>Error-handling UI implementation</h3><span class="badge b-proto">Prototype</span></div>
+    <p>Each Chats / HSM / AI-Assistant error rendered in its chosen surface — including the interactive blocked composer (chevron → +).</p>
+    <div class="ft"><span class="chip cur">Current</span><span class="open">Open →</span></div>
+  </a>
+  <a class="card" href="chat-composer-blocked.html">
+    <div class="top"><h3>Blocked chat composer</h3><span class="badge b-proto">Prototype</span></div>
+    <p>Standalone: composer blocked when a send isn't allowed, chevron → + with a template / interactive popover.</p>
+    <div class="ft"><span class="chip fold">Folded into UI implementation</span><span class="open">Open →</span></div>
+  </a>
+</div>
+<p class="note">All notification &amp; activity drafts (v1, v2, v3, activity variations, in-app panel) are embedded together in the <a href="notifications-activity-explorations.html">explorations page</a>.</p>
+
+<!-- TOOLS & DECK -->
+<h2>Working tool &amp; presentation</h2>
+<div class="grid">
+  <a class="card" href="error_framework_worksheet.xlsx">
+    <div class="top"><h3>Classification worksheet</h3><span class="badge b-tool">Tool</span></div>
+    <p>The live worksheet: audit gates + message class + funnel per error, with auto-suggested treatment. Fill it row-by-row as the migration backlog.</p>
+    <div class="ft"><span class="chip cur">Current</span><span class="open">Download →</span></div>
+  </a>
+  <a class="card" href="glific-error-framework.pptx">
+    <div class="top"><h3>Summary presentation</h3><span class="badge b-deck">Deck</span></div>
+    <p>The full story (27 slides): framework → message classes → treatments → audit → UI layer → #5341 grounding → cross-cutting review → HSM → notifications redesign → activity/status → adoption → surface-picker. Merged from the Keynote — open in Keynote to re-save as .key.</p>
+    <div class="ft"><span class="chip cur">Current · 27 slides</span><span class="open">Download →</span></div>
+  </a>
+</div>
+
+<footer>
+  Links are relative — keep these files in the same folder (or the same repo directory) for the links to work. Markdown docs open best in a Markdown viewer or on GitHub; HTML pages open in any browser.
+</footer>
+
+</div>
+</body>
+</html>

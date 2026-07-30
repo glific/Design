@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — Notification centre variants</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#119656;--green-l:#eaf4ee;--amber:#d97706;--red:#dc2626;--blue:#2563eb;
+    --ink:#243027;--muted:#6b7280;--faint:#9aa0a6;--line:#e9ede9;--bg:#f1f4f1;--card:#fff;--tint:#eef7f2;--head:#dfe9e0;}
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
+  .wrap{max-width:1120px;margin:0 auto;padding:32px 22px 80px}
+  header.mast{border-bottom:3px solid var(--green);padding-bottom:18px;margin-bottom:8px}
+  h1{font-size:25px;font-weight:800;margin:0 0 6px;color:var(--green)}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  h2{font-size:20px;font-weight:700;margin:34px 0 4px}
+  h2 .n{display:inline-flex;width:26px;height:26px;border-radius:7px;background:var(--green);color:#fff;align-items:center;justify-content:center;font-size:15px;margin-right:9px}
+  .lead{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  .pc{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;margin:8px 0 12px}
+  .pc b.pro{color:var(--green)}.pc b.con{color:var(--amber)}
+
+  /* app frame */
+  .frame{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;height:460px;box-shadow:0 6px 22px rgba(0,0,0,.06)}
+  .nav{width:186px;flex:0 0 186px;border-right:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column}
+  .logo{font-weight:800;color:var(--green);border:1.5px solid var(--green);border-radius:6px;padding:1px 8px;font-size:13px;margin:0 12px}
+  .statustile{margin:12px 10px;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fbfcfb}
+  .statustile .h{font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+  .stl{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink);padding:2px 0}
+  .stl .d{width:7px;height:7px;border-radius:50%}
+  .stl .d.ok{background:var(--green)}.stl .d.warn{background:var(--amber)}
+  .iconstrip{margin:12px 10px;background:#f9faf8;border:1px solid var(--line);border-radius:10px;padding:8px 9px;display:flex;align-items:center;gap:9px}
+  .iconstrip .wchip{display:inline-flex;align-items:center;gap:5px;background:#fdf3e2;color:#b45f06;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:700}
+  .iconstrip .wchip svg{width:13px;height:13px}
+  .iconstrip .si{display:inline-flex}.iconstrip .si svg{width:17px;height:17px}
+  .iconstrip .wa{color:var(--green)}.iconstrip .gg{color:var(--faint)}.iconstrip .st{color:var(--green)}.iconstrip .cv{color:var(--faint);margin-left:auto;cursor:pointer;transition:transform .15s}
+  .iconstrip .cv.open{transform:rotate(180deg)}
+  .more{display:none;margin:-4px 10px 8px;padding:8px 11px;background:#fff;border:1px solid var(--line);border-radius:9px}
+  .more.open{display:block}
+  .mrow{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;padding:4px 0}
+  .mrow .mok{color:var(--green);font-weight:600}.mrow .moff{color:var(--faint);font-weight:600}
+  .setlink{display:inline-block;margin-top:6px;font-size:11px;color:var(--green);text-decoration:none;font-weight:600}
+  .wallet{margin:6px 12px;font-size:11.5px;color:var(--muted)}.wallet b{color:var(--green);float:right}
+  .ni{display:flex;align-items:center;gap:9px;padding:8px 14px;font-size:13px;color:#3d463d}
+  .ni.on{background:var(--green-l);color:var(--green);font-weight:600;box-shadow:inset 3px 0 0 var(--green)}
+  .ni .dot{width:14px;height:14px;border-radius:4px;background:#dfe4df;flex:0 0 14px}
+  .ni .bdg{margin-left:auto;background:var(--red);color:#fff;font-size:9px;font-weight:800;border-radius:999px;padding:0 5px;height:15px;display:flex;align-items:center}
+  .seg{margin:10px 12px;display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .seg button{flex:1;border:none;background:#fff;font-family:inherit;font-size:11.5px;font-weight:600;color:var(--muted);padding:6px;cursor:default}
+  .seg button.on{background:var(--tint);color:var(--green)}
+
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .ptop{padding:14px 18px 0}
+  .ptop h3{margin:0 0 9px;font-size:18px;font-weight:800}
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+  .tab{font-size:12.5px;font-weight:600;color:var(--muted);padding:8px 11px;border-bottom:2px solid transparent}
+  .tab.on{color:var(--green);border-bottom-color:var(--green)}
+  .tab .c{background:var(--green);color:#fff;font-size:9px;font-weight:800;border-radius:999px;padding:0 5px;margin-left:5px}
+  .body{flex:1;overflow:auto;padding:6px 18px 14px}
+
+  .bucket{margin-top:12px}
+  .bh{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .bh .ct{background:#eef0ee;border-radius:999px;padding:0 7px;font-size:10px}
+  .bh.you{color:var(--red)}.bh.prog{color:var(--amber)}.bh.done{color:var(--faint)}
+  .row{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid #f2f4f2}
+  .row .sv{width:3px;border-radius:2px;flex:0 0 3px}.sv.att{background:var(--amber)}.sv.crit{background:var(--red)}
+  .row .t{font-weight:600;font-size:12.5px}.row .s{font-size:11px;color:var(--muted)}
+  .row .a{margin-left:auto;font-size:11px;font-weight:600;color:#fff;background:var(--green);border-radius:6px;padding:4px 9px;align-self:center;white-space:nowrap}
+  .fr{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid #f4f6f4;font-size:12px}
+  .fr .fd{width:7px;height:7px;border-radius:50%;margin-top:4px}.fd.ok{background:var(--green)}.fd.info{background:var(--blue)}
+  .fr .ft{flex:1}.fr .fm{color:var(--faint);font-size:10.5px}
+  .collapsed{color:var(--faint);font-size:11.5px;padding:8px 0}
+  .tab{cursor:pointer;user-select:none}
+  .vw{display:none}.vw.on{display:block}
+  .srow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f2f4f2;font-size:12.5px}
+  .srow .sn{flex:1;font-weight:600}
+  .pill{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+  .pill.ok{background:#e9f7ef;color:var(--green)}.pill.off{background:#f1f2f4;color:#94a3b8}.pill.warn{background:#fdf3e6;color:#b45f06}
+
+  .capbar{background:var(--tint);border:1px solid #cfe6da;border-radius:0 0 14px 14px;margin:-1px 0 0;padding:8px 14px;font-size:12px;color:#0d5c38}
+  iframe{width:100%;height:600px;border:none;display:block;background:#fff;border:1px solid var(--line);border-radius:14px}
+  footer{margin-top:28px;font-size:12px;color:var(--faint);border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <h1>Notification centre — three variants</h1>
+  <p class="sub">Structural options for the centre, so we can pick one. The bell counts errors/warnings only in all three; the difference is where Activity and Status live.</p>
+</header>
+
+<!-- V1 -->
+<h2><span class="n">1</span>Bucketed centre</h2>
+<p class="lead">One full page with tabs (Notifications · Activity · Status). The Notifications tab is grouped into <b>buckets</b> by ownership/action, not a flat list.</p>
+<div class="frame">
+  <div class="nav">
+    <div class="logo">Glific</div>
+    <div class="wallet">Wallet <b>$3.66</b></div>
+    <div class="ni"><span class="dot"></span>Chats</div>
+    <div class="ni"><span class="dot"></span>Flows</div>
+    <div class="ni on"><span class="dot"></span>Notifications<span class="bdg">4</span></div>
+    <div class="ni"><span class="dot"></span>Manage</div>
+  </div>
+  <div class="main">
+    <div class="ptop"><h3>Notifications</h3>
+      <div class="tabs"><span class="tab on" onclick="sw(this,'v1-needs')">Needs attention<span class="c">4</span></span><span class="tab" onclick="sw(this,'v1-act')">Activity</span><span class="tab" onclick="sw(this,'v1-stat')">Status</span></div>
+    </div>
+    <div class="body">
+      <div class="vw on" id="v1-needs">
+        <div class="bucket">
+          <div class="bh you">Needs you <span class="ct">3</span></div>
+          <div class="row"><span class="sv att"></span><div><div class="t">Meta didn't approve “welcome_msg”</div><div class="s">Templates · English</div></div><span class="a">Edit &amp; recreate</span></div>
+          <div class="row"><span class="sv att"></span><div><div class="t">Couldn't send — 24-hour window closed ×2</div><div class="s">Flow · Demo-IYF PTS</div></div><span class="a">Send a template</span></div>
+          <div class="row"><span class="sv att"></span><div><div class="t">18 of 500 didn't deliver</div><div class="s">Broadcast · March nudge</div></div><span class="a">Retry (18)</span></div>
+        </div>
+        <div class="bucket">
+          <div class="bh prog">In progress <span class="ct">1</span></div>
+          <div class="row"><span class="sv att"></span><div><div class="t">“hindi_welcome” is with Meta for review</div><div class="s">Templates · usually 24–48h · nothing to do</div></div></div>
+        </div>
+        <div class="bucket">
+          <div class="bh done">Resolved <span class="ct">2</span></div>
+          <div class="collapsed">▸ Show 2 resolved</div>
+        </div>
+      </div>
+      <div class="vw" id="v1-act">
+        <div class="fr" style="padding-top:11px"><span class="fd ok"></span><div class="ft">“welcome_msg” approved by Meta<span class="fm" style="display:block">Templates</span></div><span class="fm">2h</span></div>
+        <div class="fr"><span class="fd info"></span><div class="ft">“reminder_msg” reclassified Utility → Marketing<span class="fm" style="display:block">Templates · affects cost</span></div><span class="fm">5h</span></div>
+        <div class="fr"><span class="fd ok"></span><div class="ft">Daily sheet sync completed — 14,203 rows<span class="fm" style="display:block">Integrations</span></div><span class="fm">6am</span></div>
+        <div class="fr"><span class="fd ok"></span><div class="ft">Broadcast “Feb nudge” finished — 482 delivered</div><span class="fm">Yest</span></div>
+      </div>
+      <div class="vw" id="v1-stat">
+        <div class="srow" style="border-top:1px solid #f2f4f2"><span class="sn">WhatsApp <span style="font-weight:400;color:var(--faint)">via Gupshup</span></span><span class="pill ok">Connected</span></div>
+        <div class="srow"><span class="sn">Google Cloud</span><span class="pill ok">Connected</span></div>
+        <div class="srow"><span class="sn">OpenAI</span><span class="pill ok">Connected</span></div>
+        <div class="srow"><span class="sn">Maytapi</span><span class="pill off">Not configured</span></div>
+        <div class="srow"><span class="sn">Wallet balance</span><span class="pill warn">$3.66 · low</span></div>
+        <div class="srow"><span class="sn">Daily limit</span><span class="pill ok">Tier 2 · 10,000</span></div>
+        <div class="srow"><span class="sn">Quality rating</span><span class="pill ok">High</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="capbar"><b>Buckets</b> group "what's mine to do" vs "what's just happening" vs "done" — fast triage on one page. Status stays a tab.</div>
+<div class="pc"><span><b class="pro">Good:</b> richest single destination; instant triage.</span><span><b class="con">Cost:</b> the centre carries everything (incl. status).</span></div>
+
+<!-- V2 -->
+<h2><span class="n">2</span>Separate activity panel — the App / Activity toggle</h2>
+<p class="lead">Notifications stays errors/warnings only; <b>Activity is a separate panel</b> reached by toggling the sidebar between <b>App</b> and <b>Activity</b> — using your toggle exploration. A hard wall between "act on this" and "just so you know".</p>
+<iframe src="feature-explorations/sidebar-app-activity-toggle_4.html" loading="lazy"></iframe>
+<div class="pc" style="margin-top:12px"><span><b class="pro">Good:</b> maximum separation — the alert path never mixes with info.</span><span><b class="con">Cost:</b> a mode switch; activity is a place you toggle to.</span></div>
+
+<!-- V3 -->
+<h2><span class="n">3</span>Combo — status as a sidebar tile</h2>
+<p class="lead">Keep <b>Notifications + Activity</b> as tabs, <b>drop the Status tab</b>, and move system health to a persistent <b>tile under the logo</b> (one of your sidebar status variants). The centre does less; health is always visible.</p>
+<div class="frame">
+  <div class="nav">
+    <div class="logo">Glific</div>
+    <div class="iconstrip">
+      <span class="wchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h.5"/></svg>$3.66</span>
+      <span class="si wa" title="WhatsApp: connected"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+      <span class="si gg" title="Daily limit: Tier 2 · 10,000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19a8 8 0 1 1 16 0"/><path d="M12 13l3.5-3"/></svg></span>
+      <span class="si st" title="Quality rating: High"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 3.6l2.6 5.25 5.8.85-4.2 4.1 1 5.75L12 16.9l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/></svg></span>
+      <span class="si cv" id="v3cv" onclick="tog3()" title="Expand for all connections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+    </div>
+    <div class="more" id="v3more">
+      <div class="mrow"><span>Google Cloud</span><span class="mok">Connected</span></div>
+      <div class="mrow"><span>OpenAI</span><span class="mok">Connected</span></div>
+      <div class="mrow"><span>Maytapi</span><span class="moff">Not configured</span></div>
+      <a class="setlink" href="#">Go to settings ↗</a>
+    </div>
+    <div class="ni"><span class="dot"></span>Chats</div>
+    <div class="ni"><span class="dot"></span>Flows</div>
+    <div class="ni on"><span class="dot"></span>Notifications<span class="bdg">4</span></div>
+    <div class="ni"><span class="dot"></span>Manage</div>
+  </div>
+  <div class="main">
+    <div class="ptop"><h3>Notifications</h3>
+      <div class="tabs"><span class="tab on" onclick="sw(this,'v3-needs')">Needs attention<span class="c">4</span></span><span class="tab" onclick="sw(this,'v3-act')">Activity</span></div>
+    </div>
+    <div class="body">
+      <div class="vw on" id="v3-needs">
+        <div class="row" style="border-top:1px solid #f2f4f2;padding-top:11px"><span class="sv crit"></span><div><div class="t">WhatsApp connection dropped</div><div class="s">Connection · we're reconnecting</div></div><span class="a" style="background:#fff;color:var(--red);border:1px solid #f2c4c4">Contact support</span></div>
+        <div class="row"><span class="sv att"></span><div><div class="t">Meta didn't approve “welcome_msg”</div><div class="s">Templates · English</div></div><span class="a">Edit &amp; recreate</span></div>
+        <div class="row"><span class="sv att"></span><div><div class="t">Couldn't send — 24-hour window closed ×2</div><div class="s">Flow · Demo-IYF PTS</div></div><span class="a">Send a template</span></div>
+        <div class="row"><span class="sv att"></span><div><div class="t">18 of 500 didn't deliver</div><div class="s">Broadcast · March nudge</div></div><span class="a">Retry (18)</span></div>
+      </div>
+      <div class="vw" id="v3-act">
+        <div class="fr" style="padding-top:11px"><span class="fd ok"></span><div class="ft">“welcome_msg” approved by Meta<span class="fm" style="display:block">Templates</span></div><span class="fm">2h</span></div>
+        <div class="fr"><span class="fd info"></span><div class="ft">“reminder_msg” reclassified Utility → Marketing<span class="fm" style="display:block">Templates · affects cost</span></div><span class="fm">5h</span></div>
+        <div class="fr"><span class="fd ok"></span><div class="ft">Daily sheet sync completed — 14,203 rows<span class="fm" style="display:block">Integrations</span></div><span class="fm">6am</span></div>
+        <div class="fr"><span class="fd ok"></span><div class="ft">Broadcast “Feb nudge” finished — 482 delivered</div><span class="fm">Yest</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="capbar"><b>No Status tab</b> — health lives in the always-on <b>icon strip</b> under the logo (your Variant 2): wallet chip + WhatsApp / limit / quality icons, expandable for the rest.</div>
+<div class="pc"><span><b class="pro">Good:</b> leanest centre; health glanceable at all times; reuses your tiles.</span><span><b class="con">Cost:</b> the tile must stay compact so it doesn't crowd the nav.</span></div>
+
+<h2 style="border-bottom:3px solid var(--green);border-left:none;padding:0 0 8px;margin:40px 0 6px">Description &amp; pros / cons — for the slides</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:12px" id="cmp">
+  <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--green)">Variant 1</div>
+    <h3 style="margin:3px 0 8px;font-size:16px">Bucketed centre</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">One full page, tabs for Notifications / Activity / Status; the Notifications tab is grouped into buckets — <b>Needs you · In progress · Resolved</b> — instead of a flat list.</p>
+    <div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.03em">Pros</div>
+    <ul style="margin:4px 0 8px;padding-left:16px;font-size:12.5px;color:var(--ink)"><li>Fast triage — "mine to do" vs "just happening" vs "done".</li><li>Everything in one place, nothing to hunt for.</li><li>Familiar full-page pattern, few new concepts.</li></ul>
+    <div style="font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.03em">Cons</div>
+    <ul style="margin:4px 0 8px;padding-left:16px;font-size:12.5px;color:var(--ink)"><li>The centre carries everything, incl. status.</li><li>Buckets add a layer; needs clear bucket rules.</li></ul>
+    <div style="font-size:12px;color:var(--muted)"><b>Best for:</b> high volume where triage speed matters.</div>
+  </div>
+  <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--green)">Variant 2</div>
+    <h3 style="margin:3px 0 8px;font-size:16px">Separate activity panel</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Notifications stays errors/warnings only; <b>Activity is a separate panel</b> reached by toggling the sidebar between App and Activity.</p>
+    <div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.03em">Pros</div>
+    <ul style="margin:4px 0 8px;padding-left:16px;font-size:12.5px;color:var(--ink)"><li>Maximum separation — info never dilutes alerts.</li><li>Activity gets its own room to grow.</li></ul>
+    <div style="font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.03em">Cons</div>
+    <ul style="margin:4px 0 8px;padding-left:16px;font-size:12.5px;color:var(--ink)"><li>A mode switch — activity is a place you toggle to.</li><li>Two "modes" to learn.</li></ul>
+    <div style="font-size:12px;color:var(--muted)"><b>Best for:</b> when keeping the alert path pure is the priority.</div>
+  </div>
+  <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--green)">Variant 3</div>
+    <h3 style="margin:3px 0 8px;font-size:16px">Combo — status as icon strip</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Notifications + Activity tabs; <b>no Status tab</b> — system health is an always-on <b>icon strip under the logo</b>, expandable for the rest.</p>
+    <div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.03em">Pros</div>
+    <ul style="margin:4px 0 8px;padding-left:16px;font-size:12.5px;color:var(--ink)"><li>Leanest centre — only events + history.</li><li>Health glanceable at all times, never "go check".</li><li>Reuses the sidebar status tiles already explored.</li></ul>
+    <div style="font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.03em">Cons</div>
+    <ul style="margin:4px 0 8px;padding-left:16px;font-size:12.5px;color:var(--ink)"><li>The strip must stay compact so it doesn't crowd the nav.</li><li>Status detail is one expand away, not a full page.</li></ul>
+    <div style="font-size:12px;color:var(--muted)"><b>Best for:</b> health should be ambient; centre kept focused.</div>
+  </div>
+</div>
+
+<footer>
+  All three keep the bell = errors/warnings only. My lean is <b>Variant 3</b> — it reuses the status tiles you prototyped and keeps the centre focused; borrow Variant 1's buckets inside its Notifications tab. Variant 2 is the choice if hard separation of info from alerts matters most.
+</footer>
+
+</div>
+<script>
+  function sw(el, targetId){
+    var tabs = el.parentElement;
+    tabs.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('on'); });
+    el.classList.add('on');
+    var body = tabs.closest('.main').querySelector('.body');
+    body.querySelectorAll('.vw').forEach(function(v){ v.classList.remove('on'); });
+    body.querySelector('#'+targetId).classList.add('on');
+  }
+  function tog3(){
+    var m=document.getElementById('v3more'), c=document.getElementById('v3cv');
+    var open=m.classList.toggle('open'); c.classList.toggle('open', open);
+  }
+</script>
+</body>
+</html>

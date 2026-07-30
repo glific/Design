@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — Error handling UI implementation</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#119656; --green-d:#0d7a46; --amber:#d97706; --red:#dc2626; --blue:#2563eb;
+    --ink:#1f2937; --muted:#6b7280; --faint:#9aa0a6; --line:#e6e9e6; --bg:#eef1ee; --card:#fff;
+    --wa:#e4f7b0; --tint:#eef7f2;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
+  .wrap{max-width:1060px;margin:0 auto;padding:34px 22px 80px}
+  h1{font-size:26px;font-weight:800;margin:0 0 6px;color:var(--green)}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  header.mast{border-bottom:3px solid var(--green);padding-bottom:16px;margin-bottom:18px}
+  h2.feat{font-size:21px;font-weight:800;margin:34px 0 4px}
+  .feat-lead{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .legend{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}
+  .lg{font-size:11px;font-weight:600;border-radius:999px;padding:2px 10px;background:#e8ece8;color:#475569}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .span2{grid-column:1 / -1}
+  .mock{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .mock .cap{padding:9px 14px;border-top:1px solid var(--line);background:#fafbfa}
+  .mock .cap b{font-size:12.5px;color:var(--ink)} .mock .cap span{font-size:11.5px;color:var(--muted)}
+  .mock .surf-tag{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--green);
+    background:var(--tint);border-radius:5px;padding:1px 7px;margin-left:6px}
+  .stage{padding:16px;flex:1;background:#f7f9f7;display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:120px}
+
+  /* toast */
+  .toast{display:inline-flex;align-items:center;gap:11px;background:#1f2937;color:#fff;border-radius:10px;
+    padding:11px 14px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:340px}
+  .toast .td{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+  .toast.err .td{background:#f87171}.toast.ok .td{background:#4ade80}.toast.warn .td{background:#fbbf24}
+  .toast a{color:#a7f3d0;font-weight:600;text-decoration:none;margin-left:6px}
+
+  /* field */
+  .field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;color:var(--ink)}
+  .field input,.field textarea{width:100%;border:1.5px solid #d6dbd6;border-radius:8px;padding:9px 11px;font-family:inherit;
+    font-size:13.5px;background:#fff}
+  .field.bad input,.field.bad textarea{border-color:var(--red);background:#fef7f7}
+  .field .err{color:var(--red);font-size:12px;margin-top:5px;display:flex;gap:5px;align-items:center}
+  .field .err::before{content:"!";width:14px;height:14px;border-radius:50%;background:var(--red);color:#fff;
+    font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 14px}
+
+  /* callout */
+  .callout{border-radius:9px;padding:10px 13px;font-size:12.5px;display:flex;gap:9px;align-items:flex-start}
+  .callout.warn{background:#fffaf0;border:1px solid #f4d9a8;color:#8a5a06}
+  .callout .ci{font-weight:800;flex:0 0 auto}
+  .callout b{color:var(--ink)}
+
+  /* banner */
+  .banner{display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:11px;border:1px solid}
+  .banner.crit{background:#fef2f2;border-color:#f4cccc}.banner.warn{background:#fffaf0;border-color:#f2d7a4}
+  .banner .bi{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 30px}
+  .banner.crit .bi{background:var(--red)}.banner.warn .bi{background:var(--amber)}
+  .banner .bt{flex:1;font-size:13px}.banner .bt b{display:block;font-size:13.5px}
+  .banner .bt span{color:var(--muted)}
+  .banner .bb{font-family:inherit;font-weight:600;font-size:12.5px;color:#fff;border:none;border-radius:8px;padding:8px 13px;cursor:pointer}
+  .banner.crit .bb{background:var(--red)}.banner.warn .bb{background:var(--amber)}
+  .banner .bb.ghost{background:#fff;border:1px solid #d6dbd6;color:var(--muted)}
+
+  /* chat */
+  .chat{background:linear-gradient(160deg,#0b3d26,#0a5236);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:9px}
+  .chat .whead{color:#cfe8da;font-size:12px;font-weight:600;margin-bottom:2px}
+  .bubble{max-width:78%;padding:8px 11px;border-radius:11px;font-size:12.5px;line-height:1.4}
+  .bubble.in{background:#fff;align-self:flex-start;color:#1f2937}
+  .bubble.out{background:var(--wa);align-self:flex-end;color:#14321f}
+  .bubble.failed{background:#fdeaea;align-self:flex-end;color:#7a1f1f;border:1px solid #f2c4c4;position:relative}
+  .failwrap{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:3px;max-width:82%}
+  .failmeta{font-size:10.5px;color:#fecaca;display:flex;align-items:center;gap:5px}
+  .failmeta .x{width:13px;height:13px;border-radius:50%;background:#dc2626;color:#fff;font-size:9px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+  .failmeta a{color:#fff;font-weight:700;text-decoration:underline}
+  .composer{margin-top:4px;background:#fff;border-radius:10px;padding:9px 12px;font-size:12.5px;color:var(--faint)}
+  .composer.locked{background:#f1f3f1;border:1px dashed #cdd6ce;color:#6b7280;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .composer.locked b{color:var(--ink)}
+  .composer.locked .cbtn{background:var(--green);color:#fff;border:none;border-radius:7px;font-family:inherit;font-weight:600;font-size:12px;padding:6px 11px;white-space:nowrap}
+
+  /* list row + badge */
+  .row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .row .rn{font-weight:600;font-size:13.5px;flex:1}
+  .row .rn small{display:block;font-weight:400;color:var(--faint);font-size:11.5px}
+  .badge{font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px}
+  .badge.rej{background:#fdeaea;color:var(--red)}.badge.appr{background:#e9f7ef;color:var(--green)}.badge.pend{background:#fdf3e6;color:#b45f06}
+  .rowbtn{font-family:inherit;font-weight:600;font-size:12px;border:1px solid #d6dbd6;background:#fff;color:var(--muted);border-radius:7px;padding:6px 11px;cursor:pointer}
+  .rowbtn.p{background:var(--green);color:#fff;border-color:var(--green)}
+  .reason{background:#fdf6f6;border:1px solid #f2d5d5;border-radius:9px;padding:9px 12px;font-size:12px;color:#7a2a2a;margin-top:8px}
+  .reason b{color:#5a1a1a}
+  .reason .show{color:var(--blue);font-size:11.5px;cursor:pointer;display:inline-block;margin-top:5px}
+
+  /* partial */
+  .partial{background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+  .partial .ph{font-weight:700;font-size:14px;margin-bottom:3px}
+  .partial .psub{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  .partial .prow{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #f2f4f2;color:var(--muted)}
+  .partial .prow .code{color:var(--red);font-weight:600}
+  .partial .pacts{display:flex;gap:8px;margin-top:11px}
+  .pbtn{font-family:inherit;font-weight:600;font-size:12.5px;border-radius:8px;padding:8px 13px;cursor:pointer;border:none}
+  .pbtn.p{background:var(--green);color:#fff}.pbtn.g{background:#fff;border:1px solid #d6dbd6;color:var(--muted)}
+
+  /* upload list */
+  .uprow{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:12.5px;background:#fff}
+  .uprow+.uprow{margin-top:7px}
+  .uprow.bad{border-color:#f2c4c4;background:#fef7f7}
+  .uprow .ic{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:0 0 22px}
+  .uprow.ok .ic{background:#e9f7ef;color:var(--green)}.uprow.bad .ic{background:#fdeaea;color:var(--red)}
+  .uprow .un{flex:1}.uprow .um{font-size:11px;color:var(--red);cursor:help}
+  .savebar{margin-top:11px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--red)}
+  .savebtn{margin-left:auto;background:#cbd5cb;color:#fff;border:none;border-radius:8px;font-family:inherit;font-weight:600;font-size:12.5px;padding:8px 15px;cursor:not-allowed}
+
+  /* bell notif entry */
+  .notif{display:flex;gap:11px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .notif .sb{width:4px;border-radius:3px;flex:0 0 4px}.notif .sb.att{background:var(--amber)}
+  .notif .nt{font-weight:600;font-size:13px}.notif .ns{font-size:12px;color:var(--muted);margin-top:2px}
+  .notif .chip{font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 8px;background:#eef1f4;color:#475569;margin-top:7px;display:inline-block}
+  .notif .nbtn{font-family:inherit;font-weight:600;font-size:12px;background:#fff;border:1px solid #d6dbd6;color:var(--muted);border-radius:7px;padding:6px 10px;cursor:pointer;white-space:nowrap;align-self:flex-start}
+
+  /* faithful blocked composer */
+  .cc-toggle{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;margin-bottom:12px;align-self:flex-start}
+  .cc-toggle button{border:none;background:none;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);padding:7px 12px;cursor:pointer;border-right:1px solid var(--line)}
+  .cc-toggle button:last-child{border-right:none}
+  .cc-toggle button.on{background:#eef7f2;color:var(--green)}
+  .cc-chat{background:#f6f8f6;padding:16px;border:1px solid var(--line);border-radius:12px 12px 0 0;min-height:80px}
+  .cc-row{display:flex;gap:9px;justify-content:flex-end;align-items:flex-start}
+  .cc-av{width:20px;height:20px;border-radius:50%;border:1.5px solid #cdd6ce;color:#9aa0a6;display:flex;align-items:center;justify-content:center;font-size:10px;margin-top:5px}
+  .cc-b{background:#1b4d33;color:#fff;border-radius:12px 12px 4px 12px;padding:7px 11px 5px;max-width:70%;font-size:13.5px}
+  .cc-b .t{font-size:9.5px;color:#b9d6c4;text-align:right;margin-top:2px}
+  .cc-comp{position:relative;border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px;padding:14px;background:#fff}
+  .cc-pill{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #e3e7e3;border-radius:28px;padding:9px 13px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .cc-ib{width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:#6b7280;cursor:pointer;flex:0 0 24px}
+  .cc-ib svg{width:19px;height:19px}
+  .cc-in{flex:1;font-size:14px;color:#9aa0a6}
+  .cc-right{display:flex;align-items:center;gap:11px}
+  .cc-emoji{width:28px;height:28px;border-radius:50%;border:1.5px solid #dfe3df;display:flex;align-items:center;justify-content:center;color:#9aa0a6}
+  .cc-send{width:34px;height:34px;border-radius:50%;background:#8fc7a8;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 34px}
+  .cc-pill.blk{background:#faf9f7;border-color:#e7e2da}
+  .cc-pill.blk .cc-in{color:#8a6d3b;font-size:12.5px}
+  .cc-pill.blk .cc-emoji,.cc-pill.blk .cc-send,.cc-pill.blk .cc-clip{opacity:.35;pointer-events:none}
+  .cc-plus{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 28px;box-shadow:0 2px 6px rgba(17,150,86,.35)}
+  .cc-plus svg{width:17px;height:17px}
+  .cc-pop{position:absolute;left:20px;bottom:64px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.14);padding:6px;width:220px;display:none;z-index:5}
+  .cc-pop.open{display:block}
+  .cc-po{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:13px}
+  .cc-po:hover{background:#f2f6f3}
+  .cc-po .pi{width:28px;height:28px;border-radius:8px;background:#eef7f2;color:var(--green);display:flex;align-items:center;justify-content:center;flex:0 0 28px;font-size:14px}
+  .cc-po b{display:block;color:var(--ink)} .cc-po small{color:var(--muted);font-size:11px}
+
+  .foot{margin-top:32px;font-size:12px;color:var(--faint);border-top:1px solid var(--line);padding-top:16px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <h1>Error handling — UI implementation</h1>
+  <p class="sub">Each error rendered in the surface we chose for it, across Chats, HSM and AI Assistant. Web-product treatments, Glific styling.</p>
+  <div class="legend">
+    <span class="lg">Inline field error</span><span class="lg">Inline warning</span><span class="lg">Toast</span>
+    <span class="lg">In-chat state</span><span class="lg">Object badge</span><span class="lg">Persistent banner</span>
+    <span class="lg">Partial-failure summary</span><span class="lg">Bell entry</span><span class="lg">Contact fallback</span>
+  </div>
+</header>
+
+<!-- ==================== CHATS ==================== -->
+<h2 class="feat">Chats</h2>
+<p class="feat-lead">Chat errors live in the chat — surfaced on the message and pre-empted where the UI already knows. Org-level problems get a banner; transient ones a toast.</p>
+<div class="grid">
+
+  <div class="mock span2">
+    <div class="stage" style="align-items:stretch">
+      <div class="cc-toggle">
+        <button class="on" onclick="ccSet('window',this)">24-hour window closed</button>
+        <button onclick="ccSet('optin',this)">Not opted in</button>
+        <button onclick="ccSet('normal',this)">Normal</button>
+      </div>
+      <div>
+        <div class="cc-chat">
+          <div class="cc-row"><div class="cc-av">◔</div><div class="cc-b">hi<div class="t">12:07</div></div></div>
+        </div>
+        <div class="cc-comp">
+          <div class="cc-pop" id="ccpop">
+            <div class="cc-po"><span class="pi">▤</span><div><b>Templates</b><small>Approved HSM messages</small></div></div>
+            <div class="cc-po"><span class="pi">⚡</span><div><b>Interactive message</b><small>Buttons or a list</small></div></div>
+          </div>
+          <div class="cc-pill blk" id="ccpill">
+            <span id="ccleft" class="cc-plus" onclick="ccLeft()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            <span class="cc-ib cc-clip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a5 5 0 0 1-7.07-7.07l9.19-9.19a3.5 3.5 0 0 1 4.95 4.95l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></span>
+            <div class="cc-in" id="ccin">🔒 The 24-hour window is closed — reach this contact with an approved template.</div>
+            <div class="cc-right">
+              <span class="cc-ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg></span>
+              <span class="cc-emoji"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></span>
+              <span class="cc-send" id="ccsend"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cap"><b>Send blocked — text area blocked, chevron → +</b> <span class="surf-tag">in-chat + pre-empt</span><br><span>When a free-form send isn't allowed, the input is blocked with the plain reason and the chevron becomes a green + that opens Templates / Interactive message. Toggle the states; tap the + to see the options.</span></div>
+  </div>
+
+  <div class="mock">
+    <div class="stage">
+      <div class="toast err"><span class="td"></span>Couldn't upload the file — please try again.<a>Retry</a></div>
+    </div>
+    <div class="cap"><b>Attachment upload failed</b> <span class="surf-tag">toast</span><br><span>Transient, recoverable → a toast at the composer with Retry.</span></div>
+  </div>
+
+  <div class="mock span2">
+    <div class="stage">
+      <div class="banner crit">
+        <div class="bi">!</div>
+        <div class="bt"><b>Sending is paused — your account is on hold</b><span>No messages can go out until it's resolved. This appears on every page until fixed.</span></div>
+        <button class="bb">Contact support</button>
+      </div>
+    </div>
+    <div class="cap"><b>Organisation suspended</b> <span class="surf-tag">persistent banner + email</span><br><span>Org-level Critical — a standing banner, not a per-send toast, plus an email.</span></div>
+  </div>
+
+</div>
+
+<!-- ==================== HSM ==================== -->
+<h2 class="feat">HSM Templates</h2>
+<p class="feat-lead">Catch what's mechanical <i>before</i> submission (inline), show Meta's verdict on the template itself, and treat approval as a quiet success — not an alert.</p>
+<div class="grid">
+
+  <div class="mock">
+    <div class="stage">
+      <div class="field bad">
+        <label>Element name (Template ID)</label>
+        <input value="Welcome Msg!" />
+        <div class="err">Use only lowercase letters, numbers and underscores. It can't be changed after you submit.</div>
+      </div>
+    </div>
+    <div class="cap"><b>Invalid element name</b> <span class="surf-tag">inline field error</span><br><span>Caught at the point of entry; input kept intact.</span></div>
+  </div>
+
+  <div class="mock">
+    <div class="stage">
+      <div class="field">
+        <label>Button URL</label>
+        <input value="https://bit.ly/xyz" />
+      </div>
+      <div class="callout warn"><span class="ci">⚠</span><div><b>Short links get rejected by Meta.</b> Use a full https:// link so the template isn't rejected after submission.</div></div>
+    </div>
+    <div class="cap"><b>Content reject — short URL</b> <span class="surf-tag">inline warning · pre-empt</span><br><span>Turns a 2–48 hr Meta rejection into an inline fix before submit.</span></div>
+  </div>
+
+  <div class="mock span2">
+    <div class="stage">
+      <div class="row">
+        <div class="rn">welcome_msg <small>English · Utility</small></div>
+        <span class="badge rej">Rejected</span>
+        <button class="rowbtn p">Edit &amp; recreate</button>
+      </div>
+      <div class="reason"><b>Meta didn't approve this template.</b> Reason: the message used a shortened link. Rejected templates can't be edited — create a new one to replace it. <span class="show">Show technical detail</span></div>
+      <div class="row" style="margin-top:4px">
+        <div class="rn">hindi_welcome <small>Hindi · Utility</small></div>
+        <span class="badge appr">Approved</span>
+        <button class="rowbtn">Use in flow</button>
+      </div>
+    </div>
+    <div class="cap"><b>Template rejected / approved</b> <span class="surf-tag">object badge</span><br><span>Meta's verdict lives on the template with a plain reason + recreate path. Approved is a quiet green badge — it goes to Activity, not the bell.</span></div>
+  </div>
+
+  <div class="mock">
+    <div class="stage">
+      <div class="partial">
+        <div class="ph">Bulk apply finished with errors</div>
+        <div class="psub">62 of 68 templates applied. 6 rows had problems.</div>
+        <div class="prow"><span>Row 14 · offer_msg</span><span class="code">Invalid category</span></div>
+        <div class="prow"><span>Row 29 · reminder</span><span class="code">Sample mismatch</span></div>
+        <div class="prow"><span>Row 41 · nudge</span><span class="code">Emoji in button</span></div>
+        <div class="pacts"><button class="pbtn p">Download annotated CSV</button><button class="pbtn g">Retry 6 failed</button></div>
+      </div>
+    </div>
+    <div class="cap"><b>Bulk CSV — partial failure</b> <span class="surf-tag">partial-failure summary</span><br><span>“X of Y” summary + per-row reasons + retry-the-failed-subset.</span></div>
+  </div>
+
+  <div class="mock">
+    <div class="stage">
+      <div class="toast err"><span class="td"></span>Couldn't sync templates from Gupshup.<a>Retry</a></div>
+      <div class="toast ok"><span class="td"></span>“hindi_welcome” was approved.</div>
+    </div>
+    <div class="cap"><b>Sync failed / approved</b> <span class="surf-tag">toast</span><br><span>Transient failure → toast + Retry. Success → a brief confirmation toast (then Activity), never the bell.</span></div>
+  </div>
+
+</div>
+
+<!-- ==================== AI ASSISTANT ==================== -->
+<h2 class="feat">AI Assistant</h2>
+<p class="feat-lead">Setup is inline validation (mostly already right). The real gap is silent runtime failures — those need a staff notification <i>and</i> a contact-facing fallback.</p>
+<div class="grid">
+
+  <div class="mock">
+    <div class="stage">
+      <div class="field bad">
+        <label>Model</label>
+        <input value="" placeholder="Select a model" />
+        <div class="err">Model is required.</div>
+      </div>
+      <div class="field bad">
+        <label>Instructions</label>
+        <textarea rows="2" placeholder="Describe how the assistant should behave"></textarea>
+        <div class="err">Instructions are required.</div>
+      </div>
+    </div>
+    <div class="cap"><b>Missing required fields</b> <span class="surf-tag">inline field error</span><br><span>Standard inline validation, caught before save.</span></div>
+  </div>
+
+  <div class="mock">
+    <div class="stage">
+      <div class="uprow ok"><span class="ic">✓</span><span class="un">curriculum_g3.pdf</span><span style="font-size:11px;color:var(--faint)">2.1 MB</span></div>
+      <div class="uprow bad"><span class="ic">!</span><span class="un">videos_bundle.zip</span><span class="um" title="Files must be 20 MB or smaller. This one is 34 MB.">34 MB — too large ⓘ</span></div>
+      <div class="uprow bad"><span class="ic">!</span><span class="un">lesson_plan.docx</span><span class="um" title="OpenAI rejected this file type for the knowledge base.">upload failed ⓘ</span></div>
+      <div class="savebar"><span>Remove or re-upload the files that failed before saving.</span><button class="savebtn">Save</button></div>
+    </div>
+    <div class="cap"><b>File too large / uploads failed</b> <span class="surf-tag">inline guard + partial failure</span><br><span>&gt;20 MB caught before upload; failed files show a per-file reason on hover and block Save until fixed.</span></div>
+  </div>
+
+  <div class="mock">
+    <div class="stage">
+      <div class="toast err"><span class="td"></span>Couldn't clone the assistant.<a>Retry</a></div>
+      <div class="toast warn"><span class="td"></span>Couldn't load evaluation scores. Please try again.<a>Retry</a></div>
+    </div>
+    <div class="cap"><b>Clone / eval load failed</b> <span class="surf-tag">toast</span><br><span>Transient backend/OpenAI failures → toast + Retry, raw error mapped to plain copy.</span></div>
+  </div>
+
+  <div class="mock">
+    <div class="stage">
+      <div class="notif"><div class="sb att"></div>
+        <div style="flex:1">
+          <div class="nt">The AI assistant isn't responding right now</div>
+          <div class="ns">OpenAI is rate-limiting or down, so assistant replies are failing in your flows. Contacts are being told to try again shortly.</div>
+          <span class="chip">OpenAI · we're retrying</span>
+        </div>
+        <button class="nbtn">View flow</button>
+      </div>
+    </div>
+    <div class="cap"><b>Runtime: OpenAI down / rate-limited</b> <span class="surf-tag">bell entry (staff)</span><br><span>The silent-today gap — now a staff notification, owner named, no false “your fault”.</span></div>
+  </div>
+
+  <div class="mock span2">
+    <div class="stage">
+      <div class="chat">
+        <div class="whead">Beneficiary · in an assistant-powered flow</div>
+        <div class="bubble in">What does photosynthesis mean?</div>
+        <div class="bubble out">Sorry, I couldn't answer that just now — please send your question again in a few minutes. 🙏</div>
+      </div>
+    </div>
+    <div class="cap"><b>Contact-facing fallback</b> <span class="surf-tag">contact fallback</span><br><span>When the assistant fails at runtime, the beneficiary gets a graceful retry message instead of silence.</span></div>
+  </div>
+
+</div>
+
+<div class="foot">
+  Illustrative Glific-styled prototype. Each card is labelled with the surface used and the error it handles. Surfaces follow the framework: inline for sync/user-fixable, in-chat for chat-context, toast for transient, object badge for async-on-an-object, partial-failure summary for bulk, persistent banner for org-level Critical, bell entry for async staff-facing, and a contact fallback for runtime failures that reach a beneficiary.
+</div>
+
+</div>
+<script>
+(function(){
+  const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 15 12 9 18 15"/></svg>';
+  const plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+  const pill=document.getElementById('ccpill'), left=document.getElementById('ccleft'),
+        input=document.getElementById('ccin'), pop=document.getElementById('ccpop');
+  const copy={
+    window:'🔒 The 24-hour window is closed — reach this contact with an approved template.',
+    optin:'🔒 This contact hasn\'t opted in yet — ask them to send your opt-in keyword to start.'
+  };
+  window.ccSet=function(s,btn){
+    document.querySelectorAll('.cc-toggle button').forEach(b=>b.classList.remove('on'));
+    if(btn) btn.classList.add('on');
+    pop.classList.remove('open');
+    if(s==='normal'){
+      pill.classList.remove('blk');
+      left.className='cc-ib'; left.innerHTML=chev;
+      input.textContent='Type a message…';
+    } else {
+      pill.classList.add('blk');
+      left.className='cc-plus'; left.innerHTML=plus;
+      input.innerHTML=copy[s];
+    }
+  };
+  window.ccLeft=function(){ if(pill.classList.contains('blk')) pop.classList.toggle('open'); };
+  document.addEventListener('click',e=>{ if(!e.target.closest('.cc-comp')) pop.classList.remove('open'); });
+})();
+</script>
+</body>
+</html>

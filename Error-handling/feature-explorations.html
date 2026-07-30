@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — Feature UI explorations</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#119656;--amber:#d97706;--red:#dc2626;--blue:#2563eb;
+    --ink:#1f2937;--muted:#6b7280;--faint:#9aa0a6;--line:#e5e7eb;--bg:#f4f7f3;--card:#fff;--tint:#eef7f2;}
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
+  .wrap{max-width:1120px;margin:0 auto;padding:34px 22px 80px}
+  header.mast{border-bottom:3px solid var(--green);padding-bottom:18px;margin-bottom:6px}
+  h1{font-size:26px;font-weight:800;margin:0 0 6px;color:var(--green)}
+  .sub{color:var(--muted);font-size:14.5px;margin:0}
+  h2{font-size:20px;font-weight:700;border-left:4px solid var(--green);padding-left:12px;margin:34px 0 6px}
+  .lead{color:var(--muted);font-size:13.5px;margin:0 0 14px;padding-left:14px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .expl{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .ebar{display:flex;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid var(--line);background:#fbfcfb}
+  .dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;display:block}
+  .dots i:nth-child(1){background:#f6a5a5}.dots i:nth-child(2){background:#f6d59a}.dots i:nth-child(3){background:#a9dcbb}
+  .etitle{font-weight:700;font-size:13.5px}.etitle small{font-weight:500;color:var(--faint);font-size:11.5px;margin-left:5px}
+  .chip{font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:6px;padding:2px 8px}
+  .cur{background:#e9f7ef;color:var(--green)}.new{background:#eef2ff;color:#4338ca}
+  .openf{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--green);text-decoration:none;white-space:nowrap}
+  iframe{width:100%;border:none;display:block;background:#fff}
+  .h-sm iframe{height:430px}.h-lg iframe{height:600px}
+  .note{padding:10px 15px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+  .iters{padding:10px 15px;font-size:12px;color:var(--muted)}
+  .iters a{color:var(--blue);text-decoration:none;margin-right:10px}
+  footer{margin-top:26px;font-size:12px;color:var(--faint);border-top:1px solid var(--line);padding-top:16px;line-height:1.6}
+  .full{grid-column:1 / -1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <h1>Feature UI explorations</h1>
+  <p class="sub">Feature-specific prototypes: how the <b>system-status</b> shows in the sidebar, the sidebar <b>App / Activity</b> toggle, and the <b>persistent critical banner</b>. These feed the Status surface and the notifications work. Each frame is live — scroll inside it or open it full-screen.</p>
+</header>
+
+<!-- A. SIDEBAR STATUS -->
+<h2>1 · Sidebar system-status — display variants</h2>
+<p class="lead">Different ways to surface connection / wallet / messaging health in the left nav (the "status line" from the notifications work). Compare the density and glanceability.</p>
+<div class="grid">
+  <div class="expl h-sm">
+    <div class="ebar"><span class="dots"><i></i><i></i><i></i></span><span class="etitle">Variant 1 <small>card + list</small></span><span class="chip cur">Option</span><a class="openf" href="feature-explorations/card-list.html" target="_blank">Open ↗</a></div>
+    <iframe src="feature-explorations/card-list.html" loading="lazy"></iframe>
+  </div>
+  <div class="expl h-sm">
+    <div class="ebar"><span class="dots"><i></i><i></i><i></i></span><span class="etitle">Variant 2 <small>icon strip</small></span><span class="chip cur">Option</span><a class="openf" href="feature-explorations/icon-strip.html" target="_blank">Open ↗</a></div>
+    <iframe src="feature-explorations/icon-strip.html" loading="lazy"></iframe>
+  </div>
+  <div class="expl h-sm">
+    <div class="ebar"><span class="dots"><i></i><i></i><i></i></span><span class="etitle">Variant 3 <small>dot summary</small></span><span class="chip cur">Option</span><a class="openf" href="feature-explorations/dot-summary.html" target="_blank">Open ↗</a></div>
+    <iframe src="feature-explorations/dot-summary.html" loading="lazy"></iframe>
+  </div>
+  <div class="expl h-sm">
+    <div class="ebar"><span class="dots"><i></i><i></i><i></i></span><span class="etitle">Variant 4 <small>tile grid</small></span><span class="chip cur">Option</span><a class="openf" href="feature-explorations/tile-grid.html" target="_blank">Open ↗</a></div>
+    <iframe src="feature-explorations/tile-grid.html" loading="lazy"></iframe>
+  </div>
+  <div class="expl h-sm">
+    <div class="ebar"><span class="dots"><i></i><i></i><i></i></span><span class="etitle">Combined <small>icon-only (1 + 3)</small></span><span class="chip cur">Option</span><a class="openf" href="feature-explorations/combined-icon-only.html" target="_blank">Open ↗</a></div>
+    <iframe src="feature-explorations/combined-icon-only.html" loading="lazy"></iframe>
+  </div>
+  <div class="expl h-sm">
+    <div class="ebar"><span class="dots"><i></i><i></i><i></i></span><span class="etitle">Combined <small>icon-only, all visible</small></span><span class="chip cur">Option</span><a class="openf" href="feature-explorations/combined-icon-only_2.html" target="_blank">Open ↗</a></div>
+    <iframe src="feature-explorations/combined-icon-only_2.html" loading="lazy"></iframe>
+  </div>
+</div>
+
+<!-- B. APP / ACTIVITY TOGGLE -->
+<h2>2 · Sidebar App / Activity toggle</h2>
+<p class="lead">Toggling the sidebar between the App view and the Activity view. Five iterations — the latest is shown; earlier ones are linked.</p>
+<div class="grid">
+  <div class="expl h-lg full">
+    <div class="ebar"><span class="dots"><i></i><i></i><i></i></span><span class="etitle">App / Activity toggle <small>latest iteration</small></span><span class="chip new">Latest</span><a class="openf" href="feature-explorations/sidebar-app-activity-toggle_4.html" target="_blank">Open ↗</a></div>
+    <div class="iters">Earlier iterations:
+      <a href="feature-explorations/sidebar-app-activity-toggle.html" target="_blank">v1</a>
+      <a href="feature-explorations/sidebar-app-activity-toggle_1.html" target="_blank">v2</a>
+      <a href="feature-explorations/sidebar-app-activity-toggle_2.html" target="_blank">v3</a>
+      <a href="feature-explorations/sidebar-app-activity-toggle_3.html" target="_blank">v4</a>
+    </div>
+    <iframe src="feature-explorations/sidebar-app-activity-toggle_4.html" loading="lazy"></iframe>
+  </div>
+</div>
+
+<!-- C. CRITICAL BANNER -->
+<h2>3 · Persistent critical banner</h2>
+<p class="lead">The one UI primitive the framework flagged as missing — an app-wide banner for org-level Critical states (balance, suspended, connection dropped). Now prototyped.</p>
+<div class="grid">
+  <div class="expl h-lg full">
+    <div class="ebar"><span class="dots"><i></i><i></i><i></i></span><span class="etitle">Persistent critical banner</span><span class="chip new">New primitive</span><a class="openf" href="feature-explorations/critical-banner.html" target="_blank">Open ↗</a></div>
+    <iframe src="feature-explorations/critical-banner.html" loading="lazy"></iframe>
+  </div>
+</div>
+
+<footer>
+  These sit alongside the main <a href="notifications-activity-explorations.html" style="color:var(--green);text-decoration:none">Notifications &amp; Activity explorations</a>. The sidebar status variants feed the <b>Status</b> surface; the critical banner is the missing primitive from the component spec. Exact-duplicate uploads (card-list_1, combined-icon-only_1, tile-grid_1) and an alternate copy of the notifications hub (explorations-alt.html) are in the folder but not linked here — safe to delete. If a frame doesn't load, use "Open ↗".
+</footer>
+
+</div>
+</body>
+</html>

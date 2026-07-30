@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glific — Activity surface variations</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#119656;--amber:#d97706;--red:#dc2626;--blue:#2563eb;--teal:#0f766e;
+    --ink:#1f2937;--muted:#6b7280;--faint:#9aa0a6;--line:#e6e9e6;--bg:#f4f7f3;--card:#fff;--tint:#eef7f2;}
+  *{box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
+  .wrap{max-width:1020px;margin:0 auto;padding:34px 22px 80px}
+  h1{font-size:25px;font-weight:800;margin:0 0 6px;color:var(--green)}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  header.mast{border-bottom:3px solid var(--green);padding-bottom:16px;margin-bottom:18px}
+
+  /* separation strip */
+  .sep{display:flex;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:8px}
+  .sep .box{flex:1;min-width:220px}
+  .sep .lbl{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .navpill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;background:#fbfcfb}
+  .bell{position:relative;width:22px;height:22px;color:#475569}
+  .bell .bdg{position:absolute;top:-6px;right:-8px;background:var(--red);color:#fff;font-size:9px;font-weight:800;border-radius:999px;min-width:15px;height:15px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+  .sep small{color:var(--muted);font-size:12px;display:block;margin-top:5px}
+
+  h2{font-size:19px;font-weight:700;margin:32px 0 4px;display:flex;align-items:center;gap:10px}
+  h2 .tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fff;background:var(--green);border-radius:6px;padding:2px 9px}
+  .vlead{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+  .prosnote{font-size:12.5px;margin:10px 0 0;color:var(--muted)}
+  .prosnote b.pro{color:var(--green)} .prosnote b.con{color:var(--amber)}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.cols{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  .phead{padding:11px 15px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+  .phead .mini{font-size:11px;font-weight:600;color:var(--faint)}
+  .pbody{padding:6px 15px}
+
+  /* feed rows */
+  .feed .f{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid #f1f3f1;font-size:13px}
+  .feed .f:last-child{border-bottom:none}
+  .dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:0 0 8px}
+  .dot.ok{background:var(--green)}.dot.info{background:var(--blue)}.dot.prog{background:var(--amber)}
+  .f .txt{flex:1;color:var(--ink)} .f .txt small{display:block;color:var(--faint);font-size:11px;margin-top:1px}
+  .f .tm{font-size:11px;color:var(--faint);white-space:nowrap}
+
+  /* timeline (on-object) */
+  .tl{position:relative;padding-left:22px;margin:4px 0}
+  .tl::before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:#e5eae5}
+  .tl .ev{position:relative;padding:9px 0;font-size:13px}
+  .tl .ev::before{content:"";position:absolute;left:-21px;top:13px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--green)}
+  .tl .ev.prog::before{border-color:var(--amber)} .tl .ev.info::before{border-color:var(--blue)}
+  .tl .ev small{display:block;color:var(--faint);font-size:11px}
+
+  .statusrow{display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid var(--line)}
+  .statusrow .nm{font-weight:600;font-size:14px;flex:1}
+  .badge{font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px}
+  .badge.appr{background:#e9f7ef;color:var(--green)}
+
+  /* activity tab page */
+  .tabpage{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  .tabtop{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .tabtop .t{font-weight:800;font-size:17px}
+  .filters{display:flex;gap:7px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .fc{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted);background:#fff}
+  .fc.on{background:var(--tint);color:var(--green);border-color:#bcd8c8}
+
+  /* toast */
+  .toast{display:inline-flex;align-items:center;gap:10px;background:#1f2937;color:#fff;border-radius:10px;padding:10px 14px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .toast .td{width:9px;height:9px;border-radius:50%;background:#4ade80;flex:0 0 9px}
+
+  .foot{margin-top:30px;font-size:12px;color:var(--faint);border-top:1px solid var(--line);padding-top:14px;line-height:1.6}
+  a.link{color:var(--blue);text-decoration:none;font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <h1>Where do activity messages live?</h1>
+  <p class="sub">Info &amp; success — template approved, category reclassified, sync completed, broadcast finished, report ready. Three variations to compare. The notification bell stays errors/warnings only in all of them.</p>
+</header>
+
+<div class="sep">
+  <div class="box">
+    <div class="lbl">Notification bell</div>
+    <span class="navpill"><span class="bell"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bdg">2</span></span> Notifications</span>
+    <small>Counts <b>errors &amp; warnings only</b> — things that need attention.</small>
+  </div>
+  <div class="box">
+    <div class="lbl">Activity</div>
+    <span class="navpill"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Activity</span>
+    <small>Quiet, <b>no badge</b> — non-errors you can browse when you want.</small>
+  </div>
+</div>
+
+<!-- toast shared -->
+<h2>Shared — in the moment <span class="tag" style="background:var(--teal)">all variations</span></h2>
+<p class="vlead">Success that happens right in front of you is a transient toast. The durable record is whichever variation below you choose.</p>
+<div class="toast"><span class="td"></span>“hindi_welcome” was approved — you can use it in flows now.</div>
+
+<!-- VARIATION A -->
+<h2>Variation A — Dashboard feed + on-object history <span class="tag">recommended</span></h2>
+<p class="vlead">A "Recent activity" panel on the dashboard for the async things you weren't watching, plus each object keeps its own history.</p>
+<div class="cols">
+  <div class="panel">
+    <div class="phead">Recent activity <span class="mini">· on the dashboard</span></div>
+    <div class="pbody feed">
+      <div class="f"><span class="dot ok"></span><div class="txt">“welcome_msg” (English) approved by Meta<small>Templates</small></div><span class="tm">2h</span></div>
+      <div class="f"><span class="dot info"></span><div class="txt">“reminder_msg” reclassified Utility → Marketing<small>Templates · affects cost</small></div><span class="tm">5h</span></div>
+      <div class="f"><span class="dot ok"></span><div class="txt">Daily Google Sheet sync completed — 14,203 rows<small>Integrations</small></div><span class="tm">6am</span></div>
+      <div class="f"><span class="dot ok"></span><div class="txt">Broadcast “Feb nudge” finished — 482 delivered<small>Broadcasts</small></div><span class="tm">Yest</span></div>
+      <div class="f"><span class="dot prog"></span><div class="txt">“hindi_welcome” submitted to Meta — review 24–48h<small>Templates · pending</small></div><span class="tm">3h</span></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="phead">welcome_msg <span class="mini">· the template's own page</span></div>
+    <div class="statusrow"><span class="nm">Status</span><span class="badge appr">Approved</span></div>
+    <div class="pbody">
+      <div class="tl">
+        <div class="ev">Approved by Meta<small>Today, 10:22</small></div>
+        <div class="ev prog">Submitted for approval<small>Yesterday, 4:10</small></div>
+        <div class="ev info">Created<small>Yesterday, 3:55</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="prosnote"><b class="pro">Good:</b> one place to scan recent async events, and per-object detail when you're on the thing. <b class="con">Cost:</b> two places to build. <em>My pick.</em></p>
+
+<!-- VARIATION B -->
+<h2>Variation B — On the object only</h2>
+<p class="vlead">No global feed. Activity lives entirely on each template / flow / sheet / broadcast — you see it when you're looking at that thing.</p>
+<div class="cols">
+  <div class="panel">
+    <div class="phead">welcome_msg <span class="mini">· Template · History</span></div>
+    <div class="statusrow"><span class="nm">Status</span><span class="badge appr">Approved</span></div>
+    <div class="pbody">
+      <div class="tl">
+        <div class="ev">Approved by Meta<small>Today, 10:22</small></div>
+        <div class="ev prog">Submitted for approval<small>Yesterday, 4:10</small></div>
+        <div class="ev info">Created<small>Yesterday, 3:55</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="phead">Feb nudge <span class="mini">· Broadcast · History</span></div>
+    <div class="pbody">
+      <div class="tl">
+        <div class="ev">Finished — 482 of 500 delivered<small>Yesterday, 9:40</small></div>
+        <div class="ev prog">Sending started<small>Yesterday, 9:31</small></div>
+        <div class="ev info">Scheduled<small>Yesterday, 9:00</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="prosnote"><b class="pro">Good:</b> cleanest — nothing global to maintain, always in context. <b class="con">Cost:</b> no way to scan "what happened lately" without visiting each object.</p>
+
+<!-- VARIATION C -->
+<h2>Variation C — A separate Activity page</h2>
+<p class="vlead">A dedicated Activity destination (e.g. under Reporting), filterable, kept entirely out of the alert path.</p>
+<div class="tabpage">
+  <div class="tabtop"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span class="t">Activity</span></div>
+  <div class="filters"><span class="fc on">All</span><span class="fc">Templates</span><span class="fc">Flows</span><span class="fc">Broadcasts</span><span class="fc">Sync</span></div>
+  <div class="pbody feed">
+    <div class="f"><span class="dot ok"></span><div class="txt">“welcome_msg” (English) approved by Meta<small>Templates</small></div><span class="tm">2h · <a class="link">View</a></span></div>
+    <div class="f"><span class="dot info"></span><div class="txt">“reminder_msg” reclassified Utility → Marketing<small>Templates · affects cost</small></div><span class="tm">5h · <a class="link">View</a></span></div>
+    <div class="f"><span class="dot ok"></span><div class="txt">Daily Google Sheet sync completed — 14,203 rows<small>Integrations</small></div><span class="tm">6am · <a class="link">View</a></span></div>
+    <div class="f"><span class="dot ok"></span><div class="txt">Broadcast “Feb nudge” finished — 482 delivered<small>Broadcasts</small></div><span class="tm">Yest · <a class="link">View</a></span></div>
+    <div class="f"><span class="dot info"></span><div class="txt">Weekly usage report ready to download<small>Reporting</small></div><span class="tm">Mon · <a class="link">View</a></span></div>
+  </div>
+</div>
+<p class="prosnote"><b class="pro">Good:</b> one clear home, filterable, familiar (mirrors the notifications page). <b class="con">Cost:</b> another destination to visit — and destinations are what people forget (the original problem).</p>
+
+<div class="foot">
+  In all three, the bell/notifications page stays errors + warnings only, and in-the-moment success is a toast. The variations differ only in where the <b>durable</b> record of non-errors lives. Recommendation: Variation A — object history is the source of truth, the dashboard feed is the scannable roll-up.
+</div>
+
+</div>
+</body>
+</html>
